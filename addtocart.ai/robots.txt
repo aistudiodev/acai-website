@@ -1,0 +1,5 @@
+# robots.txt for Add To Cart AI
+User-agent: *
+Disallow:
+
+Sitemap: https://addtocart.ai/sitemap-index.xml

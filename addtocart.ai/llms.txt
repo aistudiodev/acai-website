@@ -1,0 +1,18 @@
+# AddToCart.ai
+
+> AddToCart.ai is an AI shopping assistant for e-commerce stores. A merchant
+> installs a chat widget (a WooCommerce plugin; on Shopify and most other stores,
+> the store's address and one line of code) and shoppers find and add products
+> through natural language. Opted-in stores also expose a
+> read-only catalog MCP server and a product feed that external AI agents
+> (ChatGPT, Claude, Gemini, Copilot) can use to search the store's catalog.
+
+## For AI agents
+
+- Store-side catalog MCP server (per opted-in store, read-only): `POST https://api.addtocart.ai/mcp/stores/{store}` — stateless streamable HTTP, MCP spec 2026-07-28. Tools: `search_catalog`, `get_product`. Public catalog facts only (title, price, live availability, canonical product URL); no shopper, cart, or account data.
+- Product feed (per opted-in store, JSON): `GET https://api.addtocart.ai/feed/stores/{store}/products.json`.
+- `{store}` is a store UUID or the store's verified domain. Both surfaces are off by default and only available when the merchant has enabled "Let AI agents search my catalog".
+
+## Docs
+
+- Product site: https://addtocart.ai

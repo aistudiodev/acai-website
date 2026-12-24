@@ -1,0 +1,5 @@
+# robots.txt for Carrito Inteligente
+User-agent: *
+Disallow:
+
+Sitemap: https://carritointeligente.com/sitemap-index.xml
