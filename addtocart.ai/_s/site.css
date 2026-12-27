@@ -1,0 +1,13 @@
+/* The shelf "Another way to tell it" and the last line of links: the same on every story, in the page's own colours and type.
+   The page may set --ink, --paper, --line on .more. */
+.more{--ink:#14161c;--paper:#fff;--line:rgba(20,22,28,.14);background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,112px) 0 0;position:relative;z-index:2}
+.more h2{font:inherit;font-size:clamp(30px,4.6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0;padding:0 max(20px,5vw)}
+.more>p{margin:.7em 0 0;padding:0 max(20px,5vw);font-size:18px;line-height:1.45;max-width:34em}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px max(20px,5vw) 26px;margin:0;list-style:none;scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf::-webkit-scrollbar{display:none}.shelf li{flex:none;width:clamp(148px,17vw,226px);scroll-snap-align:start;scroll-margin-left:max(20px,5vw)}
+.shelf a{display:block;color:inherit;text-decoration:none}.shelf img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shelf b{display:block;font-weight:500;font-size:17px;line-height:1.25;margin-top:12px}.shelf a:hover img{transform:translateY(-6px)}.shelf a:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:14px}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;padding:22px max(20px,5vw) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:15px}
+.links a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.links a:hover{text-decoration:underline;text-underline-offset:.2em}
+.mark{width:1.35em;height:1.35em;flex:none;vertical-align:-.3em}
+@media(prefers-reduced-motion:reduce){.shelf img{transition:none}}
