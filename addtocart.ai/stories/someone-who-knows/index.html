@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-story="someone-who-knows">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Every great shop has someone who just knows. | Add To Cart AI</title><meta name="description" content="The AI assistant for your online shop. It answers from your own products, fills the cart and says so when it does not know. 14 days free, no card."><link rel="canonical" href="https://addtocart.ai/"><link rel="icon" href="/_s/mark.svg?v=d9fc4dcf" type="image/svg+xml"><link rel="icon" href="/icon.png?v=9b3456be" type="image/png"><meta property="og:type" content="website"><meta property="og:site_name" content="Add To Cart AI"><meta property="og:url" content="https://addtocart.ai/stories/someone-who-knows/"><meta property="og:title" content="Every great shop has someone who just knows."><meta property="og:description" content="The AI assistant for your online shop. It answers from your own products, fills the cart and says so when it does not know. 14 days free, no card."><meta property="og:image" content="https://addtocart.ai/_s/og/someone-who-knows.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/_s/site.css?v=4e5d9663"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.came{view-transition-name:story}
+.came::view-transition{background:#f5f3ef}
+.came::view-transition-old(root){animation:op-away .3s ease-out both}
+.came::view-transition-group(story){animation-duration:.43s;animation-timing-function:cubic-bezier(.45,0,.1,1);overflow:clip}
+.came::view-transition-image-pair(story){overflow:clip;animation:op-square .43s cubic-bezier(.45,0,.1,1) both}
+.came::view-transition-old(story){animation:op-away .18s .22s ease both;mix-blend-mode:normal;z-index:1}
+.came::view-transition-new(story){animation:none;mix-blend-mode:normal}
+.came::view-transition-group(spark){animation-duration:.43s;animation-timing-function:cubic-bezier(.45,0,.1,1);z-index:2}
+.came::view-transition-old(spark){animation:op-away .16s .3s both;mix-blend-mode:normal;z-index:1}.came::view-transition-new(spark){animation:op-here .16s .3s both;mix-blend-mode:normal}
+@keyframes op-away{to{opacity:0}}@keyframes op-here{from{opacity:0}}@keyframes op-square{from{border-radius:min(7.5vw,40px)}to{border-radius:0}}</style>
+<script>/* a cover becomes this page, and a cover on this page becomes the next one */
+(function(w,d,r){var how,S=function(k,v){try{return v===undefined?sessionStorage['acai.'+k]:v===null?sessionStorage.removeItem('acai.'+k):sessionStorage['acai.'+k]=v}catch(e){}},n=function(e,v){if(e)e.style.viewTransitionName=v};
+how=S('how');if(how)r.dataset.how=how; /* <html data-how>: he comes from a cover, which has shown the first scene complete: no entrance needed */
+var seen=function(){try{var s=r.dataset.story;if(s=='the-short-version')s=r.classList.contains('opening')?'':'short';var l=(localStorage['acai.seen']||'').split(',').filter(function(x){return x&&x!=s});if(s&&!/^(page|stories|try)$/.test(s)){l.push(s);localStorage['acai.seen']=l.join()}}catch(e){}};
+if(d.prerendering)d.addEventListener('prerenderingchange',function(){S('how',null);seen()},{once:true});else seen();
+w.addEventListener('pagereveal',function(e){var m=d.querySelector('.mark'),off=function(){r.classList.remove('came');n(m,'')};how=S('how')||how;if(!e.viewTransition||!how)return;r.classList.add('came');n(m,'spark');e.viewTransition.finished.then(off,off);how=0});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-story]'),i=a&&a.querySelector('img');if(!i||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;d.querySelectorAll('[data-taken]').forEach(function(x){n(x,'')});i.dataset.taken='';n(i,'story')});
+w.addEventListener('pageshow',function(e){if(e.persisted)d.querySelectorAll('[data-taken]').forEach(function(x){n(x,'')})})})(window,document,document.documentElement)</script>
+
+<meta name="theme-color" content="#D9CFC4">
+<link rel="preload" as="image" href="img/open-p.webp?v=c4c0c233" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/open-l.webp?v=45bb26e8" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" href="font/newsreader-display.woff2?v=8e620c04" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/instrument-sans.woff2?v=23943e57" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;src:url(font/newsreader-display.woff2?v=8e620c04) format("woff2");font-weight:340;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(font/instrument-sans.woff2?v=23943e57) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Chat;src:url(/_s/chat.woff2?v=74bf4c04) format("woff2");font-weight:400 600;font-display:swap}
+
+/* ---- one scale each ------------------------------------------------------- */
+:root{
+  --paper:#FAFCF9; --pale:#E8EEEC; --wall:#D9CFC4; --cold:#D5DADD; --ink:#15191A; --soft:#525A5C; --line:#D5DBDB; --deep:#17363C; --white:#fff;
+  /* six sizes */
+  --t1:min(12.2vw,84px); --t2:min(10.28vw,70px); --t3:min(7.78vw,44px); --t4:19px; --t5:16px; --t6:14px;
+  /* one step: 4, 8, 12, 20, 32, 52, 84, 136 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:20px; --s5:32px; --s6:52px; --s7:84px; --s8:136px;
+  --m:20px; --ts:1;
+  --ease:cubic-bezier(.3,0,.1,1);
+  --serif:Newsreader,"Newsreader Fallback",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+}
+@font-face{font-family:"Newsreader Fallback";src:local("Georgia");size-adjust:93%}
+@media (min-width:900px){:root{--t1:min(7.35vw,11.02vh);--t2:min(5.4vw,8.1vh);--t3:min(38px,3.1vw);--t4:20px;--t5:18px;--t6:18px;--m:6.25vw}}
+@media (min-width:900px) and (min-width:1600px){:root{--t3:2.65vw;--t4:1.35vw;--t5:1.2vw;--t6:1.2vw}}
+
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{font-family:var(--sans);font-weight:400;font-size:var(--t5);line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none;padding:0}
+button,input{font:inherit;color:inherit;border:0;background:none;border-radius:0}
+.ts{position:absolute;visibility:hidden;font-family:monospace;font-size:100px;line-height:100px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Display type is drawn at its size whatever text size the phone is set to; it is large already. */
+.d1,.d2,.d3{font-family:var(--serif);font-weight:340;font-feature-settings:"kern","liga","onum"}
+.d1{font-size:calc(var(--t1)/var(--ts));line-height:.985;letter-spacing:-.026em}
+.d2{font-size:calc(var(--t2)/var(--ts));line-height:1.03;letter-spacing:-.022em}
+.d3{font-size:calc(var(--t3)/var(--ts));line-height:1.14;letter-spacing:-.014em}
+.d1>span,.d2>span,.br{display:block}
+.q{margin-left:-.42em}                                   /* the opening quote hangs */
+
+/* ---- the address field ------------------------------------------------------ */
+.go{position:relative;display:flex;width:100%;max-width:440px;background:var(--white);border-radius:3px;box-shadow:0 0 0 1px rgba(21,25,26,.16);transition:box-shadow .3s var(--ease)}
+.go:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.go input{flex:1;min-width:0;height:56px;padding:0 0 0 14px;outline:0}
+.go input::placeholder{color:#6A6F6F;opacity:1}
+.go button{flex:none;margin:5px;padding:0 16px;font-size:15px;background:var(--deep);color:#fff;font-weight:550;border-radius:2px;cursor:pointer;transition:background-color .3s var(--ease)}
+.go button:hover{background:#0E2529}
+.go button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.hint{position:absolute;z-index:3;left:0;top:calc(100% + 7px);max-width:100%;background:var(--ink);color:#fff;border-radius:3px;padding:9px 13px;font-size:15px;line-height:1.3}
+.hint:empty{display:none}
+
+/* ---- head ------------------------------------------------------------------- */
+.head{position:absolute;z-index:5;inset:0 0 auto;height:64px;padding:0 var(--m);display:flex;align-items:center;justify-content:space-between}
+.head .name{font-family:var(--serif);font-weight:340;font-size:calc(21px/var(--ts));line-height:44px;letter-spacing:-.01em}
+.head nav{display:flex;gap:var(--s5)}
+.head nav a{font-size:var(--t6);line-height:44px;position:relative;top:1px}
+.head .name{display:inline-flex;align-items:center;gap:.42em}.head .name .mark{width:1.3em;height:1.3em}
+@media (max-width:899px){.head nav{gap:18px}.head nav a:first-child{display:none}.head .name{font-size:calc(20px/var(--ts))}}
+@media (min-width:900px){.head{height:88px}.head .name{font-size:24px}}
+
+/* ---- the film ---------------------------------------------------------------- */
+.film{position:relative}
+.cut{position:relative;overflow:hidden;background:var(--bg,var(--wall))}
+.clip,.pane{position:relative;min-height:100vh;min-height:100svh}
+.cam{position:absolute;inset:0}
+.frame{position:absolute;container-type:inline-size;
+  width:max(100%,calc(var(--H)*var(--ar)));aspect-ratio:var(--ar);
+  left:calc((100% - max(100%,calc(var(--H)*var(--ar))))*var(--fx,.5));
+  top:calc((var(--H) - max(100vw,calc(var(--H)*var(--ar)))/var(--ar))*var(--fy,.5))}
+.cut{--H:100vh;--H:100lvh;--ar:.66667}
+.frame img{width:100%;height:100%}
+.words{position:relative;z-index:2;padding:0 var(--m)}
+.shade{position:absolute;top:0;bottom:0;right:100%;width:56px;background:linear-gradient(to left,rgba(10,14,15,.34),rgba(10,14,15,.1) 40%,rgba(10,14,15,0));pointer-events:none}
+@media (min-width:900px){.cut{--ar:1.5}}
+
+/* with JavaScript the pictures share one standing frame and give way to each other */
+.js .film{height:calc(100lvh + var(--long)*100svh)}
+.js .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.js .cut{position:absolute;inset:0;overflow:visible;background:none;display:none}
+.js .cut.near{display:block;visibility:hidden}
+.js .cut.on{display:block;will-change:transform}
+.js .clip{position:absolute;inset:0;overflow:hidden;min-height:0;background:var(--bg,var(--wall))}
+.js .pane{position:absolute;inset:0;min-height:0}
+.js .on .pane,.js .on .cam{will-change:transform}
+.w{display:inline-block}
+
+/* the chat, as it is: every length counts in --u, one 360th of the real window */
+.screen{position:absolute;overflow:hidden;background:#F5F4F0;color:#111827;border-radius:var(--sr)}
+.chat{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Chat,system-ui,sans-serif;font-size:calc(var(--u)*16/var(--ts));line-height:1.5}
+.chat svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ch{position:relative;z-index:1;flex:none;background:#fff;border-bottom:1px solid #EBE7E0;height:calc(var(--u)*var(--hd,66));padding:calc(var(--u)*var(--ht,12)) calc(var(--u)*18) 0;display:grid;grid-template-columns:calc(var(--u)*21) 1fr calc(var(--u)*20) calc(var(--u)*20);column-gap:0;align-content:start;align-items:center}
+.ch b{font-weight:600;font-size:calc(var(--u)*16/var(--ts));line-height:1.35}
+.ch small{grid-column:1/3;grid-row:2;font-size:calc(var(--u)*12/var(--ts));line-height:1.4;color:#6B7280}.ch small span{color:#374151}
+.ch .sp{width:calc(var(--u)*16);fill:var(--deep);stroke:none}
+.ch .dt,.ch .xx{grid-row:1/3;width:calc(var(--u)*19);color:#6B7280}.ch .dt{grid-column:3;stroke-width:2.4;margin-left:calc(var(--u)*-14)}.ch .xx{grid-column:4}
+.cb{flex:1;min-height:0;position:relative;overflow:hidden}
+.cs{padding:calc(var(--u)*14) calc(var(--u)*16);display:flex;flex-direction:column}
+.me{align-self:flex-end;background:#fff;border-radius:calc(var(--u)*16);padding:calc(var(--u)*9) calc(var(--u)*13);max-width:86%;line-height:1.45}
+.it{padding:0 calc(var(--u)*2);line-height:1.45}
+.pc+.it{margin:calc(var(--u)*12) 0 calc(var(--u)*14)}.it+.me{margin-bottom:calc(var(--u)*12)}
+.pc{margin-top:calc(var(--u)*14);align-self:flex-start;width:calc(var(--u)*286);background:#fff;border:1px solid #EBE7E0;border-radius:calc(var(--u)*16);padding:calc(var(--u)*12);box-shadow:0 calc(var(--u)*6) calc(var(--u)*16) rgba(17,24,39,.05)}
+.pc img{height:calc(var(--u)*138);width:100%;object-fit:contain;margin-bottom:calc(var(--u)*8)}
+.pc b{display:block;font-weight:600;font-size:calc(var(--u)*15/var(--ts));line-height:1.5}
+.pc div{display:flex;gap:calc(var(--u)*8);margin:calc(var(--u)*9) 0 calc(var(--u)*8)}
+.st,.ad,.ot{display:flex;align-items:center;justify-content:center;height:calc(var(--u)*42);border-radius:calc(var(--u)*21);font-size:calc(var(--u)*14.500/var(--ts));font-weight:500}
+.st{flex:none;width:calc(var(--u)*108);justify-content:space-between;padding:0 calc(var(--u)*15);border:1px solid #EBE7E0;color:#374151}
+.st i{position:relative;width:calc(var(--u)*11);height:1.5px;background:currentColor}.st .pl:after{content:"";position:absolute;inset:0;background:currentColor;transform:rotate(90deg)}
+.ad{flex:1;background:var(--deep);color:#fff;font-weight:600}
+.ot{border:1px solid #EBE7E0;color:#4B5563}
+.ci{flex:none;margin:0 calc(var(--u)*12) calc(var(--u)*var(--ib,14));height:calc(var(--u)*46);background:#fff;border:1px solid #EBE7E0;border-radius:calc(var(--u)*16);display:flex;align-items:center;gap:calc(var(--u)*12);padding:0 calc(var(--u)*8) 0 calc(var(--u)*13);color:#6B7280}
+.ci span{flex:1;font-size:calc(var(--u)*15.500/var(--ts))}
+.ci>svg{width:calc(var(--u)*24);color:#4B5563}
+.ci i{width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center}.ci i svg{width:calc(var(--u)*15)}
+
+/* ---- where things stand in the photographs ------------------------------------
+   F is the width of the photograph on screen. The fields sit in the grid of the drawers. */
+.pane{container-type:inline-size}
+.words{--F:max(100cqw,calc(150vh));--F:max(100cqw,calc(150lvh));--o:0px}
+@supports (width:round(up,1px,1px)){.words{--o:round(up,var(--F) - 100cqw,var(--F)*.0629)}}      /* on a narrower desk: whole drawers further in */
+.cut .words{padding-top:min(88px,13.6svh)}
+@media (min-width:900px){.cut .words{padding-top:calc(var(--t1)*1.04)}}
+
+/* 0  the opening */
+.open{--fy:0}
+.lead{font-size:16px;line-height:1.36;margin:16px 0 18px;text-wrap:balance}
+.lead span{display:none}
+.sun{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sun i{position:absolute;left:0;top:0;width:100%;height:59.77%;background:url(img/sun-p.webp?v=0b4d8b1e) 0 0/100% 100% no-repeat}
+@media (min-width:900px){
+  .open{--fx:1}
+  .sun i{height:45.4%;background-image:url(img/sun-l.webp?v=b962af3f)}
+  .lead{position:absolute;margin:0;left:calc(100% - var(--F)*.3697);width:calc(var(--F)*.27);bottom:calc(100% - var(--F)*.2655);font-size:var(--t4);line-height:1.4;text-wrap:balance}
+  .lead span{display:block;color:#3F4544}
+  .cut .go{position:absolute;max-width:none;left:calc(100% - var(--F)*.9388 + var(--o));top:calc(var(--F)*.3796);width:calc(var(--F)*.3158);height:calc(var(--F)*.0469);box-shadow:none}
+  .cut .go:focus-within{box-shadow:0 0 0 3px #F1E3B8}
+  .cut .go input{height:100%;font-size:max(16px,calc(var(--F)*.0125));padding-left:22px}
+  .cut .go button{margin:7px;font-size:max(16px,calc(var(--F)*.0125));padding:0 26px}
+  .open .words,.end .words{position:absolute;inset:0}
+}
+.js .sun i{opacity:0;transition:opacity 3s .4s cubic-bezier(.3,0,.3,1)}
+.js.lit .sun i{opacity:1;animation:sun 40s 2s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translate3d(6%,0,0) skewX(-3deg)}}
+
+/* 1 2 3  what they knew */
+.foot{--bg:#D8D0C8}.key{--bg:#0B2027}.flow{--bg:#D6CEC4;--fy:.3}
+.key .words{color:#F6F2EB}
+@media (min-width:900px){.foot,.key,.flow{--fx:1}}
+
+/* 4  the shop without her */
+.cold{--bg:#D7DBE0;--fy:0}
+.find{position:absolute;overflow:hidden;display:flex;align-items:center;background:#fff;color:#1B2023;white-space:nowrap;
+  left:var(--m);width:min(calc(100% - 2*var(--m)),440px);top:calc(min(88px,13.6svh) + var(--t2)*4.12 + 32px);height:56px;padding:0 0 0 14px;gap:9px;font-size:calc(min(15.5px,4.3vw)/var(--ts))}
+.find svg{flex:none;width:17px;fill:none;stroke:#5A6165;stroke-width:1.6;stroke-linecap:round}
+.none{position:absolute;left:var(--m);top:calc(min(88px,13.6svh) + var(--t2)*4.12 + 98px);font-size:calc(17px/var(--ts));line-height:1.4;color:#3B4347}
+@media (min-width:900px){
+  .cold{--fx:1}
+  .cold .words{position:absolute;inset:0}
+  .find{left:calc(100% - var(--F)*.9388 + var(--o));right:auto;top:calc(var(--F)*.3796);width:calc(var(--F)*.3158);height:calc(var(--F)*.0469);padding-left:17px;font-size:max(13px,calc(var(--F)*.0125));gap:10px}
+  .find svg{width:19px}
+  .none{left:calc(100% - var(--F)*.633 - 7em + var(--o));width:7em;text-align:right;top:calc(var(--F)*.3796);height:calc(var(--F)*.0469);line-height:calc(var(--F)*.0469);font-size:max(13px,calc(var(--F)*.0125));color:#5F6569}
+}
+@media (min-width:900px) and (max-aspect-ratio:3/2){.lead{left:calc(100% - var(--F)*.318)}}
+/* 5  the answer */
+.ask{--bg:#141C28;--fy:0}
+.ask .words{color:#F7F4EE}
+.screen{left:18.1%;top:34.05%;width:63.15%;height:70%;--u:calc(63.15cqw/300);--sr:5.3cqw 5.3cqw 0 0}
+.pc{max-width:93%}
+.whole{display:none}
+@media (max-width:899px){
+  .cut.ask .words{padding-top:min(72px,11.2svh)}
+  .flow{--fy:0}.flow .words{padding-top:calc(var(--H)*.74)!important;color:#F6F2EB}
+  /* standing still, the phone is shown whole, with everything that was said */
+  html:not(.js) .ask .pane{min-height:1058px}
+  html:not(.js) .ask .cam{inset:150px 0 0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 100px);mask:linear-gradient(transparent,#000 100px)}
+  html:not(.js) .ask .frame{width:606px;left:calc(50% - 303px);top:0}
+  html:not(.js) .ask picture{display:none}html:not(.js) .ask .whole{display:block}
+  html:not(.js) .screen{left:24.5%;top:12.55%;width:50.75%;height:73.7%;--u:calc(50.75cqw/345);--sr:5.2cqw;--hd:62}
+}
+@media (min-width:900px){
+  .ask{--fx:1;--fy:.3}
+  .screen{left:59.24%;top:7.32%;width:24.61%;height:83.3%;--u:calc(24.61cqw/360);--sr:2.75cqw}
+}
+
+.it-self{font-weight:550;font-size:17px;line-height:28px;margin-top:1px;padding:3px 0;cursor:pointer;color:#F7F4EE}.it-self::before{content:"";position:absolute;inset:-4px -14px}.it-self{position:relative;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.it-self:focus-visible{outline:2px solid #fff;outline-offset:4px}
+button.ci{cursor:pointer;text-align:left}
+.mine{border:0;padding:0;background:none;width:min(440px,100vw - 20px);max-width:none;height:min(660px,100vh - 20px);height:min(660px,100dvh - 20px);max-height:none;margin:auto;overflow:visible;color:inherit}
+.mine::backdrop{background:rgba(12,17,25,.62)}
+.mine .g-chat,.held .g-chat{width:100%;height:100%;--g:#17363C}
+.held{position:absolute;inset:0;z-index:4}.held .g-chat{border-radius:0;box-shadow:none}
+.shut{position:absolute;z-index:2;right:8px;top:8px;width:44px;height:44px;border-radius:50%;cursor:pointer}.shut svg{display:block;width:20px;margin:auto;fill:none;stroke:#4B5563;stroke-width:1.8;stroke-linecap:round}.shut:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+html:not(.js) .it-self{display:none}
+@media (min-width:900px){.it-self{font-size:22px;margin-top:22px}}
+@media (prefers-reduced-motion:no-preference){.mine[open]{animation:near .34s cubic-bezier(.2,.8,.2,1)}@keyframes near{from{opacity:0;transform:translateY(26px) scale(.94)}}}
+
+/* 6  six shops: the same cut, faster; the answer stands where the search box stood */
+.shop{--bg:var(--pale)}.shop.b{--bg:var(--paper)}
+.shop .d2{color:var(--ink)}
+.shop .d2>span:first-child{margin-left:-.4em}
+.thing{position:absolute;height:auto;aspect-ratio:1;right:0;top:calc(var(--V)*.29);width:min(88vw,calc(var(--V)*.52));--V:100vh;--V:100svh}
+.tag{position:absolute;z-index:2;left:var(--m);right:var(--m);top:calc(100svh - 96px);min-height:68px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:8px 8px 8px 16px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px rgba(21,25,26,.1)}
+.tag b{font-weight:550;font-size:15px;line-height:1.3}
+.tag span{grid-row:2;font-size:var(--t6);line-height:1.3;color:var(--soft)}
+.tag button{grid-area:1/2/3/3;font-style:normal;font-weight:550;font-size:15px;line-height:1.3;color:#fff;background:var(--c);border-radius:99px;padding:11px 18px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease)}.tag button:active{transform:scale(.96)}
+@media (min-width:900px){
+  .thing{top:auto;bottom:0;width:min(58vw,92vh);right:3vw;--V:100vh}
+  .thing.edge{right:0}
+  .shop .words{position:absolute;inset:0}
+  .tag{left:calc(100% - var(--F)*.9388 + var(--o));right:auto;top:calc(var(--F)*.3796);width:calc(var(--F)*.3158);height:calc(var(--F)*.0469);min-height:0;padding:0 11px 0 22px;align-content:center;box-shadow:0 0 0 1px rgba(21,25,26,.08)}
+  .tag b,.tag button,.tag span{font-size:max(15px,calc(var(--F)*.0125))}.tag span{line-height:1.25}.tag b{line-height:1.25}
+  .tag button{padding:.5em 1.33em;min-height:0}
+}
+@media (max-width:899px){html:not(.js) .shop .clip,html:not(.js) .shop .pane{min-height:616px}html:not(.js) .tag{top:512px}html:not(.js) .thing{top:200px;width:300px}}
+
+/* ---- now: lighter, faster, exact ------------------------------------------------ */
+.now{background:var(--paper);position:relative}
+.now section{padding:0 var(--m)}
+.now h2,.now h3{font-weight:340}
+.now p{color:var(--soft)}
+.now .d1,.now .d2,.now .d3{color:var(--ink)}
+.think{min-height:100svh;padding-top:var(--s8)!important;padding-bottom:var(--s8)!important;display:flex;flex-direction:column;justify-content:center;gap:var(--s5)}
+.now .think .lt{color:var(--deep)}
+.real{font-size:var(--t4);line-height:1.4}.real a{display:inline-block;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;padding:10px 0;margin-right:.7em}
+@media (max-width:899px){.think .d1>span{display:inline}.think .d1{text-wrap:balance}}
+
+.dawn{position:relative}
+.now .dawn{padding:0}
+.dp{overflow:hidden;position:relative}
+.dp>div{overflow:hidden;position:relative}
+.dp img{width:100%}
+.dw{padding:0 var(--m)}
+.dawn dl{margin-top:var(--s5)}
+.dawn dl div{border-top:1px solid var(--line);padding:var(--s3) 0 var(--s4)}
+.dawn dt{color:var(--soft);font-size:var(--t6);margin-bottom:2px}
+.dawn dd{margin:0}.dawn dd span{display:block}
+.now .note{font-size:var(--t6);border-top:1px solid var(--line);padding-top:var(--s3)}
+@media (max-width:899px){
+  .dp img{height:auto;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px)}
+  .dawn h2{position:absolute;top:0;left:var(--m)}
+  .dawn dl{margin-top:var(--s4)}
+}
+
+.start{padding-top:var(--s7)!important}
+.start li{border-top:1px solid var(--line);padding:var(--s4) 0 var(--s5)}
+.start p{margin-top:var(--s2);max-width:27em}
+
+.price{padding-top:var(--s7)!important;scroll-margin-top:0}
+.ph p{margin-top:var(--s3)}
+.free{color:var(--ink);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;padding:10px 0}
+.plans{margin-top:var(--s5)}
+.plans a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:16px;border-top:1px solid var(--line);padding:var(--s4) 0;transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.plans b{margin-left:-.03em;font-feature-settings:"kern","lnum";font-weight:340}
+.plans span{color:var(--soft);text-align:right}
+.plans i{font-style:normal;color:var(--deep);font-weight:550;grid-column:3}
+.plans a:hover,.plans a:focus-visible{background:var(--pale);box-shadow:0 0 0 10px var(--pale)}
+.plans a:hover i,.plans a:focus-visible i{text-decoration:underline;text-underline-offset:.22em}
+@media (max-width:899px){.plans a{grid-template-columns:4.6em 1fr;padding:15px 0 17px}.plans b{grid-row:1/3;align-self:center}.plans span{grid-column:2;text-align:right}.plans i{grid-column:2;text-align:right}}
+
+.qa{padding-top:var(--s7)!important;padding-bottom:var(--s8)!important;display:grid;gap:var(--s5)}
+.qa p{margin-top:var(--s2)}
+
+@media (min-width:900px){
+  .think .d1{font-size:calc(min(7.35vw,12vh)/var(--ts))}
+  .dawn{min-height:min(66.67vw,112vh)}
+  .dp{position:absolute;inset:0;margin:0}
+  .dp>div,.dp>div>div,.dp picture{position:absolute;inset:0}
+  .dp img{width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+  .dw{position:relative;padding-top:min(8vw,15vh);width:min(62vw,1100px)}
+  .dawn dl{margin-top:min(3.8vw,8vh);width:56vw}
+  .dawn dl div{display:grid;grid-template-columns:9.3em 1fr;align-items:baseline;padding:15px 0 17px;border-color:rgba(21,25,26,.16)}
+  .dawn dt{margin:0}
+  .now .note{border-color:rgba(21,25,26,.16);width:56vw;padding-top:16px}
+  .start,.price{padding-top:var(--s8)!important}
+  .start li{display:grid;grid-template-columns:50% 1fr;align-items:baseline;padding:30px 0 34px}
+  .start li p{margin:0}
+  .start li .d3{font-size:calc(3.75vw/var(--ts));line-height:1.05;letter-spacing:-.02em}
+  .ph{display:grid;grid-template-columns:50% 1fr;align-items:baseline}
+  .ph p{margin:0}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--s6)}
+  .plans a{display:flex;flex-direction:column;gap:var(--s3);padding:30px 0 26px}
+  .plans li+li a{border-left:1px solid var(--line);padding-left:30px}
+  .qa{grid-template-columns:repeat(3,1fr);gap:0 60px;padding-top:var(--s8)!important}
+  .qa .d3{font-size:calc(max(28px,2.08vw)/var(--ts))}
+  .qa p{max-width:21em}
+}
+
+@media (min-width:600px) and (max-width:899px){:root{--t4:24px;--t5:21px;--t6:18px;--m:40px}.cut .lead,.lead{font-size:23px;max-width:20em}.head .name{font-size:27px}.go{max-width:520px}.go button{font-size:19px;padding:0 24px}.go input{height:64px;padding-left:20px}}
+/* the ending answers the opening */
+.last{background:var(--cold)}
+.end{--bg:var(--wall);--fy:0}
+.end .d3,.still .d3{text-wrap:balance}
+.end .d1>span,.end .d1{display:inline}
+.end h2{display:block!important;margin:14px 0 22px}
+html:not(.js) .still{display:none}
+@media (min-width:900px) and (max-aspect-ratio:3/2){.end .go{width:calc(var(--F)*.2529)!important}}
+@media (min-width:900px){
+  .end{--fx:1}
+  .last .d3{font-size:calc(var(--t1)*.36/var(--ts));line-height:1.12}
+  .end h2{margin:calc(var(--t1)*.24) 0 0}
+}
+.more{--ink:#15191A;--paper:#FAFCF9;--line:#D5DBDB}
+.more h2{font-family:var(--serif);font-weight:340;font-size:calc(var(--t2)/var(--ts));line-height:1.03;letter-spacing:-.022em;padding:0 var(--m)}
+.more>p{color:var(--soft);padding:0 var(--m)}.shelf,.links{padding-left:var(--m);padding-right:var(--m)}.shelf li{scroll-margin-left:var(--m)}.links{background:var(--paper);color:var(--soft);--line:#D5DBDB}
+</style>
+<script>
+matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<span class="ts" aria-hidden="true">M</span>
+<script>(function(d){var t=d.querySelector('.ts'),f=function(){var k=t.offsetHeight/100;if(k>1.01)d.documentElement.style.setProperty('--ts',k)};f();addEventListener('load',f)})(document)</script>
+
+<header class="head">
+  <a class="name" href="/"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M11 0h22a11 11 0 0 1 11 11v22a11 11 0 0 1-11 11H11A11 11 0 0 1 0 33V11A11 11 0 0 1 11 0ZM20.329 9.311C20.561 8.206 20.901 7.137 21.062 6.958C21.526 6.441 22.653 6.495 23.010 7.047C23.171 7.279 23.528 8.616 23.832 10.024C24.512 13.233 25.316 15.692 25.977 16.601C27.175 18.241 29.159 19.115 34.129 20.166C36.971 20.772 37.400 21.004 37.400 21.949C37.400 22.929 36.989 23.143 34.093 23.713C31.018 24.320 28.695 24.997 27.640 25.603C25.727 26.708 24.833 28.580 23.886 33.392C23.225 36.779 23.064 37.153 22.188 37.367C21.848 37.456 21.598 37.367 21.258 37.064C20.847 36.708 20.704 36.244 20.132 33.535C19.363 29.792 18.970 28.562 18.219 27.421C17.075 25.710 14.966 24.765 9.961 23.731C7.029 23.125 6.600 22.894 6.600 21.949C6.600 21.040 7.065 20.772 9.532 20.256C12.374 19.685 14.698 19.008 15.806 18.455C18.201 17.243 18.952 15.728 20.329 9.311Z"/></svg>Add To Cart AI</a>
+  <nav aria-label="Menu"><a href="#stories">Stories</a><a href="#price">Prices</a><a href="https://app.addtocart.ai/login" data-cta="login">Log in</a></nav>
+</header>
+
+<main id="top">
+<div class="film" style="--long:10.42">
+<div class="stage">
+
+  <section class="cut on open" data-at="0">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame">
+        <picture><source media="(min-width:900px)" type="image/webp" srcset="img/open-l.webp?v=45bb26e8"><img src="img/open-p.webp?v=c4c0c233" alt="A wall of small painted drawers. A hand has opened one of them and lifts out a single screw." width="1024" height="1536" fetchpriority="high"></picture>
+        <div class="sun" aria-hidden="true"><i></i></div>
+      </div></div>
+      <div class="words">
+        <h1 class="d1"><span>Every great shop </span><span>has someone </span><span>who just knows.</span></h1>
+        <p class="lead">Add To Cart AI is that someone, for any online shop. <span>14 days free, no card.</span></p>
+        <form class="go" data-see="opening" action="/try/"><label class="vh" for="a1">Your shop’s address</label><input id="a1" name="shop" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="url" spellcheck="false" enterkeyhint="go" placeholder="yourshop.com" aria-describedby="h1"><button>Meet yours</button><p class="hint" id="h1" data-hint role="status"></p></form>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cut foot" data-at=".15">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/foot-l.webp?v=a737324e"><img loading="lazy" src="img/foot-p.webp?v=8ccbea24" alt="Two hands close a measuring tape around a foot in a grey wool sock." width="1024" height="1536"></picture></div></div>
+      <div class="words"><p class="d2" data-w><span>She remembered </span><span>your size.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="cut key" data-at="1.15">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/key-l.webp?v=230e8266"><img loading="lazy" src="img/key-p.webp?v=09e8e487" alt="An open palm with an old key and its bright new twin." width="1024" height="1536"></picture></div></div>
+      <div class="words"><p class="d2" data-w><span>You held out </span><span>the old one. </span><span>He found its twin.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="cut flow" data-at="2.3">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/flow-l.webp?v=841353a1"><img loading="lazy" src="img/flow-p.webp?v=d796210d" alt="A florist’s hands pause over the string of a wrapped bunch of dark red ranunculus." width="1024" height="1536"></picture></div></div>
+      <div class="words"><p class="d2" data-w><span>She asked who </span><span>the flowers were for.</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="cut cold" data-at="3.4">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/cold-l.webp?v=e5d4c516"><img loading="lazy" src="img/cold-p.webp?v=817563a0" alt="The same wall of drawers in cold light. All of them closed, nobody there." width="1024" height="1536"></picture></div></div>
+      <div class="words"><p class="d2" data-w><span>Then we moved </span><span>our shops online. </span></p><p class="d2" data-w="1.05"><span>And left that </span><span>person behind.</span></p>
+        <div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.7"/><path d="M12.8 12.8 17.4 17.4"/></svg><span data-type="1.4">something for my dad, he just retired</span></div><p class="none" data-in="1.86">0 results</p></div>
+    </div></div>
+  </section>
+
+  <section class="cut ask" data-at="5.45">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame">
+        <picture><source media="(min-width:900px)" type="image/webp" srcset="img/ask-l.webp?v=b38c0de0"><img class="near1" loading="lazy" src="img/ask-p.webp?v=a5889148" alt="A hand holds a phone at a bus shelter after rain." width="1024" height="1536"></picture>
+        <img class="whole" loading="lazy" src="img/ask-w.webp?v=ca4acfc0" alt="A hand holds a phone at a bus shelter after rain." width="1024" height="1536">
+        <div class="screen"><div class="chat">
+          <div class="ch"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5c.5 3.6 1.9 5 5.5 5.500-3.600.5-5 1.900-5.5 5.500C6.5 8.9 5.1 7.5 1.5 7 5.1 6.5 6.5 5.1 7 1.500ZM13 10.5c.2 1.500.8 2.1 2.3 2.300-1.500.2-2.100.8-2.3 2.300-.2-1.500-.8-2.100-2.300-2.3 1.500-.2 2.100-.8 2.300-2.300Z"/></svg><b>Pike &amp; Daughter</b><small>Powered by <span>addtocart.ai</span></small><svg class="dt" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg><svg class="xx" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 4.5 11 11m0-11-11 11"/></svg></div>
+          <div class="cb"><div class="cs">
+            <p class="me" data-step="0">Something for my dad. He just retired and says he’ll finally learn to fish.</p>
+            <div class="pc" data-step="1"><img loading="lazy" src="img/rod.webp?v=eebf08a2" alt="" width="360" height="360"><b>First Cast Fly Rod Set</b><b>$89.00</b><div><span class="st"><i></i>1<i class="pl"></i></span><span class="ad">Add</span></div><span class="ot">Other options</span></div>
+            <p class="it" data-step="2">This one is complete: rod, reel, line and six flies, already matched. He can fish on Saturday.</p>
+            <p class="me" data-step="3">Is it light? Bad shoulder.</p>
+            <p class="it" data-step="4">The page doesn’t give its weight. Ask the shop before you order.</p>
+          </div></div>
+          <button type="button" class="ci" data-ask><span>I’m looking for...</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.200A1.7 1.7 0 0 1 5.7 6.5h2l1.200-2h6.2l1.2 2h2A1.7 1.7 0 0 1 20 8.2v8.6a1.7 1.7 0 0 1-1.7 1.700H5.700A1.7 1.7 0 0 1 4 16.800Z"/><circle cx="12" cy="12.300" r="3.200"/></svg><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.500M4 7.2l4-4 4 4"/></svg></i></button>
+        </div></div>
+      </div></div>
+      <div class="words"><h2 class="d1" data-w><span>Now you can </span><span>ask again.</span></h2><button type="button" class="it-self" data-ask data-in=".95">Ask it yourself</button></div>
+    </div></div>
+  </section>
+
+  <section class="cut shop" data-at="7.4">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing" loading="lazy" src="img/mute.webp?v=13616a9c" alt="An aluminium practice mute with a copper cap and a ring of cork." width="760" height="760"></div>
+      <div class="words"><p class="d2" data-w><span>“My son </span><span>took up the </span><span>trumpet. Help.” </span></p><p class="tag" style="--c:#8C4A2B" data-in><b>Practice mute</b><span>Music · $38</span><button type="button" data-done="Added">Add</button></p></div>
+    </div></div>
+  </section>
+  <section class="cut shop b" data-at="7.9">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing" loading="lazy" src="img/plant.webp?v=c12f1abc" alt="A snake plant in a plain pot." width="760" height="760"></div>
+      <div class="words"><p class="d2" data-w><span>“Something </span><span>I can’t kill.” </span></p><p class="tag" style="--c:#2F6040" data-in><b>Snake plant</b><span>Plants · $24</span><button type="button" data-done="Added">Add</button></p></div>
+    </div></div>
+  </section>
+  <section class="cut shop" data-at="8.4">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing" loading="lazy" src="img/flange.webp?v=acea2f11" alt="A short chrome tap extension with its round wall flange." width="760" height="760"></div>
+      <div class="words"><p class="d2" data-w><span>“The bit between </span><span>the tap and </span><span>the wall.” </span></p><p class="tag" style="--c:#24507F" data-in><b>Tap extension</b><span>Hardware · $12</span><button type="button" data-done="Added">Add</button></p></div>
+    </div></div>
+  </section>
+  <section class="cut shop b" data-at="8.9">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing edge" loading="lazy" src="img/lamp.webp?v=f7695d92" alt="A small clamp lamp with a dark blue-green shade." width="760" height="760"></div>
+      <div class="words"><p class="d2" lang="es" data-w><span>“Una lámpara </span><span>para leer sin </span><span>despertar a nadie.” </span></p><p class="tag" style="--c:#17363C" data-in><b lang="es">Lámpara de pinza</b><span lang="es">Lámparas · $42</span><button type="button" lang="es" data-done="Agregado">Agregar</button></p></div>
+    </div></div>
+  </section>
+  <section class="cut shop" data-at="9.4">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing" loading="lazy" src="img/shoes.webp?v=ffa07d14" alt="Sand-coloured suede sandals with a low, wide heel." width="760" height="760"></div>
+      <div class="words"><p class="d2" data-w><span>“A wedding. </span><span>On grass.” </span></p><p class="tag" style="--c:#7A4636" data-in><b>Block-heel sandal</b><span>Shoes · $96</span><button type="button" data-done="Added">Add</button></p></div>
+    </div></div>
+  </section>
+  <section class="cut shop b" data-at="9.9">
+    <div class="clip"><div class="pane">
+      <div class="cam"><img class="thing" loading="lazy" src="img/pads.webp?v=6b15432d" alt="Two new bicycle brake pads." width="760" height="760"></div>
+      <div class="words"><p class="d2" lang="de" data-w><span>“Es quietscht, </span><span>wenn ich bremse.” </span></p><p class="tag" style="--c:#1D1F22" data-in><b lang="de">Bremsbeläge</b><span lang="de">Rad · 14,90 €</span><button type="button" lang="de" data-done="Drin">Hinzufügen</button></p></div>
+    </div></div>
+  </section>
+</div>
+</div>
+
+<div class="now">
+
+<section class="think"><p class="d1"><span>Shopping is becoming </span><span>a conversation. </span></p><p class="d1 lt"><span>Every shop needs someone </span><span>on the other end.</span></p><p class="real">Ask in one of ours: <a data-cta="live-shop" target="_blank" rel="noopener" href="https://demo.addtocart.ai/hardware?acai_ask=the%20little%20rubber%20thing%20inside%20the%20tap%2C%20ours%20drips">Hardware</a> <a data-cta="live-shop" target="_blank" rel="noopener" href="https://demo.addtocart.ai/merrifold?acai_ask=boots%20my%20daughter%20won%27t%20grow%20out%20of%20by%20March">Clothes</a> <a data-cta="live-shop" target="_blank" rel="noopener" href="https://demo.addtocart.ai/?acai_ask=I%20need%20a%20gift%20for%20my%20sister%2C%20she%20is%20into%20gaming">Electronics</a> <a data-cta="live-shop" target="_blank" rel="noopener" href="https://wp-demo-en.addtocart.ai/?acai_ask=I%27m%20making%20pasta%20for%204">Groceries</a></p></section>
+
+<section class="dawn">
+  <div class="dp" data-door><div><div><picture><source media="(min-width:900px)" type="image/webp" srcset="img/dawn-l.webp?v=6e885fba"><img loading="lazy" src="img/dawn-p.webp?v=256e83d0" alt="A hand opens a shop door; morning light falls in." width="1024" height="1536"></picture></div></div></div>
+  <div class="dw">
+    <h2 class="d2"><span>By morning, </span><span>you know too.</span></h2>
+    <dl>
+      <div><dt>They asked</dt><dd class="d3">“Is it light?”</dd></div>
+      <div><dt>It sold</dt><dd class="d3">First Cast Fly Rod Set, $89</dd></div>
+      <div><dt>They wanted</dt><dd class="d3"><span>Left-handed reels. </span><span>You don’t sell them. Yet.</span></dd></div>
+    </dl>
+    <p class="note">An example morning at Pike &amp; Daughter. Orders are counted in WooCommerce.</p>
+  </div>
+</section>
+
+<section class="start">
+  <ol>
+    <li><h3 class="d3">Type your shop’s address.</h3><p>It answers with your own products. No account.</p></li>
+    <li><h3 class="d3">Put it in.</h3><p>A plugin for WooCommerce, one line for Shopify and most others. Or hand our steps to ChatGPT or Claude.</p></li>
+    <li><h3 class="d3">Open the door.</h3><p>Keep it hidden until you like it.</p></li>
+  </ol>
+</section>
+
+<section class="price" id="price">
+  <div class="ph"><h2 class="d2"><span>14 days free.</span></h2><p><a class="free" href="https://app.addtocart.ai/signup" data-cta="signup">250 questions, no card.</a> Then, by the month:</p></div>
+  <ul class="plans">
+    <li><a href="https://app.addtocart.ai/signup?plan=starter" data-plan="starter"><b class="d1">$49</b><span>1,000 questions</span><i>Start free</i></a></li>
+    <li><a href="https://app.addtocart.ai/signup?plan=growth" data-plan="growth"><b class="d1">$149</b><span>5,000 questions</span><i>Start free</i></a></li>
+    <li><a href="https://app.addtocart.ai/signup?plan=professional" data-plan="professional"><b class="d1">$499</b><span>25,000 questions</span><i>Start free</i></a></li>
+  </ul>
+</section>
+
+<section class="qa">
+  <div><h3 class="d3">What if it doesn’t know?</h3><p>It says so. It answers only from your products and pages.</p></div>
+  <div><h3 class="d3">Will it look like my shop?</h3><p>It wears your name and your color, in nine languages.</p></div>
+  <div><h3 class="d3">What about ChatGPT?</h3><p>Shoppers there, and in Claude, can search your shop too, if you turn that on.</p></div>
+</section>
+
+</div>
+
+<div class="film last" style="--long:1.35">
+<div class="stage">
+  <section class="cut on cold still" data-at="0" aria-hidden="true">
+    <div class="clip"><div class="pane"><div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/cold-l.webp?v=e5d4c516"><img loading="lazy" src="img/cold-p.webp?v=817563a0" alt="" width="1024" height="1536"></picture></div></div><div class="words"><p class="d3" data-keep>Every great shop has someone who just knows.</p></div></div></div>
+  </section>
+  <section class="cut end" data-at=".12">
+    <div class="clip"><div class="pane">
+      <div class="cam"><div class="frame"><picture><source media="(min-width:900px)" type="image/webp" srcset="img/end-l.webp?v=fd82a683"><img loading="lazy" src="img/end-p.webp?v=d76a0460" alt="The same wall in morning light. The drawer is open, and the hand holds the screw out to us." width="1024" height="1536"></picture></div></div>
+      <div class="words"><p class="d3" data-keep>Every great shop has someone who just knows.</p><h2 class="d1" data-w=".7"><span>Now yours </span><span>does.</span></h2>
+        <div data-in=".86"><form class="go" data-see="end" action="/try/"><label class="vh" for="a2">Your shop’s address</label><input id="a2" name="shop" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="url" spellcheck="false" enterkeyhint="go" placeholder="yourshop.com" aria-describedby="h2"><button>Meet yours</button><p class="hint" id="h2" data-hint role="status"></p></form></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+</div>
+</main>
+<section class="more" id="stories" aria-labelledby="more-h"><h2 id="more-h">Another way to tell it</h2><p>The same assistant, told ten ways. This was the quiet one.</p><ul class="shelf"><li><a href="/stories/the-street/" data-story="the-street"><img src="/_s/covers/the-street.webp?v=222becfa" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The street</b></a></li><li><a href="/stories/your-name-here/" data-story="your-name-here"><img src="/_s/covers/your-name-here.webp?v=7bca0e81" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Your name here</b></a></li><li><a href="/" data-story=""><img src="/_s/covers/short.webp?v=ce77d1e8" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The short version</b></a></li><li><a href="/stories/the-button/" data-story="the-button"><img src="/_s/covers/the-button.webp?v=2953585b" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The button</b></a></li><li><a href="/stories/half-a-sentence/" data-story="half-a-sentence"><img src="/_s/covers/half-a-sentence.webp?v=09e77437" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Half a sentence</b></a></li><li><a href="/stories/the-marble/" data-story="the-marble"><img src="/_s/covers/the-marble.webp?v=d486fa41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The marble run</b></a></li><li><a href="/stories/the-sticker/" data-story="the-sticker"><img src="/_s/covers/the-sticker.webp?v=efbb797e" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The sticker</b></a></li><li><a href="/stories/first-day/" data-story="first-day"><img src="/_s/covers/first-day.webp?v=56d848b2" width="360" height="640" alt="" loading="lazy" decoding="async"><b>First day</b></a></li><li><a href="/stories/a-hundred-years/" data-story="a-hundred-years"><img src="/_s/covers/a-hundred-years.webp?v=25aa9c41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>A hundred years</b></a></li></ul></section>
+<nav class="links" aria-label="More pages"><a href="/">The short version</a><a href="/pricing/">Prices</a><a href="/integrations/">How it is put in</a><a href="/stories/">All stories</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/press-kit/">Press</a><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="https://carritointeligente.com/" lang="es" hreflang="es">Español</a></nav>
+<dialog class="mine" aria-label="Ask it yourself"></dialog>
+<script type="module" src="/_s/site.js?v=f95a4ebf"></script>
+<script type="module">
+// The phone in the picture is ours, and it works: a tap brings it nearer (on a phone), or it answers where it is (on a desk).
+import {track} from '/_s/site.js?v=f95a4ebf';
+const ask=document.querySelector('.cut.ask'),box=document.querySelector('.mine'),IDS=['sister','washer','boots','office','wedding','pasta','fit','unsure','speaks'];
+let kit,made,talk;
+const get=()=>kit||(kit=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/_s/golden.css?v=8140a19d';l.onload=ok;l.onerror=no;document.head.append(l)}).then(()=>import('/_s/golden.js?v=b8749141')).then(g=>{g.warm(IDS.slice(0,4));return g}));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&getComputedStyle(ask).display!=='none')get()},{rootMargin:'0px'}).observe(ask.querySelector('.screen'));
+const X='<button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 4.5 11 11m0-11-11 11"/></svg></button>';
+async function open(){
+  const {chat}=await get(),wide=innerWidth>899;
+  if(!made){made=document.createElement('div');made.style.height='100%';
+    talk=chat(made,{ids:IDS,links:true,color:'#17363C',onAnswer:id=>track('assistant_asked',{kind:'golden',id}),onOwn:()=>track('assistant_asked',{kind:'own'})});talk.ask('sister');made.tabIndex=-1;made.style.outline='none'}
+  if(wide){const h=document.createElement('div');h.className='held';h.innerHTML=X;h.prepend(made);ask.querySelector('.screen').append(h);h.querySelector('.shut').onclick=()=>{h.remove();ask.querySelector('.it-self').focus({preventScroll:true})}}
+  else{box.innerHTML=X;box.prepend(made);box.showModal();box.querySelector('.shut').onclick=()=>box.close()}
+  if(wide||!matchMedia('(pointer:coarse)').matches)made.querySelector('input').focus({preventScroll:true});else made.focus({preventScroll:true});
+}
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',open));
+</script>
+<script>
+(function(){
+  var root=document.documentElement,doc=document;
+  // The six small buttons answer: a word, and back.
+  doc.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tag button');if(!b||b._w)return;b._w=b.textContent;b.style.minWidth=b.offsetWidth+'px';b.textContent=b.dataset.done;setTimeout(function(){b.textContent=b._w;b._w=''},1700)});
+  if(!root.classList.contains('js'))return;
+  var clamp=function(x){return x<0?0:x>1?1:x},soft=function(x){x=clamp(x);return x*x*(3-2*x)};
+  // The slow cut: the words leave, the next picture stands ajar, waits, opens; then its own words come.
+  var SLOW={gone:.13,a:.18,b:.25,open:.72,say:.73,step:.034,fade:.1},FAST={gone:.05,a:.05,b:.07,open:.27,say:.275,step:.007,fade:.06},AJAR=.075;
+  function ajar(u,k){
+    if(u<=0)return 0;
+    if(u<k.a)return AJAR*soft(u/k.a);
+    if(u<k.b)return AJAR+.01*(u-k.a)/(k.b-k.a);
+    return AJAR+.01+(1-AJAR-.01)*soft((u-k.b)/(k.open-k.b));
+  }
+  function words(p){
+    [].forEach.call(p.querySelectorAll(':scope>span'),function(l){
+      var t=l.textContent.trim().split(/\s+/);l.textContent='';
+      t.forEach(function(s,i){var w=doc.createElement('span');w.className='w';w.textContent=s;l.appendChild(w);l.appendChild(doc.createTextNode(' '))});
+    });
+    return [].slice.call(p.querySelectorAll('.w'));
+  }
+  var see=function(e,o){o=o.toFixed(3);if(e._o!==o){e.style.opacity=o;e._o=o}};
+  var move=function(e,t){if(e._t!==t){e.style.transform=t;e._t=t}};
+
+  function Film(film){
+    var stage=film.querySelector('.stage'),W,V,top,end,was=null,calm=film.classList.contains('last');
+    var cuts=[].map.call(film.querySelectorAll('.cut'),function(el,i){
+      if(i){var s=doc.createElement('div');s.className='shade';el.appendChild(s)}
+      var type=el.querySelector('[data-type]'),k=el.classList.contains('shop')?FAST:SLOW;
+      var c={el:el,at:+el.dataset.at,k:k,pane:el.querySelector('.pane'),cam:el.querySelector('.cam'),
+        leave:[].slice.call(el.querySelectorAll('.words>:not([data-keep]):not([data-in])')),
+        lines:[].map.call(el.querySelectorAll('[data-w]'),function(p){return {from:p.dataset.w?+p.dataset.w:k.say,w:words(p)}}),
+        ins:[].map.call(el.querySelectorAll('[data-in]'),function(p){return {from:p.dataset.in?+p.dataset.in:k.say,el:p}}),
+        type:type,typeAt:type?+type.dataset.type:0,said:type?type.textContent:'',
+        steps:[].slice.call(el.querySelectorAll('[data-step]')),talk:el.querySelector('.cs'),st:0,ready:!i,g:i?0:1};
+      if(type)type.textContent='';
+      return c;
+    });
+    var STEP=[.84,1.02,1.18,1.42,1.56];
+    // A picture opens when it has arrived; until then the one before it stays, with its words.
+    function fetch(c){
+      c.asked=true;var p=[].filter.call(c.el.querySelectorAll('.cam img'),function(e){e.loading='eager';return e.offsetParent!==null||!e.classList.contains('whole')});
+      var done=function(){if(!c.ready){c.ready=true;ask()}};setTimeout(done,9000);
+      Promise.all(p.filter(function(e){return getComputedStyle(e).display!=='none'}).map(function(e){return e.decode?e.decode().catch(function(){}):0})).then(done);
+    }
+    function state(c,s){if(s&&!c.asked)setTimeout(fetch,0,c);if(c.st!==s){c.st=s;c.el.className=c.el.className.replace(/ (on|near)\b/g,'')+(s?s>1?' on':' near':'')}}
+    function talk(c){                                               // how far the conversation has to move up, measured once
+      var box=c.talk.parentNode.getBoundingClientRect(),st=stage.getBoundingClientRect();
+      c.room=Math.min(box.bottom,st.top+V)-box.top;c.ends=c.steps.map(function(e){return e.offsetTop+e.offsetHeight});
+    }
+    this.size=function(v){V=v;W=stage.clientWidth;top=film.getBoundingClientRect().top+scrollY;end=film.offsetHeight/v;was=null;cuts.forEach(function(c){c.ends=null})};
+    this.goal=function(y){return (y-top)/V};this.again=function(){was=null};
+    this.draw=function(s,dt){
+      var late=false;cuts.forEach(function(c){if(c.ready&&c.g<1){c.g=s<=c.at?1:Math.min(1,c.g+dt/520);late=true}});
+      var U=function(c){var u=s-c.at;return u>0?c.ready?u*soft(c.g):0:u};
+      s=Math.max(-2.3,Math.min(s,end+.2));if(s===was&&!late)return false;was=s;            // out of sight: nothing to do
+      for(var i=0;i<cuts.length;i++){
+        var c=cuts[i],k=c.k,u=i?U(c):s+9,p=i?ajar(u,k):1,n=cuts[i+1],q=n?ajar(U(n),n.k):0;
+        var show=p>0&&q<1;
+        state(c,show?2:(touched?Math.abs(s-c.at)<2.2||(i&&Math.abs(s-c.at-1.2)<2):i<2&&s>-.5&&loaded)?1:0);
+        if(!show)continue;
+        if(c.talk&&!c.ends)talk(c);
+        var x=Math.round((1-p)*W),y=-x-(calm?0:Math.round(q*W*.03));
+        move(c.el,'translate3d('+x+'px,0,0)');move(c.pane,'translate3d('+y+'px,0,0)');
+        if(!calm&&i)move(c.cam,'scale('+(1.04-.04*soft(u/(k.open*1.7))).toFixed(4)+')');
+        var stay=n?1-soft(U(n)/n.k.gone):1;
+        c.leave.forEach(function(e){see(e,stay)});
+        if(i===0)c.el.style.pointerEvents=stay<.1?'none':'';
+        c.lines.forEach(function(l){l.w.forEach(function(w,j){see(w,soft((u-l.from-j*k.step)/k.fade))})});
+        c.ins.forEach(function(e){see(e.el,Math.min(stay,soft((u-e.from)/k.fade)))});
+        if(c.type){var m=Math.round(c.said.length*clamp((u-c.typeAt)/.4));if(m!==c.m){c.type.textContent=c.said.slice(0,m);c.m=m}}
+        if(c.talk){var shift=0;
+          c.steps.forEach(function(e,j){var o=soft((u-STEP[j])/.1);see(e,o);
+            shift+=(Math.max(0,c.ends[j]+14-c.room)-shift)*o;move(e,'translate3d(0,'+((1-o)*10).toFixed(1)+'px,0)')});
+          move(c.talk,'translate3d(0,'+(-shift).toFixed(1)+'px,0)')}
+      }
+      return late;
+    };
+  }
+
+  // Below the film: the same two gestures, in the ordinary flow of the page.
+  var says=[].map.call(doc.querySelectorAll('.think .d1'),function(p){return {el:p,w:words(p)}});
+  var doors=[].map.call(doc.querySelectorAll('[data-door]'),function(e){return {el:e,a:e.firstElementChild,b:e.firstElementChild.firstElementChild}});
+  function flow(V,y){                                                // y is read once a frame, places once a size
+    says.forEach(function(s){var t=s.top-y;if(t>V*1.2||t<-V)return;
+      var u=(V*.86-t)/(V*.42);s.w.forEach(function(w,j){see(w,.14+.86*soft((u-j/s.w.length*.7)/.3))})});
+    doors.forEach(function(d){var t=d.top-y;if(t>V*1.2||t<-V*1.4)return;
+      var p=AJAR+(1-AJAR)*soft((V*.88-t)/(V*.5)),x=Math.round((1-p)*d.wide);
+      move(d.a,'translate3d('+x+'px,0,0)');move(d.b,'translate3d('+(-x)+'px,0,0)')});
+  }
+
+  var films=[].map.call(doc.querySelectorAll('.film'),function(f){return new Film(f)}),now=[],V=innerHeight,running=false,last=0,wide=innerWidth,touched=scrollY>40,loaded=false;
+  addEventListener('load',function(){loaded=true;now=[];films.forEach(function(f){f.again()});ask()});
+  function size(){
+    var m=doc.createElement('div');m.style.cssText='position:absolute;top:0;height:100svh;visibility:hidden';doc.body.appendChild(m);V=m.offsetHeight||innerHeight;m.remove();
+    films.forEach(function(f){f.size(V)});
+    says.concat(doors).forEach(function(s){var r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.wide=r.width});now=[];ask();
+  }
+  function frame(t){
+    var dt=Math.min(64,t-last||16),busy=false,y=scrollY;last=t;
+    films.forEach(function(f,i){var g=f.goal(y);
+      if(now[i]===undefined||Math.abs(g-now[i])>3)now[i]=g;
+      now[i]+=(g-now[i])*(1-Math.exp(-dt/85));
+      if(Math.abs(g-now[i])<.0006)now[i]=g;else busy=true;
+      if(f.draw(now[i],dt))busy=true});
+    flow(V,y);
+    if(busy)requestAnimationFrame(frame);else running=false;
+  }
+  function ask(){if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
+  addEventListener('scroll',function(){if(!touched){touched=true;films.forEach(function(f){f.again()})}ask()},{passive:true});
+  addEventListener('resize',function(){if(innerWidth!==wide||innerWidth>899){wide=innerWidth;size()}});
+  size();addEventListener('load',size);doc.fonts&&doc.fonts.ready.then(size);
+  requestAnimationFrame(function(){root.classList.add('lit')});
+})();
+</script>
+</body>
+</html>

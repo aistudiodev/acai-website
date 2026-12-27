@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-story="half-a-sentence">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Half a sentence is enough. | Add To Cart AI</title><meta name="description" content="The AI assistant for your online shop. It answers from your own products, fills the cart and says so when it does not know. 14 days free, no card."><link rel="canonical" href="https://addtocart.ai/"><link rel="icon" href="/_s/mark.svg?v=d9fc4dcf" type="image/svg+xml"><link rel="icon" href="/icon.png?v=9b3456be" type="image/png"><meta property="og:type" content="website"><meta property="og:site_name" content="Add To Cart AI"><meta property="og:url" content="https://addtocart.ai/stories/half-a-sentence/"><meta property="og:title" content="Half a sentence is enough."><meta property="og:description" content="The AI assistant for your online shop. It answers from your own products, fills the cart and says so when it does not know. 14 days free, no card."><meta property="og:image" content="https://addtocart.ai/_s/og/half-a-sentence.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/_s/site.css?v=4e5d9663"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.came{view-transition-name:story}
+.came::view-transition{background:#f5f3ef}
+.came::view-transition-old(root){animation:op-away .3s ease-out both}
+.came::view-transition-group(story){animation-duration:.43s;animation-timing-function:cubic-bezier(.45,0,.1,1);overflow:clip}
+.came::view-transition-image-pair(story){overflow:clip;animation:op-square .43s cubic-bezier(.45,0,.1,1) both}
+.came::view-transition-old(story){animation:op-away .18s .22s ease both;mix-blend-mode:normal;z-index:1}
+.came::view-transition-new(story){animation:none;mix-blend-mode:normal}
+.came::view-transition-group(spark){animation-duration:.43s;animation-timing-function:cubic-bezier(.45,0,.1,1);z-index:2}
+.came::view-transition-old(spark){animation:op-away .16s .3s both;mix-blend-mode:normal;z-index:1}.came::view-transition-new(spark){animation:op-here .16s .3s both;mix-blend-mode:normal}
+@keyframes op-away{to{opacity:0}}@keyframes op-here{from{opacity:0}}@keyframes op-square{from{border-radius:min(7.5vw,40px)}to{border-radius:0}}</style>
+<script>/* a cover becomes this page, and a cover on this page becomes the next one */
+(function(w,d,r){var how,S=function(k,v){try{return v===undefined?sessionStorage['acai.'+k]:v===null?sessionStorage.removeItem('acai.'+k):sessionStorage['acai.'+k]=v}catch(e){}},n=function(e,v){if(e)e.style.viewTransitionName=v};
+how=S('how');if(how)r.dataset.how=how; /* <html data-how>: he comes from a cover, which has shown the first scene complete: no entrance needed */
+var seen=function(){try{var s=r.dataset.story;if(s=='the-short-version')s=r.classList.contains('opening')?'':'short';var l=(localStorage['acai.seen']||'').split(',').filter(function(x){return x&&x!=s});if(s&&!/^(page|stories|try)$/.test(s)){l.push(s);localStorage['acai.seen']=l.join()}}catch(e){}};
+if(d.prerendering)d.addEventListener('prerenderingchange',function(){S('how',null);seen()},{once:true});else seen();
+w.addEventListener('pagereveal',function(e){var m=d.querySelector('.mark'),off=function(){r.classList.remove('came');n(m,'')};how=S('how')||how;if(!e.viewTransition||!how)return;r.classList.add('came');n(m,'spark');e.viewTransition.finished.then(off,off);how=0});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-story]'),i=a&&a.querySelector('img');if(!i||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;d.querySelectorAll('[data-taken]').forEach(function(x){n(x,'')});i.dataset.taken='';n(i,'story')});
+w.addEventListener('pageshow',function(e){if(e.persisted)d.querySelectorAll('[data-taken]').forEach(function(x){n(x,'')})})})(window,document,document.documentElement)</script>
+
+<meta name="theme-color" content="#ECEBE6">
+<link rel="preload" href="font/ysabeau.woff2?v=a057fbae" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Ysabeau;src:url(font/ysabeau.woff2?v=a057fbae) format("woff2");font-weight:280 600;font-display:swap}
+@font-face{font-family:Chat;src:url(/_s/chat.woff2?v=74bf4c04) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Ysabeau Fallback";src:local("Gill Sans"),local("Trebuchet MS"),local("Roboto");size-adjust:92%}
+
+/* ---- one scale each ---------------------------------------------------------- */
+:root{
+  --ink:#1B1C1A; --soft:#2C2E2A; --day:#ECEBE6; --wood:#E6DDD0; --plate:#fff;
+  /* six sizes */
+  --t1:min(14.4vw,92px); --t2:min(8.9vw,60px); --t3:min(6.7vw,44px); --t4:18px; --t5:16.5px; --t6:15.5px;
+  /* one step: 4 8 12 20 32 52 84 136 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:20px; --s5:32px; --s6:52px; --s7:84px;
+  --m:20px; --ts:1; --V:100vh; --V:100svh; --u:calc(var(--V)/100);
+  --ease:cubic-bezier(.3,0,.1,1);
+}
+@media (min-width:900px){:root{--t1:min(8.4vw,13.4vh);--t2:min(5vw,8vh);--t3:min(3.1vw,5vh);--t4:max(19px,min(1.74vw,2.8vh));--t5:max(18px,min(1.6vw,2.56vh));--t6:max(16px,min(1.3vw,2.1vh));--m:6.25vw}}
+
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--day)}
+body{font-family:Ysabeau,"Ysabeau Fallback",system-ui,sans-serif;font-weight:440;font-size:var(--t5);line-height:1.4;font-feature-settings:"kern","liga","lnum";color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:none}
+button,input{font:inherit;color:inherit;border:0;background:none;border-radius:0}
+.ts{position:absolute;visibility:hidden;font-family:monospace;font-size:100px;line-height:100px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* display type keeps its size whatever text size the phone is set to: it is large already */
+.d1,.d2,.d3{font-weight:300;letter-spacing:-.022em}
+.d1{font-size:calc(var(--t1)/var(--ts));line-height:.95}
+.d2{font-size:calc(var(--t2)/var(--ts));line-height:1.04;letter-spacing:-.016em}
+.d3{font-size:calc(var(--t3)/var(--ts));line-height:1.12;letter-spacing:-.01em}
+.d1>span,.d2>span,.d3>span{display:block}
+.q>span:first-child{margin-left:-.36em}                 /* the opening quote hangs */
+@media (min-width:900px){.d1{font-weight:285}}
+
+/* ---- the address, on a name plate -------------------------------------------- */
+.go{position:relative;display:flex;width:100%;max-width:440px;background:var(--plate);border-radius:5px;box-shadow:0 0 0 1px rgba(27,28,26,.13),0 1px 1px rgba(60,50,40,.05),6px 9px 18px -4px rgba(60,50,40,.16)}
+.go:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.go input{flex:1;min-width:0;height:56px;padding:0 0 1px 16px;outline:0;font-size:var(--t4)}
+.go input::placeholder{color:#686B65;opacity:1}
+.go button{flex:none;margin:5px;padding:0 17px 1px;background:var(--ink);color:#fff;font-weight:560;font-size:var(--t5);border-radius:3px;cursor:pointer;transition:background-color .3s var(--ease)}
+.go button:hover{background:#3A3C37}
+.go button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.hint{position:absolute;z-index:3;left:0;top:calc(100% + 8px);max-width:100%;background:var(--ink);color:#fff;border-radius:4px;padding:8px 13px 9px;line-height:1.25;font-size:var(--t5)}.hint:empty{display:none}
+
+/* ---- head --------------------------------------------------------------------- */
+.head{position:absolute;z-index:60;inset:0 0 auto;height:64px;padding:0 var(--m);display:flex;align-items:center;justify-content:space-between}
+.head a{line-height:44px}
+.head .name{display:inline-flex;align-items:center;gap:.4em;font-size:calc(21px/var(--ts));font-weight:500;letter-spacing:-.01em}.head .mark{width:1.22em;height:1.22em}
+@media (max-width:899px){.head nav a:first-child{display:none}}
+.head nav{display:flex;gap:18px}.head nav a{font-size:calc(17px/var(--ts))}
+@media (min-width:900px){.head{height:92px}.go input{height:62px;padding-left:18px}.go button{padding:0 20px 1px}.head .name{font-size:27px}.head nav{gap:var(--s5)}.head nav a{font-size:21px}}
+/* ---- the counter ---------------------------------------------------------------
+   One wall, one long board, and what people put on it. Heights are parts of --V (the visible
+   height): the board begins at .53, a thing in the middle of it stands at .80, its edge is at .94. */
+.scene{position:relative;overflow:hidden;isolation:isolate;min-height:var(--V)}
+.room,.strips i{--a:color-mix(in srgb,var(--room) 38%,#fff);background:var(--room);
+  background:linear-gradient(102deg,var(--a) 0,color-mix(in srgb,var(--a) 45%,var(--room)) 22%,var(--room) 48%,color-mix(in srgb,var(--room) 40%,var(--deep)) 78%,var(--deep) 100%)}
+.room{position:absolute;inset:0}
+.room.strips{display:flex;background:none}.strips i{flex:1}
+.say{position:relative;z-index:4;padding:84px var(--m) 0}
+.lead{font-size:var(--t4);line-height:1.34;margin:16px 0 18px}
+.open .lead{max-width:22em;text-wrap:balance}
+.lead span,.note span{display:block}
+.note{font-size:var(--t4);line-height:1.34;margin-top:14px;color:var(--soft)}
+.no .d1{margin-top:12px}
+.yet .note{font-size:var(--t5);margin-top:4px}
+.list p{font-size:var(--t4);line-height:1.34;margin-top:5px;color:var(--soft);max-width:25em;text-wrap:pretty}
+.list div+div{margin-top:26px}
+.try{display:inline-block;margin-top:10px;font-size:var(--t5);line-height:44px;font-weight:540}
+.try span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.try i{font-style:normal;display:inline-block;margin-left:.35em;transition:transform .3s var(--ease)}.try:hover i{transform:translateX(4px)}
+@media (max-width:899px){.room.strips .desk,.thing.desk{display:none!important}}
+@media (min-width:900px){
+  .say{padding-top:calc(92px + .6vh)}
+  .open .side{position:absolute;right:var(--m);top:calc(var(--V)*.262);width:min(31vw,560px)}
+  .open .lead{margin:0 0 20px}
+  .aside{position:absolute;right:var(--m);top:calc(92px + var(--V)*.045);width:min(31vw,560px)}.aside .note{margin:0}
+  .list{display:grid;grid-template-columns:1.07fr 1fr 1fr;gap:0 min(2.9vw,56px)}.list div+div{margin:0}.list p{margin-top:12px;max-width:none}
+  .thing.phone{display:none!important}
+  .high .say{padding-top:calc(92px + .6vh + var(--t2)*.2)}.list .d3{font-size:calc(min(2.66vw,4.3vh)/var(--ts));font-weight:340;text-wrap:balance}
+  .morn .d2>span{display:inline}.morn .d2>span:nth-child(2)::after{content:"\A";white-space:pre}
+  .yet>*{margin-left:calc(100% - min(31vw,560px))!important}.yet .note{margin-top:6px}
+}
+
+/* ---- things ---- */
+.thing{--px:var(--x);--py:var(--y);--pw:var(--w)}
+@media (min-width:900px){.thing{--px:var(--xd);--py:var(--yd);--pw:var(--wd)}}
+.thing img{position:absolute;max-width:none}
+.tag .im{width:min(87vw,340px);height:calc(var(--V)*.118)}
+.card{display:grid;grid-template-columns:37% 1fr;grid-template-rows:auto auto;column-gap:8px;align-content:center;height:100%;padding:0 0 1px 16px;transition:translate .25s var(--ease);background:#fff;border-radius:3px;transform:rotate(var(--r));box-shadow:0 1px 0 #d8d2c8,0 2px 2px rgba(70,58,46,.30),0 5px 7px -1px rgba(70,58,46,.24),12px 5px 22px -4px rgba(70,58,46,.30)}
+.card .d2{grid-area:1/1;align-self:end;line-height:1}.card span{font-size:var(--t5);line-height:1.18;color:var(--soft);grid-column:2;white-space:nowrap}.card .nm{font-weight:560;color:var(--ink);align-self:end}.card i{grid-area:2/1;font-style:normal;font-size:var(--t5);line-height:1.18;font-weight:560;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.card:hover,.card:focus-visible{translate:0 -6px}.card:hover i{text-decoration-thickness:2px}
+@media (min-width:900px){.tag .im{width:min(24.5vw,39vh);height:auto}
+  .card{display:block;padding:min(1.5vw,2.4vh) 0 min(1.7vw,2.7vh) min(1.9vw,3vh)}
+  .card .d2{display:block;font-size:calc(min(7.8vw,12.4vh)/var(--ts));margin:min(.5vw,.8vh) 0 min(.6vw,1vh) -.03em}.card span{display:block;font-size:var(--t4)}.card i{display:inline-block;font-size:var(--t4);margin-top:min(.7vw,1.1vh)}}
+.plate .im{width:min(100vw - 2*var(--m),520px)}
+.plate .go{max-width:none;box-shadow:0 1px 0 #d8d2c8,0 2px 2px rgba(70,58,46,.32),0 6px 8px -1px rgba(70,58,46,.26),14px 7px 26px -4px rgba(70,58,46,.34)}
+@media (min-width:900px){.plate .im{width:min(36vw,560px)}.plate .go input{height:72px;padding-left:22px;font-size:calc(var(--t4)*1.15)}.plate .go button{margin:7px;padding:0 28px;font-size:var(--t4)}}
+.glow{position:absolute;z-index:2;width:calc(var(--V)*.9);height:calc(var(--V)*.9);left:calc(50% + 29vw - var(--V)*.45);top:calc(var(--V)*-.03);border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,166,.58),rgba(255,226,172,.44) 20%,rgba(255,229,180,.27) 40%,rgba(255,232,190,.12) 62%,rgba(255,236,200,.035) 82%,rgba(255,240,214,0));pointer-events:none}
+@media (min-width:900px){.glow{width:calc(var(--V)*1.2);height:calc(var(--V)*1.2);left:calc(50% + 27vw - var(--V)*.6);top:calc(var(--V)*-.2)}}
+
+/* ---- the chat, as it is: every length counts in --s ------------------------------ */
+.chat{--s:min(1.18px,calc(100vw/360));--cut:100px;--green:#15803D;position:absolute;z-index:50;left:0;right:0;top:var(--cut);bottom:0;overflow:hidden;background:#F5F4F0;color:#111827;border-radius:calc(var(--s)*14) calc(var(--s)*14) 0 0;font-family:Chat,system-ui,sans-serif;font-weight:400;font-size:calc(var(--s)*16/var(--ts));line-height:1.45}
+.chat svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chat b{font-weight:600}
+.ch{position:absolute;z-index:3;left:0;right:0;top:0;height:calc(var(--s)*62);background:#fff;border-bottom:1px solid #EBE7E0;padding:calc(var(--s)*10) calc(var(--s)*16) 0;display:grid;grid-template-columns:calc(var(--s)*21) 1fr calc(var(--s)*20) calc(var(--s)*20);align-content:start;align-items:center}
+.ch b{font-size:calc(var(--s)*16/var(--ts));line-height:1.35}
+.ch small{grid-column:1/3;grid-row:2;font-size:calc(var(--s)*12.500/var(--ts));line-height:1.4;color:#6B7280}.ch small span{color:#374151}
+.ch .sp{width:calc(var(--s)*16);fill:#16A34A;stroke:none}
+.ch .dt,.ch .xx{grid-row:1/3;width:calc(var(--s)*19);color:#6B7280}.ch .dt{grid-column:3;stroke-width:2.4;margin-left:calc(var(--s)*-14)}.ch .xx{grid-column:4}
+.cs{padding:calc(var(--s)*76) calc(var(--s)*16) calc(var(--s)*138);display:flex;flex-direction:column}
+.photo{position:relative;z-index:2;align-self:flex-end;width:calc(var(--s)*120);height:calc(var(--s)*120);border-radius:calc(var(--s)*8)}
+.me{align-self:flex-end;background:#fff;border-radius:calc(var(--s)*14);padding:calc(var(--s)*8) calc(var(--s)*13);margin-top:calc(var(--s)*8);font-weight:500;box-shadow:0 1px 2px rgba(17,24,39,.05)}
+.pc{margin-top:calc(var(--s)*14);width:calc(var(--s)*286);background:#fff;border:1px solid #EBE7E0;border-radius:calc(var(--s)*16);padding:calc(var(--s)*12);box-shadow:0 calc(var(--s)*6) calc(var(--s)*16) rgba(17,24,39,.05)}
+.pic{height:calc(var(--s)*172);width:calc(var(--s)*172);margin:0 auto calc(var(--s)*8)}
+.pc b{display:block;font-size:calc(var(--s)*15/var(--ts));line-height:1.4}
+.pc div{display:flex;gap:calc(var(--s)*8);margin-top:calc(var(--s)*9)}
+.st,.ad{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*42);border-radius:calc(var(--s)*21);font-size:calc(var(--s)*14.500/var(--ts));font-weight:500}
+.st{flex:none;width:calc(var(--s)*108);justify-content:space-between;padding:0 calc(var(--s)*15);border:1px solid #EBE7E0;color:#374151}
+.st i{position:relative;width:calc(var(--s)*11);height:1.5px;background:currentColor}.st .pl:after{content:"";position:absolute;inset:0;background:currentColor;transform:rotate(90deg)}
+.ad{flex:1;background:var(--green);color:#fff;font-weight:600}
+.it{margin-top:calc(var(--s)*14);padding:0 calc(var(--s)*2);max-width:calc(var(--s)*440)}
+.ci{position:absolute;z-index:3;left:calc(var(--s)*12);right:calc(var(--s)*12);bottom:calc(var(--s)*12);height:calc(var(--s)*46);background:#fff;border:1px solid #EBE7E0;border-radius:calc(var(--s)*16);display:flex;align-items:center;gap:calc(var(--s)*12);padding:0 calc(var(--s)*8) 0 calc(var(--s)*13);color:#6B7280}
+.ci span{flex:1;font-size:calc(var(--s)*15.500/var(--ts))}
+.ci>svg{width:calc(var(--s)*24);color:#4B5563}
+.ci i{width:calc(var(--s)*30);height:calc(var(--s)*30);border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center}.ci i svg{width:calc(var(--s)*15)}
+.cap{padding-top:28px}
+button.ci{cursor:pointer;text-align:left}
+.more-asks{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--s)*64);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px calc(var(--s)*12) 6px;background:linear-gradient(rgba(245,244,240,0),#F5F4F0 34%)}.more-asks::-webkit-scrollbar{display:none}
+.more-asks button{flex:none;min-height:44px;padding:0 15px;border:1px solid #DDD8CE;border-radius:22px;background:#fff;white-space:nowrap;cursor:pointer;font-size:calc(var(--s)*14.5/var(--ts))}.more-asks button:active{transform:scale(.97)}
+.chat button:focus-visible{outline:2px solid #15803D;outline-offset:2px}
+.own{position:absolute;inset:0;z-index:6}.own .g-chat{width:100%;height:100%;border-radius:0;box-shadow:none;--g:#15803D}
+.shut{position:absolute;z-index:2;right:8px;top:8px;width:44px;height:44px;border-radius:50%;cursor:pointer}.shut svg{display:block;width:20px;margin:auto;stroke:#4B5563;stroke-width:1.8}
+@media (min-width:900px){.own .g-log,.own .g-chips{padding-left:calc(50% - min(34vw,var(--s)*380));padding-right:calc(50% - min(34vw,var(--s)*380))}.own .g-log>*{max-width:520px}.own .g-form{margin-left:calc(50% - min(34vw,var(--s)*380));margin-right:calc(50% - min(34vw,var(--s)*380))}.own .g-chat{font-size:18px}}
+@media (min-width:900px){
+  .chat{--s:calc(min(100vw/1440,var(--V)/900)*1.3);--cut:calc(var(--V)*.185);--col:min(980px*var(--k1),88vw);--k1:1}
+  .cs{width:min(68vw,calc(var(--s)*760));margin:0 auto;padding-left:0;padding-right:0}
+  .ci{left:calc(50% - min(34vw,var(--s)*380));right:calc(50% - min(34vw,var(--s)*380))}.more-asks{padding-left:calc(50% - min(34vw,var(--s)*380));padding-right:calc(50% - min(34vw,var(--s)*380))}
+  .cap{padding-top:calc(var(--V)*.07)}.cap .d3>span{display:inline}
+}
+
+/* ---- standing still: no script, or the reader asked for calm. Each exchange is one finished picture. ---- */
+html:not(.js) .wood,html:not(.js) .shine{display:none}
+html:not(.js) .scene{--bt:var(--btm);--be:var(--bem)}
+@media (min-width:900px){html:not(.js) .scene{--bt:var(--btd);--be:var(--bed)}}
+html:not(.js) .scene::before{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(var(--V)*var(--bt));height:calc(var(--V)*(var(--be) - var(--bt)));background:url(img/board.webp?v=9937991a) 50% 0/max(100%,150vh) 100% no-repeat}
+html:not(.js) .scene::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(var(--V)*var(--be) - 1px);height:calc(var(--V)*(1 - var(--be)) + 2px);background:url(img/edge.webp?v=339cd941) 0 0/auto calc(var(--V)*.18) repeat-x #DCD2C5}
+
+html:not(.js) .way,html:not(.js) .scene:not(.many) .back:not(.end *):not(.morn *):not(.high *),html:not(.js) .front,html:not(.js) .morn .phone{display:none}
+html:not(.js) .thing{position:absolute;z-index:20;left:calc(50% + var(--px)*100%);top:calc(var(--V)*var(--py));width:0;height:0}
+html:not(.js) .thing.a{left:min(calc(50% + var(--px)*100%),calc(var(--pw)*var(--V)/100*var(--ax) - 6px))}
+html:not(.js) .thing img{--W:calc(var(--pw)*var(--V)/100);height:auto}
+html:not(.js) .thing .im{z-index:2}
+html:not(.js) .thing img.im{width:var(--W);left:calc(var(--W)*var(--ax)*-1);top:calc(var(--W)*var(--hr)*var(--ay)*-1)}
+html:not(.js) .thing img.sh{width:calc(var(--W)*var(--sw));left:calc(var(--W)*var(--sw)*var(--sax)*-1);top:calc(var(--W)*var(--sw)/var(--sr)*var(--say)*-1)}
+html:not(.js) :is(.tag,.plate) .im{position:absolute;transform:translate(-50%,-100%)}
+html:not(.js) .open .say:first-of-type,html:not(.js) .open .say.one{min-height:var(--V)}
+html:not(.js) .open .two{z-index:30;padding-top:44px;padding-bottom:36px;background:linear-gradient(100deg,#F8F7F5,#EEEDE9 60%,#E3E2DD)}
+html:not(.js) .talk .cap{position:absolute;z-index:30;top:var(--V);left:0;right:0;height:150px;padding-top:36px;background:linear-gradient(100deg,#DDF0E3,#CBE7D3 60%,#B5DAC2)}
+html:not(.js) .talk{min-height:calc(var(--V) + var(--tall) + 130px)}
+html:not(.js) .talk .chat{top:calc(var(--V) + 130px);height:var(--tall)}
+html:not(.js) .talk{--tall:752px}
+html:not(.js) .yet{padding-top:4px}
+html:not(.js) .ring,html:not(.js) .end:not(.rung) .bright{display:none}
+html:not(.js) .rung .glow{filter:brightness(1.04) saturate(1.3)}
+@media (min-width:900px){html:not(.js) .talk{--tall:945px}}
+
+/* ---- in motion: one shot ------------------------------------------------------- */
+.js .film{position:relative;height:calc(var(--L,100vh) + var(--long)*var(--V))}
+.js .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--day)}
+.stop{position:absolute;left:0;width:1px;height:1px}
+.js .scene{position:static;overflow:visible;isolation:auto}
+.js .room{z-index:1;inset:0 auto auto 0;width:100%;height:calc(var(--V)*.92);transform-origin:0 0}
+.js .glow{opacity:0}
+.js .here>.room,.js .here .cm,.js .here .cs,.js .here .photo{will-change:transform}
+.js .here>.glow{will-change:opacity}
+.js .here>.say.on,.js .here>.chat{will-change:transform,opacity}
+.js .say{position:absolute;z-index:17;left:0;top:0;width:100%;visibility:hidden}
+.js .say.on{visibility:visible}
+.js .yet{top:calc(84px + var(--t2)*4.16/var(--ts)*var(--ts) + 2px);padding-top:0}
+@media (min-width:900px){.js .yet{top:calc(92px + .6vh + var(--t2)*2.08 + 10px)}}
+.js .wood{position:absolute;z-index:10;inset:0;transform-origin:50% 20%;pointer-events:none}
+.slab{transform-style:preserve-3d}
+.slab,.slab img,.lip{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lip{background:url(img/edge.webp?v=339cd941) 0 0/auto 26% repeat-x,linear-gradient(transparent 26%,rgba(78,62,46,.40) 26%,rgba(78,62,46,.17) 33%,rgba(78,62,46,.06) 50%,rgba(78,62,46,.02) 80%) #E2D9CC}
+/* the same window lies on the board: bright on the left, a breath of shade to the right and under the wall */
+.js .shine{position:absolute;z-index:12;left:0;right:0;top:0;transform-origin:50% 0;will-change:transform;pointer-events:none;
+  background:linear-gradient(rgba(74,62,50,.13),rgba(74,62,50,.035) 1.5%,transparent 5%),linear-gradient(100deg,rgba(255,253,248,.5),rgba(255,253,248,0) 40%,rgba(84,72,58,.02) 55%,rgba(84,72,58,.15))}
+.js .thing{position:absolute;left:0;top:0;width:0;height:0}
+.js .thing[data-m]:not(.near){display:none}
+.js .thing img,.js .thing .im{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+.js .thing.on img,.js .thing.on .im{visibility:visible;will-change:transform}
+.js .thing .sh{z-index:18}.js .thing .im{z-index:24}
+.js .thing.q .im{z-index:26}
+.js .thing.back .sh{z-index:14}.js .thing.back .im{z-index:15}
+.js .thing.front .im{z-index:40}
+.js .plate .im,.js .tag .im{z-index:28}
+.js .thing.knob .im{z-index:14}.js .thing.bright .im{z-index:16;opacity:0}.js .thing.ring .im{z-index:25}
+.js .chat{visibility:hidden;opacity:0}
+
+.more{--ink:#1B1C1A;--paper:#ECEBE6;--line:rgba(27,28,26,.16)}
+.more h2{font-weight:300;font-size:calc(var(--t2)/var(--ts));letter-spacing:-.016em;line-height:1.04;padding:0 var(--m)}.more>p{font-size:var(--t4);padding:0 var(--m)}
+.shelf,.links{padding-left:var(--m);padding-right:var(--m)}.shelf li{scroll-margin-left:var(--m)}.shelf b{font-weight:560;font-size:var(--t4)}.links{--line:rgba(27,28,26,.16);background:#ECEBE6;font-size:var(--t5)}
+
+@media (min-width:600px) and (max-width:899px){
+  :root{--m:6vw;--t4:23px;--t5:21px;--t6:18px}
+  .tag .im{width:420px}
+  .more-asks button{font-size:19px}
+  .cap{padding-top:36px}.cap .d3>span{display:inline}
+  .chat{--s:1.3px}
+}
+.thing picture,.slab picture{display:contents}
+.note span{text-wrap:balance}
+.own .g-star{fill:var(--g);stroke:none}
+</style>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<span class="ts" aria-hidden="true">M</span>
+<script>(function(d){var t=d.querySelector('.ts'),f=function(){var k=t.offsetHeight/100;if(k>1.01)d.documentElement.style.setProperty('--ts',k)};f();addEventListener('load',f)})(document)</script>
+<header class="head"><a class="name" href="/"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M11 0h22a11 11 0 0 1 11 11v22a11 11 0 0 1-11 11H11A11 11 0 0 1 0 33V11A11 11 0 0 1 11 0ZM20.329 9.311C20.561 8.206 20.901 7.137 21.062 6.958C21.526 6.441 22.653 6.495 23.010 7.047C23.171 7.279 23.528 8.616 23.832 10.024C24.512 13.233 25.316 15.692 25.977 16.601C27.175 18.241 29.159 19.115 34.129 20.166C36.971 20.772 37.400 21.004 37.400 21.949C37.400 22.929 36.989 23.143 34.093 23.713C31.018 24.320 28.695 24.997 27.640 25.603C25.727 26.708 24.833 28.580 23.886 33.392C23.225 36.779 23.064 37.153 22.188 37.367C21.848 37.456 21.598 37.367 21.258 37.064C20.847 36.708 20.704 36.244 20.132 33.535C19.363 29.792 18.970 28.562 18.219 27.421C17.075 25.710 14.966 24.765 9.961 23.731C7.029 23.125 6.600 22.894 6.600 21.949C6.600 21.040 7.065 20.772 9.532 20.256C12.374 19.685 14.698 19.008 15.806 18.455C18.201 17.243 18.952 15.728 20.329 9.311Z"/></svg>Add To Cart AI</a><nav aria-label="Menu"><a href="#stories">Stories</a><a href="#price">Prices</a><a href="https://app.addtocart.ai/login" data-cta="login">Log in</a></nav></header>
+<main id="top"><div class="film" style="--long:17.7"><div class="stage">
+<div class="wood" aria-hidden="true"><div class="slab"><picture><source media="(max-width:899px)" srcset="img/wood-p.webp?v=af4b25bc"><img src="img/wood.webp?v=a9b85611" alt=""></picture><picture><source media="(max-width:899px)" srcset="img/wood-p.webp?v=af4b25bc"><img src="img/wood.webp?v=a9b85611" alt=""></picture><picture><source media="(max-width:899px)" srcset="img/wood-p.webp?v=af4b25bc"><img src="img/wood.webp?v=a9b85611" alt=""></picture><picture><source media="(max-width:899px)" srcset="img/wood-p.webp?v=af4b25bc"><img src="img/wood.webp?v=a9b85611" alt=""></picture></div><div class="lip"></div></div><div class="shine" aria-hidden="true"></div>
+
+<section class="scene open" data-at="0" data-to=".12" data-x="0" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#EEEDE9;--deep:#D9D8D3">
+  <div class="room"></div>
+  <div class="say one"><h1 class="d1"><span>Half a sentence </span><span>is enough.</span></h1>
+    <div class="side"><p class="lead">Add To Cart AI stands behind the counter of any online shop.</p><form class="go" data-see="opening" action="/try/"><label class="vh" for="a1">Your shop’s address</label><input id="a1" name="shop" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="url" spellcheck="false" enterkeyhint="go" placeholder="yourshop.com" aria-describedby="h1"><button>Meet yours</button><p class="hint" id="h1" data-hint role="status"></p></form></div></div>
+  <div class="say two" data-x=".07" data-from=".75" data-to="1.2"><p class="d2 q"><span>“boots my daughter </span><span>won’t grow out of </span><span>by March”</span></p><div class="aside"><a class="try" href="https://demo.addtocart.ai/merrifold?acai_ask=boots%20my%20daughter%20won%27t%20grow%20out%20of%20by%20March" target="_blank" rel="noopener" data-cta="live-shop"><span>Ask it yourself</span><i aria-hidden="true">›</i></a></div></div>
+  <div class="thing a" style="--x:-0.12;--y:0.825;--w:54;--xd:-0.17;--yd:0.8;--wd:84;--ax:0.7356;--ay:0.9537;--hr:0.4871;--sw:0.9781;--sax:0.668;--say:0.7667;--sr:4.1" data-m='{"w":1509.0,"h":735.0,"ax":0.7356,"ay":0.9537,"sw":0.9781,"sax":0.668,"say":0.7667,"sr":4.1,"tp":[17,22,22,26,34,37,40,42,44,40,33,12,8,7,7,1,0,1,2,3,5,46,52,57]}' data-p="-.12,.825,54" data-d="-.17,.80,84" data-wait="820"><img class="sh" src="img/a-boots-s.webp?v=62e47f5e" alt=""><picture><source media="(max-width:899px)" srcset="img/a-boots-p.webp?v=07d51fff"><img class="im" src="img/a-boots.webp?v=61d4556a" alt="The shopkeeper’s hand sets down a pair of warm winter boots, two sizes bigger." width="1200" height="584" decoding="async"></picture></div>
+  <div class="thing q" style="--x:0.22;--y:0.875;--w:26;--xd:0.19;--yd:0.83;--wd:38;--ax:0.3822;--ay:0.5031;--hr:1.6963;--sw:1.2702;--sax:0.3127;--say:0.4023;--sr:2.0677" data-m='{"w":866.0,"h":1469.0,"ax":0.3822,"ay":0.5031,"sw":1.2702,"sax":0.3127,"say":0.4023,"sr":2.0677,"tp":[39,37,37,36,36,35,34,31,2,1,0,0,0,0,0,0,0,0,0,0,1,2,23,87]}' data-p=".22,.875,26" data-d=".19,.83,38"><img class="sh" src="img/q-boot-s.webp?v=e5207f9e" alt=""><picture><source media="(max-width:899px)" srcset="img/q-boot-p.webp?v=c24c020d"><img class="im" src="img/q-boot.webp?v=483278fb" alt="A child’s hand puts one small, scuffed red boot on a pale wooden counter." width="866" height="1469" decoding="async"></picture></div>
+</section>
+<section class="scene way" data-at=".75" data-to="1.2" data-x=".055" data-k="1.12" data-kd="1.08" style="--btm:0.5696;--bem:1.0288;--btd:0.5564;--bed:0.9992">
+  <div class="thing back" style="--x:0;--y:0.7208;--w:22.4;--xd:0;--yd:0.7022;--wd:21.6;--ax:0.5;--ay:0.9453;--hr:0.7511;--sw:1.3653;--sax:0.4064;--say:0.3981;--sr:2.9029" data-m='{"w":438.0,"h":329.0,"ax":0.5,"ay":0.9453,"sw":1.3653,"sax":0.4064,"say":0.3981,"sr":2.9029}' data-p="0,.665,20" data-d="0,.665,20" data-o=".45"><img class="sh" src="img/books-s.webp?v=74d56ea0" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/books-p.webp?v=32ef2899"><img class="im" src="img/books.webp?v=8db20429" alt="" width="438" height="329" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.7096;--w:10.752;--xd:0;--yd:0.6914;--wd:10.368;--ax:0.5;--ay:0.954;--hr:3.177;--sw:2.0177;--sax:0.2149;--say:0.3519;--sr:1.1068" data-m='{"w":226.0,"h":718.0,"ax":0.5,"ay":0.954,"sw":2.0177,"sax":0.2149,"say":0.3519,"sr":1.1068}' data-p="0,.655,9.6" data-d="0,.655,9.6" data-o=".565"><img class="sh" src="img/trumpet-s.webp?v=b6fadb1c" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/trumpet-p.webp?v=9ec153ec"><img class="im" src="img/trumpet.webp?v=1509867a" alt="" width="226" height="718" loading="lazy" decoding="async"></picture></div>
+  <div class="thing front" style="--x:0;--y:1.2528;--w:64.96;--xd:0;--yd:1.2152;--wd:62.64;--ax:0.5;--ay:0.9402;--hr:1.6124;--sw:1.0;--sax:0.5;--say:0.5;--sr:1.0" data-m='{"w":467.0,"h":753.0,"ax":0.5,"ay":0.9402,"sw":1.0,"sax":0.5,"say":0.5,"sr":1.0}' data-p="0,1.14,58" data-d="0,1.14,58" data-o=".33"><picture><source media="(max-width:899px)" srcset="img/olive-n-p.webp?v=2206044d"><img class="im" src="img/olive-n.webp?v=48486033" alt="" width="360" height="580" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene" data-at="2.1" data-to="2.6" data-x="1.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#F9CF4F;--deep:#EDB427">
+  <div class="room"></div>
+  <div class="say"><p class="d2 q"><span>“the plastic thing </span><span>that goes in the wall </span><span>before the screw”</span></p><div class="aside"><p class="note"><span>He didn’t know what it’s called. </span><span>He didn’t have to call you.</span></p><a class="try" href="https://demo.addtocart.ai/hardware?acai_ask=the%20plastic%20thing%20that%20goes%20in%20the%20wall%20before%20the%20screw" target="_blank" rel="noopener" data-cta="live-shop"><span>Ask it yourself</span><i aria-hidden="true">›</i></a></div></div>
+  <div class="thing a" style="--x:-0.1;--y:0.845;--w:55;--xd:-0.155;--yd:0.85;--wd:74;--ax:0.753;--ay:0.8162;--hr:0.6361;--sw:0.9326;--sax:0.7195;--say:0.6439;--sr:2.6742" data-m='{"w":1514.0,"h":963.0,"ax":0.753,"ay":0.8162,"sw":0.9326,"sax":0.7195,"say":0.6439,"sr":2.6742,"tp":[7,10,12,13,16,17,17,17,17,14,12,8,5,0,0,3,4,6,9,30,55,57,63,72]}' data-p="-.10,.845,55" data-d="-.155,.85,74" data-wait="820"><img class="sh" src="img/a-plugs-s.webp?v=49190ceb" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/a-plugs-p.webp?v=ab0a3124"><img class="im" src="img/a-plugs.webp?v=e2d58c3d" alt="The shopkeeper’s hand puts down three grey wall plugs and their screws." width="1200" height="763" loading="lazy" decoding="async"></picture></div>
+  <div class="thing q live" style="--x:0.23;--y:0.79;--w:31;--xd:0.19;--yd:0.76;--wd:44;--ax:0.2534;--ay:0.45;--hr:1.7441;--sw:0.8307;--sax:-0.2232;--say:-0.9844;--sr:2.625" data-m='{"w":809.0,"h":1411.0,"ax":0.2534,"ay":0.45,"sw":0.8307,"sax":-0.2232,"say":-0.9844,"sr":2.625,"tp":[21,4,3,2,1,1,1,0,0,0,1,3,4,4,6,7,8,9,12,15,35,42,82,90]}' data-p=".23,.79,31" data-d=".19,.76,44"><img class="sh" src="img/q-size-s.webp?v=fd936b40" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/q-size-p.webp?v=b406009d"><img class="im" src="img/q-size.webp?v=cdf035aa" alt="A man’s hand shows a size with thumb and forefinger; there is nothing between them." width="809" height="1411" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.66;--w:17;--xd:0;--yd:0.66;--wd:17;--ax:0.4986;--ay:0.9461;--hr:1.1961;--sw:1.4622;--sax:0.3755;--say:0.3846;--sr:2.0077" data-m='{"w":357.0,"h":427.0,"ax":0.4986,"ay":0.9461,"sw":1.4622,"sax":0.3755,"say":0.3846,"sr":2.0077}' data-p="0,.66,17" data-d="0,.66,17" data-o=".445"><img class="sh" src="img/clock-s.webp?v=58b6c7a6" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/clock-p.webp?v=f692fb8a"><img class="im" src="img/clock.webp?v=70762a07" alt="" width="357" height="427" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.675;--w:19;--xd:0;--yd:0.675;--wd:19;--ax:0.4988;--ay:0.9459;--hr:0.8582;--sw:1.3252;--sax:0.3911;--say:0.3889;--sr:2.5093" data-m='{"w":409.0,"h":351.0,"ax":0.4988,"ay":0.9459,"sw":1.3252,"sax":0.3911,"say":0.3889,"sr":2.5093}' data-p="0,.675,19" data-d="0,.675,19" data-o=".57"><img class="sh" src="img/camera-s.webp?v=84b3648f" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/camera-p.webp?v=6459fa7d"><img class="im" src="img/camera.webp?v=4e488c2a" alt="" width="409" height="351" loading="lazy" decoding="async"></picture></div>
+  <div class="thing front" style="--x:0;--y:1.13;--w:24;--xd:0;--yd:1.13;--wd:24;--ax:0.5;--ay:0.9396;--hr:2.8876;--sw:1.0;--sax:0.5;--say:0.5;--sr:1.0" data-m='{"w":258.0,"h":745.0,"ax":0.5,"ay":0.9396,"sw":1.0,"sax":0.5,"say":0.5,"sr":1.0}' data-p="0,1.13,24" data-d="0,1.13,24" data-o=".36"><picture><source media="(max-width:899px)" srcset="img/bottle-n-p.webp?v=84125b5d"><img class="im" src="img/bottle-n.webp?v=5b4196a8" alt="" width="220" height="635" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene" data-at="3.5" data-to="4" data-x="2.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#F6CFCB;--deep:#EBA9A6">
+  <div class="room"></div>
+  <div class="say"><p class="d2 q" lang="es"><span>“vestido largo para </span><span>una boda de noche, </span><span>soy talla 40 europea”</span></p><div class="aside"><p class="note"><span>Nine languages. </span><span>One counter.</span></p><a class="try" href="https://demo.addtocart.ai/merrifold?acai_ask=vestido%20largo%20para%20una%20boda%20de%20noche%2C%20soy%20talla%2040%20europea" target="_blank" rel="noopener" data-cta="live-shop"><span>Ask it yourself</span><i aria-hidden="true">›</i></a></div></div>
+  <div class="thing a" style="--x:-0.03;--y:0.86;--w:56;--xd:-0.225;--yd:0.86;--wd:80;--ax:0.5756;--ay:0.7709;--hr:0.6252;--sw:0.9344;--sax:0.51;--say:0.7397;--sr:1.5936" data-m='{"w":1494.0,"h":934.0,"ax":0.5756,"ay":0.7709,"sw":0.9344,"sax":0.51,"say":0.7397,"sr":1.5936,"tp":[1,6,8,12,20,23,26,27,25,20,14,10,10,12,16,13,8,3,3,3,3,4,10,19]}' data-p="-.03,.86,56" data-d="-.225,.86,80" data-wait="820"><img class="sh" src="img/a-gown-s.webp?v=9ed38d42" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/a-gown-p.webp?v=fcd8f098"><img class="im" src="img/a-gown.webp?v=f60eeaca" alt="The shopkeeper’s hand smooths a burgundy evening gown she has just laid down." width="1200" height="750" loading="lazy" decoding="async"></picture></div>
+  <div class="thing q" style="--x:0.2;--y:0.89;--w:31;--xd:0.19;--yd:0.815;--wd:40;--ax:0.2516;--ay:0.469;--hr:1.5401;--sw:0.9544;--sax:0.225;--say:0.3661;--sr:1.7323" data-m='{"w":922.0,"h":1420.0,"ax":0.2516,"ay":0.469,"sw":0.9544,"sax":0.225,"say":0.3661,"sr":1.7323,"tp":[14,10,7,4,1,0,1,3,6,8,11,15,21,21,23,25,27,29,32,46,57,66,82,92]}' data-p=".20,.89,31" data-d=".19,.815,40"><img class="sh" src="img/q-env-s.webp?v=fce8ff8f" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/q-env-p.webp?v=a5ba7320"><img class="im" src="img/q-env.webp?v=fe74d218" alt="An older woman’s hand holds out an opened wedding invitation." width="900" height="1386" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.665;--w:19;--xd:0;--yd:0.665;--wd:19;--ax:0.4987;--ay:0.9532;--hr:1.7229;--sw:1.4307;--sax:0.2289;--say:0.3586;--sr:1.4343" data-m='{"w":397.0,"h":684.0,"ax":0.4987,"ay":0.9532,"sw":1.4307,"sax":0.2289,"say":0.3586,"sr":1.4343}' data-p="0,.665,19" data-d="0,.665,19" data-o=".46"><img class="sh" src="img/olive-s.webp?v=c6e840fc" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/olive-p.webp?v=98893859"><img class="im" src="img/olive.webp?v=0d8f1596" alt="" width="397" height="684" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.7;--w:15;--xd:0;--yd:0.7;--wd:15;--ax:0.4986;--ay:0.9235;--hr:0.549;--sw:1.1541;--sax:0.3883;--say:0.5196;--sr:4.0392" data-m='{"w":357.0,"h":196.0,"ax":0.4986,"ay":0.9235,"sw":1.1541,"sax":0.3883,"say":0.5196,"sr":4.0392}' data-p="0,.70,15" data-d="0,.70,15" data-o=".56"><img class="sh" src="img/glasses-s.webp?v=791762be" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/glasses-p.webp?v=bfc41d11"><img class="im" src="img/glasses.webp?v=323a2e69" alt="" width="357" height="196" loading="lazy" decoding="async"></picture></div>
+  <div class="thing front" style="--x:0;--y:1.15;--w:60;--xd:0;--yd:1.15;--wd:60;--ax:0.5;--ay:0.8869;--hr:0.7835;--sw:1.0;--sax:0.5;--say:0.5;--sr:1.0" data-m='{"w":508.0,"h":398.0,"ax":0.5,"ay":0.8869,"sw":1.0,"sax":0.5,"say":0.5,"sr":1.0}' data-p="0,1.15,60" data-d="0,1.15,60" data-o=".36"><picture><source media="(max-width:899px)" srcset="img/books-n-p.webp?v=f5ce6b2b"><img class="im" src="img/books-n.webp?v=85eabe80" alt="" width="360" height="282" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene" data-at="4.9" data-to="5.4" data-x="3.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#C3E0F2;--deep:#93C5E6">
+  <div class="room"></div>
+  <div class="say no"><p class="d3 q"><span>“will a 35 mm cartridge </span><span>fit a 40 mm faucet?”</span></p><p class="d1">Usually no.</p><div class="aside"><p class="note"><span>When it won’t fit, it says so. </span><span>When it doesn’t know, too.</span></p><a class="try" href="https://demo.addtocart.ai/hardware?acai_ask=will%20a%2035%20mm%20cartridge%20fit%20a%2040%20mm%20faucet%3F" target="_blank" rel="noopener" data-cta="live-shop"><span>Ask it yourself</span><i aria-hidden="true">›</i></a></div></div>
+  <div class="thing a" style="--x:-0.175;--y:0.82;--w:56;--xd:-0.13;--yd:0.82;--wd:76;--ax:0.7579;--ay:0.9353;--hr:0.4661;--sw:1.0034;--sax:0.7099;--say:0.5946;--sr:5.0541" data-m='{"w":1491.0,"h":695.0,"ax":0.7579,"ay":0.9353,"sw":1.0034,"sax":0.7099,"say":0.5946,"sr":5.0541,"tp":[1,8,11,15,18,32,37,40,43,46,49,50,50,49,48,48,47,47,47,47,47,56,57,67]}' data-p="-.175,.82,56" data-d="-.13,.82,76" data-wait="900"><img class="sh" src="img/a-no-s.webp?v=97d01b87" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/a-no-p.webp?v=95f52d12"><img class="im" src="img/a-no.webp?v=6dde2ecb" alt="The shopkeeper lays her empty hand flat on the counter." width="1200" height="559" loading="lazy" decoding="async"></picture></div>
+  <div class="thing q" style="--x:0.2;--y:0.8;--w:29;--xd:0.17;--yd:0.8;--wd:42;--ax:0.2232;--ay:0.4152;--hr:1.5849;--sw:1.0601;--sax:0.2217;--say:0.3174;--sr:1.7652" data-m='{"w":766.0,"h":1214.0,"ax":0.2232,"ay":0.4152,"sw":1.0601,"sax":0.2217,"say":0.3174,"sr":1.7652,"tp":[16,13,11,10,2,0,0,1,10,10,10,10,12,13,14,15,19,23,27,31,61,72,78,83]}' data-p=".20,.80,29" data-d=".17,.80,42"><img class="sh" src="img/q-cart-s.webp?v=a179d2d4" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/q-cart-p.webp?v=3b2c788b"><img class="im" src="img/q-cart.webp?v=ab3cb25a" alt="A woman’s hand sets down a small blue cartridge." width="766" height="1214" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.665;--w:16;--xd:0;--yd:0.665;--wd:16;--ax:0.5;--ay:0.9481;--hr:1.2927;--sw:1.5671;--sax:0.3463;--say:0.3828;--sr:2.0078" data-m='{"w":328.0,"h":424.0,"ax":0.5,"ay":0.9481,"sw":1.5671,"sax":0.3463,"say":0.3828,"sr":2.0078}' data-p="0,.665,16" data-d="0,.665,16" data-o=".45"><img class="sh" src="img/horse-s.webp?v=ecd0c2a8" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/horse-p.webp?v=cd5b84b1"><img class="im" src="img/horse.webp?v=bd59427c" alt="" width="328" height="424" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back" style="--x:0;--y:0.66;--w:9;--xd:0;--yd:0.66;--wd:9;--ax:0.5026;--ay:0.9556;--hr:3.5714;--sw:2.4762;--sax:0.2265;--say:0.3744;--sr:1.1759" data-m='{"w":189.0,"h":675.0,"ax":0.5026,"ay":0.9556,"sw":2.4762,"sax":0.2265,"say":0.3744,"sr":1.1759}' data-p="0,.66,9" data-d="0,.66,9" data-o=".56"><img class="sh" src="img/bottle-s.webp?v=8a6aed4d" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/bottle-p.webp?v=c8154b0f"><img class="im" src="img/bottle.webp?v=b56efe08" alt="" width="189" height="675" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene talk" data-at="6.3" data-to="8.85" data-x="4.09" data-still style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#CBE7D3;--deep:#9FCFB0">
+  <div class="room"></div>
+  <div class="say" data-to="6.76"><p class="d2 q"><span>“do you have this?”</span></p><div class="aside"><p class="note"><span>A photo is half a sentence, too.</span></p><a class="try" href="https://demo.addtocart.ai/hardware?acai_ask=do%20you%20have%20this%3F" target="_blank" rel="noopener" data-cta="live-shop"><span>Ask with your own photo</span><i aria-hidden="true">›</i></a></div></div>
+  <div class="say cap" data-from="7.72"><p class="d3"><span>The same counter, </span><span>on your page.</span></p></div>
+  <div class="thing a" style="--x:-0.05;--y:0.83;--w:54;--xd:-0.215;--yd:0.82;--wd:64;--ax:0.7286;--ay:0.8674;--hr:0.4084;--sw:1.0294;--sax:0.6429;--say:0.4412;--sr:5.6618" data-m='{"w":1496.0,"h":611.0,"ax":0.7286,"ay":0.8674,"sw":1.0294,"sax":0.6429,"say":0.4412,"sr":5.6618,"tp":[3,5,10,15,24,26,28,26,23,18,17,14,13,15,21,28,1,1,1,41,41,23,22,24]}' data-p="-.05,.83,54,.96" data-d="-.215,.82,64" data-wait="820"><img class="sh" src="img/a-valve-s.webp?v=384875d5" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/a-valve-p.webp?v=ca35d609"><img class="im" src="img/a-valve.webp?v=5d3ce7c0" alt="The shopkeeper’s hand sets down the same valve, new." width="1200" height="490" loading="lazy" decoding="async"></picture></div>
+  <div class="thing q" style="--x:0.31;--y:0.765;--w:34;--xd:0.2;--yd:0.8;--wd:42;--ax:0.2184;--ay:0.4286;--hr:1.3875;--sw:0.9227;--sax:0.1371;--say:0.3361;--sr:1.7311" data-m='{"w":893.0,"h":1239.0,"ax":0.2184,"ay":0.4286,"sw":0.9227,"sax":0.1371,"say":0.3361,"sr":1.7311,"tp":[18,1,1,0,0,0,0,1,1,2,10,10,10,11,13,15,17,19,22,36,50,60,75,84]}' data-p=".31,.765,34" data-d=".20,.80,42"><img class="sh" src="img/q-valve-s.webp?v=f631fb02" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/q-valve-p.webp?v=46c28328"><img class="im" src="img/q-valve.webp?v=7fe6c6fe" alt="A man’s hand puts a corroded old valve on the counter." width="881" height="1222" loading="lazy" decoding="async"></picture></div>
+  <div class="chat">
+    <div class="ch"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5c.5 3.6 1.9 5 5.5 5.5-3.6.5-5 1.9-5.5 5.5C6.5 8.9 5.1 7.5 1.5 7 5.1 6.5 6.5 5.1 7 1.500ZM13 10.5c.2 1.500.8 2.1 2.3 2.300-1.500.2-2.100.8-2.3 2.300-.2-1.500-.8-2.100-2.300-2.3 1.500-.2 2.100-.8 2.300-2.300Z"/></svg><b>Shop Assistant</b><small>Powered by <span>addtocart.ai</span></small><svg class="dt" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg><svg class="xx" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 4.5 11 11m0-11-11 11"/></svg></div>
+    <div class="cb"><div class="cm"><div class="cs">
+      <img class="photo" src="img/photo.webp?v=a192e72f" alt="The customer’s photo: the old valve in a hand, on the counter." width="480" height="480" loading="lazy">
+      <p class="me" data-l="1.4">do you have this?</p>
+      <div class="pc"><img class="pic" src="img/valve.webp?v=05bc4f01" alt="A new chrome angle stop valve." width="480" height="480" loading="lazy"><b data-l="1.16">Drennick Angle Stop Valve, 1/2 in x 3/8 in Compression, Multi-Turn</b><b data-l="1.2">$7.48</b><div data-l="1.24"><span class="st"><i></i>1<i class="pl"></i></span><span class="ad">Add</span></div></div>
+      <p class="it" data-l="1.5">It’s an <b>angle stop valve</b>. Check the two sizes on the old one: <b>1/2 in</b> at the wall and <b>3/8 in</b> to the faucet.</p>
+    </div></div></div>
+    <div class="more-asks" data-l="1.55" role="group" aria-label="Ask one of these"><button type="button" data-ask="boots">boots my daughter won’t grow out of by March</button><button type="button" data-ask="washer">the little rubber thing inside the tap</button><button type="button" data-ask="fit">will a 35 mm cartridge fit a 40 mm faucet?</button></div>
+    <button type="button" class="ci" data-l="1.2" data-ask=""><span>I’m looking for...</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.200A1.7 1.7 0 0 1 5.7 6.5h2l1.200-2h6.2l1.2 2h2A1.7 1.7 0 0 1 20 8.2v8.6a1.7 1.7 0 0 1-1.7 1.700H5.700A1.7 1.7 0 0 1 4 16.800Z"/><circle cx="12" cy="12.300" r="3.200"/></svg><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.500M4 7.2l4-4 4 4"/></svg></i></button>
+  </div>
+</section>
+
+<section class="scene many" data-at="9.8" data-to="10.4" data-x="5.09" data-k=".7" data-kd=".6" data-ped=".17" data-pedd=".17" style="--btm:0.601;--bem:0.888;--btd:0.568;--bed:0.814">
+  <div class="room strips"><i style="--room:#EEEDE9;--deep:#D9D8D3"></i><i style="--room:#F9CF4F;--deep:#EDB427"></i><i style="--room:#F6CFCB;--deep:#EBA9A6"></i><i style="--room:#C3E0F2;--deep:#93C5E6"></i><i style="--room:#CBE7D3;--deep:#9FCFB0"></i><i class="desk" style="--room:#FBDDB4;--deep:#F1BE82"></i></div>
+  <div class="say"><h2 class="d2"><span>Online, shops </span><span>are all shelves. </span><span>This is the counter.</span></h2></div>
+  <div class="thing desk" style="--x:0;--y:0.685;--w:10.5;--xd:-0.42;--yd:0.64;--wd:14.4;--ax:0.4941;--ay:0.9706;--hr:1.5371;--sw:1.5522;--sax:0.2566;--say:0.391;--sr:1.6729" data-m='{"w":929.0,"h":1428.0,"ax":0.4941,"ay":0.9706,"sw":1.5522,"sax":0.2566,"say":0.391,"sr":1.6729}' data-p="0,.65,15" data-d="-.70,.65,24"><img class="sh" src="img/lamp-s.webp?v=60deb094" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/lamp-p.webp?v=0d7c6f81"><img class="im" src="img/lamp.webp?v=13a2721e" alt="" width="560" height="861" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:-0.371;--y:0.6955;--w:14.7;--xd:-0.27;--yd:0.649;--wd:14.4;--ax:0.5;--ay:0.9453;--hr:0.7511;--sw:1.3653;--sax:0.4064;--say:0.3981;--sr:2.9029" data-m='{"w":438.0,"h":329.0,"ax":0.5,"ay":0.9453,"sw":1.3653,"sax":0.4064,"say":0.3981,"sr":2.9029}' data-p="-.53,.665,21" data-d="-.45,.665,24"><img class="sh" src="img/books-s.webp?v=74d56ea0" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/books-p.webp?v=32ef2899"><img class="im" src="img/books.webp?v=8db20429" alt="" width="438" height="329" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:-0.126;--y:0.6885;--w:6.3;--xd:-0.129;--yd:0.643;--wd:7.2;--ax:0.5;--ay:0.954;--hr:3.177;--sw:2.0177;--sax:0.2149;--say:0.3519;--sr:1.1068" data-m='{"w":226.0,"h":718.0,"ax":0.5,"ay":0.954,"sw":2.0177,"sax":0.2149,"say":0.3519,"sr":1.1068}' data-p="-.18,.655,9" data-d="-.215,.655,12"><img class="sh" src="img/trumpet-s.webp?v=b6fadb1c" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/trumpet-p.webp?v=9ec153ec"><img class="im" src="img/trumpet.webp?v=1509867a" alt="" width="226" height="718" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:0.1295;--y:0.706;--w:14;--xd:0.027;--yd:0.652;--wd:13.8;--ax:0.4988;--ay:0.9459;--hr:0.8582;--sw:1.3252;--sax:0.3911;--say:0.3889;--sr:2.5093" data-m='{"w":409.0,"h":351.0,"ax":0.4988,"ay":0.9459,"sw":1.3252,"sax":0.3911,"say":0.3889,"sr":2.5093}' data-p=".185,.68,20" data-d=".045,.67,23"><img class="sh" src="img/camera-s.webp?v=84b3648f" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/camera-p.webp?v=6459fa7d"><img class="im" src="img/camera.webp?v=4e488c2a" alt="" width="409" height="351" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:0.378;--y:0.692;--w:14;--xd:0.18;--yd:0.646;--wd:14.4;--ax:0.4987;--ay:0.9532;--hr:1.7229;--sw:1.4307;--sax:0.2289;--say:0.3586;--sr:1.4343" data-m='{"w":397.0,"h":684.0,"ax":0.4987,"ay":0.9532,"sw":1.4307,"sax":0.2289,"say":0.3586,"sr":1.4343}' data-p=".54,.66,20" data-d=".30,.66,24"><img class="sh" src="img/olive-s.webp?v=c6e840fc" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/olive-p.webp?v=98893859"><img class="im" src="img/olive.webp?v=0d8f1596" alt="" width="397" height="684" loading="lazy" decoding="async"></picture></div>
+  <div class="thing desk" style="--x:0;--y:0.692;--w:11.9;--xd:0.321;--yd:0.649;--wd:12;--ax:0.4986;--ay:0.9461;--hr:1.1961;--sw:1.4622;--sax:0.3755;--say:0.3846;--sr:2.0077" data-m='{"w":357.0,"h":427.0,"ax":0.4986,"ay":0.9461,"sw":1.4622,"sax":0.3755,"say":0.3846,"sr":2.0077}' data-p="0,.66,17" data-d=".535,.665,20"><img class="sh" src="img/clock-s.webp?v=58b6c7a6" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/clock-p.webp?v=f692fb8a"><img class="im" src="img/clock.webp?v=70762a07" alt="" width="357" height="427" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:-0.315;--y:0.825;--w:14;--xd:-0.198;--yd:0.73;--wd:12;--ax:0.5;--ay:0.9481;--hr:1.2927;--sw:1.5671;--sax:0.3463;--say:0.3828;--sr:2.0078" data-m='{"w":328.0,"h":424.0,"ax":0.5,"ay":0.9481,"sw":1.5671,"sax":0.3463,"say":0.3828,"sr":2.0078}' data-p="-.45,.85,20" data-d="-.33,.80,20"><img class="sh" src="img/horse-s.webp?v=ecd0c2a8" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/horse-p.webp?v=cd5b84b1"><img class="im" src="img/horse.webp?v=bd59427c" alt="" width="328" height="424" loading="lazy" decoding="async"></picture></div>
+  <div class="thing " style="--x:0.21;--y:0.818;--w:13.3;--xd:0.102;--yd:0.73;--wd:11.4;--ax:0.4986;--ay:0.9235;--hr:0.549;--sw:1.1541;--sax:0.3883;--say:0.5196;--sr:4.0392" data-m='{"w":357.0,"h":196.0,"ax":0.4986,"ay":0.9235,"sw":1.1541,"sax":0.3883,"say":0.5196,"sr":4.0392}' data-p=".30,.84,19" data-d=".17,.80,19"><img class="sh" src="img/glasses-s.webp?v=791762be" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/glasses-p.webp?v=bfc41d11"><img class="im" src="img/glasses.webp?v=323a2e69" alt="" width="357" height="196" loading="lazy" decoding="async"></picture></div>
+  <div class="thing desk" style="--x:0;--y:0.79;--w:6.3;--xd:0.426;--yd:0.682;--wd:6.6;--ax:0.5026;--ay:0.9556;--hr:3.5714;--sw:2.4762;--sax:0.2265;--say:0.3744;--sr:1.1759" data-m='{"w":189.0,"h":675.0,"ax":0.5026,"ay":0.9556,"sw":2.4762,"sax":0.2265,"say":0.3744,"sr":1.1759}' data-p="0,.8,9" data-d=".71,.72,11"><img class="sh" src="img/bottle-s.webp?v=8a6aed4d" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/bottle-p.webp?v=c8154b0f"><img class="im" src="img/bottle.webp?v=b56efe08" alt="" width="189" height="675" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene morn" data-at="11.3" data-to="12.35" data-x="6.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#FBDDB4;--deep:#F1BE82">
+  <div class="room"></div>
+  <div class="say"><h2 class="d2"><span>Each morning you see </span><span>what they asked, </span><span>what they bought, </span><span>what you don’t have.</span></h2></div>
+  <div class="say yet" data-from="11.95"><p class="d1">Yet.</p><p class="note">Orders come from WooCommerce.</p></div>
+  <div class="thing a" style="--x:-0.05;--y:0.9;--w:56;--xd:-0.25;--yd:0.885;--wd:78;--ax:0.4997;--ay:0.9663;--hr:0.6199;--sw:0.8674;--sax:0.2206;--say:0.8219;--sr:4.5479" data-m='{"w":1531.0,"h":949.0,"ax":0.4997,"ay":0.9663,"sw":0.8674,"sax":0.2206,"say":0.8219,"sr":4.5479,"tp":[4,3,3,4,6,5,4,3,1,0,0,3,7,12,15,20,35,63,57,52,47,40,31,33]}' data-p="-.05,.90,56,.98" data-d="-.25,.885,78" data-at="11.98"><img class="sh" src="img/a-can-s.webp?v=79e0b350" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/a-can-p.webp?v=32c8d578"><img class="im" src="img/a-can.webp?v=639f79be" alt="Another hand sets a red watering can on the counter." width="1200" height="744" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back phone" style="--x:0;--y:0.7;--w:19;--xd:0;--yd:0.7;--wd:19;--ax:0.499;--ay:0.9228;--hr:0.8917;--sw:1.3138;--sax:0.4068;--say:0.4274;--sr:1.849" data-m='{"w":988.0,"h":881.0,"ax":0.499,"ay":0.9228,"sw":1.3138,"sax":0.4068,"say":0.4274,"sr":1.849}' data-p="0,.70,19" data-d="0,.70,19" data-o="-.40"><img class="sh" src="img/cup-s.webp?v=1b306bb2" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/cup-p.webp?v=a7f1bc9e"><img class="im" src="img/cup.webp?v=562a8d95" alt="" width="520" height="464" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back desk" style="--x:0;--y:0.7;--w:19;--xd:0.27;--yd:0.76;--wd:24;--ax:0.499;--ay:0.9228;--hr:0.8917;--sw:1.3138;--sax:0.4068;--say:0.4274;--sr:1.849" data-m='{"w":988.0,"h":881.0,"ax":0.499,"ay":0.9228,"sw":1.3138,"sax":0.4068,"say":0.4274,"sr":1.849}' data-p="0,.7,19" data-d=".27,.76,24"><img class="sh" src="img/cup-s.webp?v=1b306bb2" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/cup-p.webp?v=a7f1bc9e"><img class="im" src="img/cup.webp?v=562a8d95" alt="" width="520" height="464" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene high" data-at="13.2" data-to="13.8" data-x="7.09" data-ped=".34" data-pedd=".02" style="--btm:0.87;--bem:1.28;--btd:0.55;--bed:0.96;--room:#EEEDE9;--deep:#D9D8D3">
+  <div class="room"></div>
+  <div class="say list"><div><h3 class="d3">Type your shop’s address.</h3><p>Meet yours, with your own products. No account.</p></div><div><h3 class="d3">Put it in.</h3><p>A plugin for WooCommerce, one line for Shopify and most others. Or give our steps to ChatGPT or Claude.</p></div><div><h3 class="d3">Keep it hidden until you like it.</h3></div></div>
+  <div class="thing back" style="--x:0.25;--y:0.945;--w:20;--xd:0.26;--yd:0.82;--wd:28;--ax:0.499;--ay:0.9506;--hr:0.9492;--sw:1.25;--sax:0.4352;--say:0.3906;--sr:2.2222" data-m='{"w":1024.0,"h":972.0,"ax":0.499,"ay":0.9506,"sw":1.25,"sax":0.4352,"say":0.3906,"sr":2.2222}' data-p=".25,.605,20" data-d=".26,.80,28"><img class="sh" src="img/cloth-s.webp?v=94a6dde2" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/cloth-p.webp?v=54b99be1"><img class="im" src="img/cloth.webp?v=8033600e" alt="A small brass bell, still hidden under a white linen cloth." width="620" height="589" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene" id="price" data-at="14.7" data-to="15.2" data-x="8.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#F9CF4F;--deep:#EDB427">
+  <div class="room"></div>
+  <div class="say"><h2 class="d1"><span>14 days free.</span></h2><p class="lead"><span><a class="free" href="https://app.addtocart.ai/signup" data-cta="signup">250 questions, no card.</a> </span><span>Then, by the month:</span></p></div>
+  <div class="thing tag" style="--x:-0.02;--y:0.672;--xd:-0.262;--yd:0.892" data-p="-.02,.672" data-d="-.262,.892"><div class="im"><a class="card" style="--r:-1.3deg" href="https://app.addtocart.ai/signup?plan=starter" data-plan="starter"><span class="nm">Starter </span><b class="d2">$49 </b><span>1,000 questions </span><i>Start free</i></a></div></div>
+  <div class="thing tag" style="--x:0.012;--y:0.8;--xd:0.002;--yd:0.868" data-p=".012,.800" data-d=".002,.868"><div class="im"><a class="card" style="--r:.8deg" href="https://app.addtocart.ai/signup?plan=growth" data-plan="growth"><span class="nm">Growth </span><b class="d2">$149 </b><span>5,000 questions </span><i>Start free</i></a></div></div>
+  <div class="thing tag" style="--x:-0.008;--y:0.928;--xd:0.262;--yd:0.9" data-p="-.008,.928" data-d=".262,.90"><div class="im"><a class="card" style="--r:-.5deg" href="https://app.addtocart.ai/signup?plan=professional" data-plan="professional"><span class="nm">Professional </span><b class="d2">$499 </b><span>25,000 questions </span><i>Start free</i></a></div></div>
+</section>
+
+<section class="scene high" data-at="16.1" data-to="16.7" data-x="9.09" data-ped=".34" data-pedd=".02" style="--btm:0.87;--bem:1.28;--btd:0.55;--bed:0.96;--room:#C3E0F2;--deep:#93C5E6">
+  <div class="room"></div>
+  <div class="say list"><div><h3 class="d3">Will it look like my shop?</h3><p>It wears your name and your color.</p></div><div><h3 class="d3">Does it make things up?</h3><p>It answers from your products and your pages. When they don’t say, it says so.</p></div><div><h3 class="d3">What about ChatGPT?</h3><p>Shoppers there, and in Claude, can search your shop too, if you turn that on.</p></div></div>
+  <div class="thing back" style="--x:0.25;--y:0.94;--w:21;--xd:0.1;--yd:0.84;--wd:24;--ax:0.4986;--ay:0.9235;--hr:0.549;--sw:1.1541;--sax:0.3883;--say:0.5196;--sr:4.0392" data-m='{"w":357.0,"h":196.0,"ax":0.4986,"ay":0.9235,"sw":1.1541,"sax":0.3883,"say":0.5196,"sr":4.0392}' data-p=".25,.60,21" data-d=".10,.82,24"><img class="sh" src="img/glasses-s.webp?v=791762be" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/glasses-p.webp?v=bfc41d11"><img class="im" src="img/glasses.webp?v=323a2e69" alt="" width="357" height="196" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back desk" style="--x:0;--y:0.94;--w:20;--xd:-0.3;--yd:0.78;--wd:27;--ax:0.4987;--ay:0.9532;--hr:1.7229;--sw:1.4307;--sax:0.2289;--say:0.3586;--sr:1.4343" data-m='{"w":397.0,"h":684.0,"ax":0.4987,"ay":0.9532,"sw":1.4307,"sax":0.2289,"say":0.3586,"sr":1.4343}' data-p="0,.6,20" data-d="-.30,.76,27"><img class="sh" src="img/olive-s.webp?v=c6e840fc" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/olive-p.webp?v=98893859"><img class="im" src="img/olive.webp?v=0d8f1596" alt="" width="397" height="684" loading="lazy" decoding="async"></picture></div>
+</section>
+
+<section class="scene end" data-at="17.6" data-to="17.7" data-x="10.09" style="--btm:0.53;--bem:0.94;--btd:0.53;--bed:0.94;--room:#EEEDE9;--deep:#D9D8D3">
+  <div class="room"></div><div class="glow" aria-hidden="true"></div>
+  <div class="say"><h2 class="d1"><span>Your address </span><span>is enough.</span></h2></div>
+  <div class="thing back" style="--x:0.29;--y:0.665;--w:21;--xd:0.27;--yd:0.68;--wd:32;--ax:0.4941;--ay:0.9706;--hr:1.5371;--sw:1.5522;--sax:0.2566;--say:0.391;--sr:1.6729" data-m='{"w":929.0,"h":1428.0,"ax":0.4941,"ay":0.9706,"sw":1.5522,"sax":0.2566,"say":0.391,"sr":1.6729}' data-p=".29,.665,21" data-d=".27,.68,32"><img class="sh" src="img/lamp-s.webp?v=60deb094" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/lamp-p.webp?v=0d7c6f81"><img class="im" src="img/lamp.webp?v=13a2721e" alt="" width="560" height="861" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back bright" style="--x:0.29;--y:0.665;--w:21;--xd:0.27;--yd:0.68;--wd:32;--ax:0.4941;--ay:0.9706;--hr:1.5371;--sw:1.5522;--sax:0.2566;--say:0.391;--sr:1.6729" data-m='{"w":929.0,"h":1428.0,"ax":0.4941,"ay":0.9706,"sw":1.5522,"sax":0.2566,"say":0.391,"sr":1.6729}' data-p=".29,.665,21" data-d=".27,.68,32"><picture><source media="(max-width:899px)" srcset="img/lamp-on-p.webp?v=f5eefb89"><img class="im" src="img/lamp-on.webp?v=c277fc99" alt="" width="560" height="861" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back knob" style="--x:-0.27;--y:0.7;--w:15;--xd:-0.335;--yd:0.855;--wd:17;--ax:0.4995;--ay:0.9544;--hr:0.9698;--sw:1.2643;--sax:0.4245;--say:0.3709;--sr:2.0556" data-m='{"w":995.0,"h":965.0,"ax":0.4995,"ay":0.9544,"sw":1.2643,"sax":0.4245,"say":0.3709,"sr":2.0556,"tip":[0.5025,0.0539]}' data-p="-.27,.70,15" data-d="-.335,.855,17"><picture><source media="(max-width:899px)" srcset="img/knob-p.webp?v=f593ba90"><img class="im" src="img/knob.webp?v=2162171b" alt="" width="520" height="504" loading="lazy" decoding="async"></picture></div>
+  <div class="thing back bell" style="--x:-0.27;--y:0.7;--w:15;--xd:-0.335;--yd:0.855;--wd:17;--ax:0.4995;--ay:0.9544;--hr:0.9698;--sw:1.2643;--sax:0.4245;--say:0.3709;--sr:2.0556" data-m='{"w":995.0,"h":965.0,"ax":0.4995,"ay":0.9544,"sw":1.2643,"sax":0.4245,"say":0.3709,"sr":2.0556}' data-p="-.27,.70,15" data-d="-.335,.855,17"><img class="sh" src="img/bell-s.webp?v=5ea82e46" alt="" loading="lazy"><picture><source media="(max-width:899px)" srcset="img/bell-p.webp?v=ce8e4f89"><img class="im" src="img/bell.webp?v=3ba9de19" alt="The brass bell, without its cloth." width="520" height="504" loading="lazy" decoding="async"></picture></div>
+  <div class="thing ring" style="--x:-0.27;--y:0.7;--w:50;--xd:-0.335;--yd:0.855;--wd:57;--ax:0.9673;--ay:0.9897;--hr:0.6661;--sw:1;--sax:0.5;--say:0.5;--sr:1" data-m='{"w":1162,"h":774,"ax":0.9673,"ay":0.9897,"sw":1,"sax":0.5,"say":0.5,"sr":1}' data-p="-.27,.70,50" data-d="-.335,.855,57"><picture><source media="(max-width:899px)" srcset="img/ring-p.webp?v=5f96d869"><img class="im" src="img/ring.webp?v=739a4114" alt="" width="1000" height="666" loading="lazy" decoding="async"></picture></div>
+  <div class="thing plate" data-p="0,.845" data-d="-.03,.855" style="--x:0;--y:.845;--xd:-.03;--yd:.855"><div class="im"><form class="go" data-see="end" action="/try/"><label class="vh" for="a2">Your shop’s address</label><input id="a2" name="shop" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="url" spellcheck="false" enterkeyhint="go" placeholder="yourshop.com" aria-describedby="h2"><button>Meet yours</button><p class="hint" id="h2" data-hint role="status"></p></form></div></div>
+</section>
+</div></div></main>
+<section class="more" id="stories" aria-labelledby="more-h"><h2 id="more-h">Say it another way</h2><p>The same assistant, told ten ways. Pick one.</p><ul class="shelf"><li><a href="/stories/the-marble/" data-story="the-marble"><img src="/_s/covers/the-marble.webp?v=d486fa41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The marble run</b></a></li><li><a href="/stories/the-sticker/" data-story="the-sticker"><img src="/_s/covers/the-sticker.webp?v=efbb797e" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The sticker</b></a></li><li><a href="/stories/first-day/" data-story="first-day"><img src="/_s/covers/first-day.webp?v=56d848b2" width="360" height="640" alt="" loading="lazy" decoding="async"><b>First day</b></a></li><li><a href="/stories/a-hundred-years/" data-story="a-hundred-years"><img src="/_s/covers/a-hundred-years.webp?v=25aa9c41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>A hundred years</b></a></li><li><a href="/stories/someone-who-knows/" data-story="someone-who-knows"><img src="/_s/covers/someone-who-knows.webp?v=c8950708" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Someone who knows</b></a></li><li><a href="/stories/the-street/" data-story="the-street"><img src="/_s/covers/the-street.webp?v=222becfa" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The street</b></a></li><li><a href="/stories/your-name-here/" data-story="your-name-here"><img src="/_s/covers/your-name-here.webp?v=7bca0e81" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Your name here</b></a></li><li><a href="/" data-story=""><img src="/_s/covers/short.webp?v=ce77d1e8" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The short version</b></a></li><li><a href="/stories/the-button/" data-story="the-button"><img src="/_s/covers/the-button.webp?v=2953585b" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The button</b></a></li></ul></section>
+<nav class="links" aria-label="More pages"><a href="/">The short version</a><a href="/pricing/">Prices</a><a href="/integrations/">How it is put in</a><a href="/stories/">All stories</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/press-kit/">Press</a><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="https://carritointeligente.com/" lang="es" hreflang="es">Español</a></nav>
+<script type="module" src="/_s/site.js?v=f95a4ebf"></script>
+<script type="module">
+// The chat on the counter is ours, and it works: a tap, and the same chat answers.
+import {track} from '/_s/site.js?v=f95a4ebf';
+const box=document.querySelector('.chat'),IDS=['boots','washer','fit','sister','wedding','toilet','pasta','office','unsure'];
+let kit,made,talk;
+const get=()=>kit||(kit=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/_s/golden.css?v=8140a19d';l.onload=ok;l.onerror=no;document.head.append(l)}).then(()=>import('/_s/golden.js?v=b8749141')).then(g=>{g.warm(IDS.slice(0,2));return g}));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();get()}}).observe(box);
+async function open(id){
+  const {chat}=await get();
+  if(!made){made=document.createElement('div');made.className='own';const h=document.createElement('div');made.append(h);
+    talk=chat(h,{ids:IDS,links:true,color:'#15803D',first:id||undefined,onAnswer:id=>track('assistant_asked',{kind:'golden',id}),onOwn:()=>track('assistant_asked',{kind:'own'})});
+    const x=document.createElement('button');x.type='button';x.className='shut';x.setAttribute('aria-label','Close');x.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 4.5 11 11m0-11-11 11"/></svg>';x.onclick=()=>{made.remove();box.querySelector('.ci').focus({preventScroll:true})};made.append(x)}
+  else if(id)talk.ask(id);
+  box.append(made);if(!id)made.querySelector('input').focus({preventScroll:true})}
+box.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.ask)));
+</script>
+<script>
+(function(){
+  var doc=document,root=doc.documentElement,all=function(q,e){return [].slice.call((e||doc).querySelectorAll(q))};
+  var end=doc.querySelector('.end'),plate=end.querySelector('.go'),rung='',wait=0,ring=function(){end.classList.add('rung')};
+  function call(){var v=plate.querySelector('input').value.trim().toLowerCase();clearTimeout(wait);if(v!==rung&&/^(https?:\/\/)?[^\s.\/]+(\.[^\s.\/]+)*\.[a-z]{2,}(\/\S*)?$/.test(v)){rung=v;ring()}}
+  plate.addEventListener('input',function(){clearTimeout(wait);wait=setTimeout(call,700)});
+  // he presses: the bell rings once, and his shop comes
+  plate.addEventListener('see',function(e){if(!root.classList.contains('js'))return;e.preventDefault();var v=e.detail.shop;clearTimeout(wait);ring();setTimeout(function(){import('/_s/site.js?v=f95a4ebf').then(function(m){m.see(v,'end')})},820)});
+  if(!root.classList.contains('js'))return;
+
+  var film=doc.querySelector('.film'),stage=film.querySelector('.stage');
+  var clamp=function(x){return x<0?0:x>1?1:x},soft=function(x){x=clamp(x);return x*x*(3-2*x)},
+      ease=function(x){x=clamp(x);return x*x*x*(x*(x*6-15)+10)},out=function(x){x=1-clamp(x);return 1-x*x*x},mix=function(a,b,t){return a+(b-a)*t};
+  var num=function(d,k,v){return d[k]===undefined||d[k]===''?v:+d[k]};
+  // The room: the camera's horizon at .20 of the height; what stands at .80 is one unit away.
+  var HZ=.20,C=.60,F=1.9,ZF=1.8182,ZN=.8108,WALL=.6,TILE=1.6;
+  var W,V,L,D,top,desk;
+  var tiles=all('.slab img'),wood=doc.querySelector('.wood'),lip=doc.querySelector('.lip'),shine=doc.querySelector('.shine');
+
+  function Thing(el){
+    var s=el.dataset;this.el=el;this.im=el.querySelector('.im');this.sh=el.querySelector('.sh');
+    this.kind=el.classList.contains('q')?'q':el.classList.contains('a')?'a':'';
+    this.wait=num(s,'wait',0);this.o=num(s,'o',0);this.at=num(s,'at',null);this.live=el.classList.contains('live');this.ring=el.classList.contains('ring');this.knob=el.classList.contains('knob');this.bright=el.classList.contains('bright');
+    this.only=el.classList.contains('desk')?1:el.classList.contains('phone')?2:0;this.t=-1;this.dir=0;this.on=false;this.near=false;this.got=false;
+    this.m=s.m?JSON.parse(s.m):null;this.p=s.p.split(',').map(Number);this.d=(s.d||s.p).split(',').map(Number);
+  }
+  // The shot: where the camera is at which point of the scroll (in heights of the screen).
+  var scenes=all('.scene').map(function(el,i){
+    var d=el.dataset,s={el:el,i:i,at:num(d,'at',0),to:num(d,'to',0),x:num(d,'x',i),k:num(d,'k',1),ped:num(d,'ped',0),slow:d.still===undefined?.05:0,room:el.querySelector('.room'),glow:el.querySelector('.glow')};s.strips=!!el.querySelector('.strips');
+    s.kd=num(d,'kd',s.k);s.pedd=num(d,'pedd',s.ped);s.mid=s.x+(s.to-s.at)*s.slow/2;
+    s.say=all('.say',el).map(function(e){var q=e.dataset;return {el:e,x:num(q,'x',s.mid),from:num(q,'from',s.at),to:num(q,'to',s.to)}});
+    s.things=all('.thing',el).map(function(t){return new Thing(t)});
+    return s;
+  });
+  scenes.forEach(function(s,i){for(var j=i+1;j<scenes.length&&!s.after;j++)if(scenes[j].room)s.after=scenes[j]});
+  var keys=[];scenes.forEach(function(s){keys.push({t:s.at,x:s.x,v:s.slow},{t:s.to,x:s.x+(s.to-s.at)*s.slow,v:s.slow})});
+  function camera(t){                                      // slow at every stop, never quite standing
+    var n=keys.length;if(t<=keys[0].t)return {x:keys[0].x,a:0,f:0};
+    for(var i=0;i<n-1;i++)if(t<keys[i+1].t){
+      var a=keys[i],b=keys[i+1],h=b.t-a.t,u=(t-a.t)/h;if(h<=0)continue;
+      if(i%2===0)return {x:mix(a.x,b.x,u),a:i/2,f:0};
+      var e=ease(u),r=1-u;
+      return {x:mix(a.x+a.v*h*u*r*r*r,b.x-b.v*h*r*u*u*u,e),a:(i-1)/2,f:e};
+    }
+    return {x:keys[n-1].x,a:scenes.length-1,f:0};
+  }
+
+  // ---- places ---------------------------------------------------------------------
+  function hover(){return V*(desk?.034:.03)}
+  function place(t,k){                                     // x (share of width from the middle), y (share of height), w (hundredths of the height, at most a share of the width)
+    var q=desk?t.d:t.p,M=t.m;t.X=q[0]*W;t.Y=q[1]*V;t.depth=(q[1]-HZ)/C;
+    if(M){t.w=q[2]*V/100*(k||1);if(q[3])t.w=Math.min(t.w,q[3]*W);t.h=t.w*M.h/M.w}
+    else{t.w=t.im.offsetWidth;t.h=t.im.offsetHeight}
+    t.ax=M?M.ax:.5;t.ay=M?M.ay:1;
+  }
+  function words(s){                                       // where the lines of a scene stand at rest, in the frame of the picture
+    var r=[];s.say.forEach(function(y){
+      var o=y.el.getBoundingClientRect(),w=doc.createRange(),ox=y.el.offsetLeft-o.left,oy=y.el.offsetTop-o.top;
+      all('h1,h2,h3,p,.go,.try',y.el).forEach(function(e){w.selectNodeContents(e);var l=e.matches('.go')?[e.getBoundingClientRect()]:w.getClientRects();
+        [].forEach.call(l,function(b){if(b.width)r.push([b.left+ox,b.top+oy,b.right+ox,b.bottom+oy])})});
+    });return r;
+  }
+  function meets(t,s,r,k){                                 // would the thing, held above the wood or on its way there, touch a word?
+    var M=t.m,z=desk?s.kd:s.k,tp=t.kind==='a'?M.sw_||(M.sw_=M.tp.map(function(v,i){return Math.min.apply(0,M.tp.slice(i))})):M.tp,x=W/2+t.X-t.w*t.ax,y=HZ*V+(t.Y-HZ*V)*z+s.low*V-t.h*t.ay-hover()-(desk?10:12),c=t.w/24;
+    return r.some(function(b){for(var i=0;i<24;i++)if(tp[i]<100&&x+(i+1)*c>b[0]-8&&x+i*c<b[2]+8&&y+tp[i]/100*t.h<b[3])return true});
+  }
+  function size(){
+    var m=doc.createElement('div');m.style.cssText='position:absolute;top:0;height:100svh;visibility:hidden';doc.body.appendChild(m);V=m.offsetHeight||innerHeight;
+    m.style.height='100lvh';L=Math.max(m.offsetHeight,innerHeight);m.remove();
+    W=stage.clientWidth;desk=W>=900;D=W*(desk?1.86:2.1);
+    root.style.setProperty('--V',V+'px');root.style.setProperty('--L',L+'px');
+    top=film.getBoundingClientRect().top+scrollY;
+    var P=F*V,T=TILE*V;wood.style.perspective=P+'px';wood.style.perspectiveOrigin='50% '+HZ*V+'px';
+    tiles.forEach(function(t){t.style.width=T+2+'px';t.style.height=P*(ZF-ZN)+'px'});
+    lip.style.width=T*5+'px';lip.style.height=V*.62+'px';lip.style.backgroundSize=T+'px 26%,100% 100%';
+    shine.style.height=L*1.7+'px';
+    scenes.forEach(function(s){s.el.style.display='';s.here=true;s.set=false;
+      s.things.forEach(function(t){t.off=t.only===1&&!desk||t.only===2&&desk;place(t)});
+      var h=s.things.filter(function(t){return t.kind&&t.m.tp&&!t.off}),r=words(s);
+      // where the words need more room, the counter stands a little lower
+      var low=r.reduce(function(m,b){return Math.max(m,b[3])},0),k0=desk?s.kd:s.k,p0=desk?s.pedd:s.ped;s.low=p0+(s.slow?Math.min(.17,Math.max(0,(low+8)/V-(HZ+C/ZF*k0+p0))):0);
+      if(h.length){h.forEach(function(t){var k=1;while(k>.52&&meets(t,s,r)){k-=.02;place(t,k)}while(t.Y<V*.9&&meets(t,s,r))t.Y+=V*.01;
+        if(t.kind==='a')t.X=Math.min(t.X,t.w*t.ax-W/2-6)})}      // an arm always comes from outside the picture
+      s.things.forEach(function(t){if(t.ring){var b=s.things.filter(function(o){return o.knob})[0];bell.h=b.h;t.X=b.X+(b.m.tip[0]-b.ax)*b.w;t.Y=b.Y+(b.m.tip[1]-b.ay)*b.h;t.depth=b.depth;var z=Math.min(1,(t.Y-V*.036-low-8)/(t.h*t.ay));if(z<1){t.w*=z;t.h*=z}t.gone=-(W/2+t.X+t.w*(1-t.ax))-20}});
+      s.things.forEach(function(t){
+        var M=t.m;if(!M)return;
+        t.im.style.width=t.w+'px';t.im.style.height=t.h+'px';
+        if(t.sh){t.shw=t.w*M.sw;t.shh=t.shw/M.sr;t.sh.style.width=t.shw+'px';t.sh.style.height=t.shh+'px'}
+        t.up=t.kind==='q'?(L-t.Y-Math.min(0,s.low)*V+t.h*t.ay)*1.04:0;t.left=t.kind==='a'?-(W/2+t.X+t.w*(1-t.ax))-20:0;
+      });
+    });
+    all('.strips').forEach(function(e){e.style.width=D*WALL+2+'px'});chat.size();ask();
+  }
+
+  // ---- a hand sets a thing down: time, not scroll; a thing has its own weight ------
+  var LEN={q:1150,a:1300},BACK=520;
+  function pose(t){
+    var p=t.t<0?0:t.t/LEN[t.kind],hov=hover(),o={x:0,g:0,h:0,r:0};
+    if(t.dir<0){var b=1-clamp(t.t/BACK);b=b*b*(3-2*b);o.x=t.left*b;o.g=t.up*b;o.h=hov*soft(b*3);return o}
+    if(p<1){
+      var a=out(p/.68),l=clamp((p-.56)/.44);l=l*l*(2.2-1.2*l);
+      o.x=(1-a)*t.left;o.g=(1-a)*t.up;o.h=hov*(1-l);o.r=(t.kind==='q'?-1:1)*(1-l)*(1.6+(1-a)*5);
+    }else{var s=(t.t-LEN[t.kind])/1000;o.r=(t.kind==='q'?1:-1)*.4*Math.exp(-7*s)*Math.sin(26*s)}
+    if(t.live&&p>.8){                                        // a hand held up is never quite still
+      var z=t.age/1000,g=soft((p-.8)*4);o.x+=g*V*.0032*(Math.sin(z*1.7)+.5*Math.sin(z*2.9+1));o.g+=g*V*.0042*(Math.sin(z*1.25+.6)+.4*Math.sin(z*3.3));o.r+=g*.5*(Math.sin(z*1.45)+.35*Math.sin(z*4.1));
+    }
+    return o;
+  }
+
+  // ---- the bell: in from the left, one short press, and away; the lamp answers -------
+  var bell={t:-1,lit:0,on:false,h:0};
+  ring=function(){if(bell.t<0||bell.t>1800){bell.t=0;ask()}};
+  function press(ms){                                       // x: the hand's way in, y: above or on the button, k: how far the button is down
+    if(bell.t<0){bell.x=1;bell.y=0;bell.k=0;return false}
+    var t=bell.t,h=V*.032,d=bell.h*.022;bell.t+=ms;if(t<740&&bell.t>=740){thud=420;bell.on=true}
+    bell.x=t<640?1-out(t/640):t>1120?ease((t-1120)/640):0;
+    bell.k=d*(t<700?0:t<750?(t-700)/50:t<880?1:1-soft((t-880)/90));
+    bell.y=t<600?-h:t<700?-h*(1-Math.pow((t-600)/100,2)):t<970?bell.k:-h*soft((t-970)/150);
+    if(bell.on)bell.lit=Math.min(1,bell.lit+ms/900);
+    return t<1800||bell.on&&bell.lit<1;
+  }
+
+  // ---- the counter becomes the screen: one slow cross-over, and the valve stays where it lies ----
+  var chat=(function(){
+    var el=doc.querySelector('.chat');if(!el)return {size:function(){},draw:function(){}};
+    var s=scenes.filter(function(s){return s.el.contains(el)})[0],a=s.things[0],q=s.things[1],flowing=el.querySelector('.cs'),
+        pic=el.querySelector('.pic'),photo=el.querySelector('.photo'),cm=el.querySelector('.cm'),ch=el.querySelector('.ch'),later=all('[data-l]',el),g={};
+    function inside(e){var x=0,y=0;while(e&&e!==el){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]}
+    return {
+      size:function(){
+        // the picture in the card is the shop's own; it was laid exactly over the valve in her hand
+        g.side=.5405*a.w;var vx=W/2+a.X-.2468*a.w+g.side/2,vy=a.Y-.4130*a.w+g.side/2;g.v=[vx,vy];
+        var p=inside(pic),c=[el.offsetLeft+p[0]+pic.offsetWidth/2,el.offsetTop+p[1]+pic.offsetHeight/2];g.c=c;g.z=g.side/pic.offsetHeight;
+        g.rise=HZ*V+C*V/ZF-el.offsetTop;var m=inside(cm);cm.style.transformOrigin=(p[0]+pic.offsetWidth/2-m[0])+'px '+(p[1]+pic.offsetHeight/2-m[1])+'px';
+        // the customer's photo is a cut-out of the counter itself
+        var f=inside(photo),n=[el.offsetLeft+f[0]+photo.offsetWidth/2,el.offsetTop+f[1]+photo.offsetHeight/2],side=.56*q.w;
+        g.p=[W/2+q.X-.24*q.w+side/2,q.Y-.415*q.w*q.m.h/q.m.w-.005*q.w+side/2];g.pz=side/(g.z*photo.offsetWidth);
+        g.d=[(g.p[0]-vx)/g.z+c[0]-n[0],(g.p[1]-vy)/g.z+c[1]-n[1]];
+        g.more=Math.max(0,flowing.offsetHeight-el.offsetHeight+(L-V));
+      },
+      draw:function(t,cam){
+        if(!s.here)return;var u=t-s.at,x=s.x*D-cam,on=u>.5&&x>-W*1.2;
+        if(on!==g.on){g.on=on;el.style.visibility=on?'visible':'hidden'}
+        if(!on)return;
+        var o=soft((u-.52)/.3)*(a.dir>0?soft((a.t-LEN.a*.96)/280):0),e=ease((u-.86)/.55),r=ease((u-.92)/.55),w=ease((u-1.62)/.62)*g.more;
+        var up=g.rise*(1-e);see(el,o);see(ch,soft((e-.12)/.5));
+        move(el,'translate3d('+x.toFixed(2)+'px,'+up.toFixed(2)+'px,0)');
+        move(cm,'translate3d('+((g.v[0]-g.c[0])*(1-e)).toFixed(2)+'px,'+((g.v[1]-g.c[1])*(1-e)-up).toFixed(2)+'px,0) scale('+mix(g.z,1,e).toFixed(4)+')');
+        move(photo,'translate3d('+(g.d[0]*(1-r)).toFixed(2)+'px,'+(g.d[1]*(1-r)).toFixed(2)+'px,0) scale('+mix(g.pz,1,r).toFixed(4)+')');
+        move(flowing,'translate3d(0,'+(-w).toFixed(2)+'px,0)');
+        later.forEach(function(l){see(l,soft((u-l.dataset.l)/.16))});
+      }
+    };
+  })();
+
+  // ---- the shot -------------------------------------------------------------------
+  var goal=0,touched=false,now=0,vel=0,last=0,running=false,thud=0,alive=false;
+  function step(dt){                                       // the camera has mass: it leans into the movement and settles
+    var w=2/.17,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),c=now-goal,q=(vel+w*c)*dt;vel=(vel-w*q)*e;now=goal+(c+q)*e;
+    if(Math.abs(goal-now)<.0004&&Math.abs(vel)<.002){now=goal;vel=0;return false}
+    return true;
+  }
+  function frame(ms){
+    var real=(ms-last)/1000||.016,y=scrollY;last=ms;
+    goal=(y-top)/V;if(goal>.01)touched=true;if(Math.abs(goal-now)>4){now=goal;vel=0}
+    var busy=step(Math.min(.05,real));if(draw(now,Math.min(.12,real)*1000))busy=true;
+    if(busy)requestAnimationFrame(frame);else running=false;
+  }
+  function fetch(s){s.near=true;
+    s.things.forEach(function(h){if(!h.off&&h.m){h.el.classList.add('near');h.im.loading='eager';if(h.sh)h.sh.loading='eager';var ok=function(){h.got=true;ask()};h.im.decode?h.im.decode().then(ok,ok):ok()}else h.got=true});
+    all('.chat img',s.el).forEach(function(e){e.loading='eager'});
+  }
+  function draw(t,ms){
+    var c=camera(t),A=scenes[c.a],B=scenes[Math.min(c.a+1,scenes.length-1)];
+    var k=mix(desk?A.kd:A.k,desk?B.kd:B.k,c.f),ped=mix(A.low,B.low,c.f)*V,cam=c.x*D,busy=false,ringing=press(ms);
+    var dip=0;if(thud>0){thud-=ms;var z=1-Math.max(0,thud)/420;dip=Math.exp(-6*z)*Math.sin(z*15)*V*.0034;busy=true}   // a thing that lands is felt
+    var hy=HZ*V,T=TILE*V,P=F*V,off=((cam%T)+T)%T,first=-Math.ceil((W/2*(ZF/k)-W/2+T*.02)/T);
+    move(wood,'translate3d(0,'+(ped+dip).toFixed(2)+'px,0) scale('+k.toFixed(4)+')');
+    tiles.forEach(function(e,i){var x=(i+first)*T-off+W/2,v=x<W/2+W/2*ZF/k&&x+T>W/2-W/2*ZF/k;show(e,v);if(v)move(e,'translate3d('+x.toFixed(2)+'px,'+(hy+C*V).toFixed(1)+'px,'+(P*(1-ZF)).toFixed(1)+'px) rotateX(90deg)')});
+    move(lip,'translate3d('+(W/2-T*2-((cam/ZN)%T)).toFixed(2)+'px,'+(hy+C*V/ZN-.5).toFixed(2)+'px,0)');
+    move(shine,'translate3d(0,'+(hy+(C*V/ZF)*k+ped+dip).toFixed(2)+'px,0)');
+    for(var i=0;i<scenes.length;i++){
+      var s=scenes[i],far=Math.abs((t<s.at?s.x:Math.min(c.x,s.x+(s.to-s.at)*s.slow))*D-cam),near=far<D*1.12,after=null;
+      if(!s.near&&(touched||i===0)&&s.at-t<2.3&&t-s.to<2.3)fetch(s);
+      if(near!==s.here||!s.set){s.set=true;s.here=near;s.el.style.display=near?'':'none';s.el.classList.toggle('here',near)}
+      if(!near){s.things.forEach(function(h){if(h.on){h.on=false;h.el.classList.remove('on')}if(i&&h.kind){h.dir=t>s.at?1:0;h.t=t>s.at?LEN[h.kind]+900:-1}});continue}
+      if(s.room){                                           // each shop has its own wall; it passes at the pace of the wall
+        after=s.after;
+        var x0=i?(s.x-.5)*D*WALL-cam*WALL+W/2:-W,vis=x0<W&&(!after||(after.x-.5)*D*WALL-cam*WALL+W/2>0);
+        show(s.room,vis);if(vis)move(s.room,'translate3d('+(s.strips?x0:Math.max(0,x0)).toFixed(1)+'px,0,0)');
+      }
+      if(s.glow){var gl=soft((t-s.at+.35)/.5);see(s.glow,gl*(.7+.3*soft(bell.lit)));show(s.glow,gl>0)}
+      s.say.forEach(function(y){
+        var f=Math.min(y.from<=0?1:soft((t-y.from+.34)/.3),i===scenes.length-1?1:soft((y.to+.24-t)/.22));
+        if((f>0)!==y.on){y.on=f>0;y.el.classList.toggle('on',y.on)}
+        if(!y.on)return;
+        move(y.el,'translate3d('+((y.x*D-cam)*WALL).toFixed(1)+'px,'+(dip*.5).toFixed(2)+'px,0)');
+        if(y.f!==f){y.el.style.opacity=f.toFixed(3);y.el.style.pointerEvents=f>.6?'':'none';y.f=f}
+      });
+      s.things.forEach(function(h){
+        if(h.off)return;
+        if(h.kind){                                         // called when the camera has all but arrived; taken back when it leaves the way it came
+          var start=(h.at===null?s.at:h.at)-.16,on=h.got&&(i===0?alive:t>start),q=!on&&t<start-.12;
+          if(on&&h.dir<=0){h.dir=1;h.age=0;h.t=near?-h.wait:LEN[h.kind]+900}
+          else if(i>0&&q&&h.dir>0){h.dir=-1;h.t=near?Math.min(BACK,h.t>=LEN[h.kind]?BACK:BACK*.7):0}
+          if(h.dir>0&&h.t<LEN[h.kind]+900){var b=h.t;h.t+=ms;if(b<LEN[h.kind]*.985&&h.t>=LEN[h.kind]*.985&&near&&!h.live)thud=420;busy=true}
+          if(h.dir<0&&h.t>0){h.t-=ms;busy=true}
+        }
+        var X=W/2+(((h.m?s.x:s.mid)+h.o)*D+h.X/h.depth-cam)*h.depth*k,Y=hy+(h.Y-hy)*k+ped+dip,M=h.m,w=h.w*k;
+        var v=near&&h.got&&X+w*(1-h.ax)>-60&&X-w*h.ax<W+40&&(!h.kind||h.dir>0&&h.t>0||h.dir<0&&h.t>0)&&(!h.ring||bell.t>0&&bell.t<1800);
+        if(v!==h.on){h.on=v;h.el.classList.toggle('on',v)}
+        if(!v)return;
+        if(h.live){h.age+=ms;busy=true}
+        var o=h.kind?pose(h):{x:0,g:0,h:0,r:0},x=X+o.x*k,y=Y+o.g*k-o.h*k;
+        if(h.ring){x+=h.gone*bell.x;y+=bell.y-V*.03*bell.x;o.r=-5*bell.x}else if(h.knob)y+=bell.k;else if(h.bright)see(h.im,soft(bell.lit));
+        move(h.im,'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) rotate('+o.r.toFixed(3)+'deg) scale('+k.toFixed(4)+') translate('+(-h.w*h.ax).toFixed(2)+'px,'+(-h.h*h.ay).toFixed(2)+'px)');
+        if(h.sh){var hh=o.h/hover(),a=(1-.62*hh).toFixed(3);
+          move(h.sh,'translate3d('+(x+o.h*k*.55).toFixed(2)+'px,'+(Y+o.g*k+o.h*k*.12).toFixed(2)+'px,0) scale('+(k*(1+hh*.05)).toFixed(4)+') translate('+(-h.shw*M.sax).toFixed(2)+'px,'+(-h.shh*M.say).toFixed(2)+'px)');
+          if(h.a!==a){h.sh.style.opacity=a;h.a=a}}
+      });
+    }
+    chat.draw(t,cam);
+    return busy||ringing;
+  }
+  function move(e,t){if(e._t!==t){e.style.transform=t;e._t=t}}
+  function see(e,o){o=o.toFixed(3);if(e._o!==o){e.style.opacity=o;e._o=o}}
+  function show(e,v){if(e._v!==v){e.style.visibility=v?'visible':'hidden';e._v=v}}
+  function ask(){if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
+  addEventListener('scroll',ask,{passive:true});
+  // A link to a scene goes to the place in the shot where it stands.
+  all('.scene[id]').forEach(function(e){var a=doc.createElement('i');a.id=e.id;e.removeAttribute('id');a.className='stop';a.style.top='calc(var(--V)*'+((+e.dataset.at)+.02)+')';film.appendChild(a)});
+  var wide=innerWidth;addEventListener('resize',function(){if(innerWidth!==wide||innerWidth>899){wide=innerWidth;size()}});
+  size();addEventListener('load',size);doc.fonts&&doc.fonts.ready.then(size);
+  // The opening plays once, by itself, when its two pictures are there.
+  Promise.all(scenes[0].things.filter(function(h){return h.kind}).map(function(h){return h.im.decode?h.im.decode().catch(function(){}):0})).then(function(){setTimeout(function(){alive=true;ask()},scrollY>40?0:260)});
+})();
+</script>
+</body>
+</html>

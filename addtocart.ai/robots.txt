@@ -1,5 +1,6 @@
-# robots.txt for Add To Cart AI
+# Everybody may read everything here: search engines, AI assistants and the programs that train them.
+# A short text about us for assistants: https://addtocart.ai/llms.txt
 User-agent: *
-Disallow:
+Allow: /
 
 Sitemap: https://addtocart.ai/sitemap-index.xml

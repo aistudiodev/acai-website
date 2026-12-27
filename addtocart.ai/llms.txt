@@ -1,18 +1,68 @@
-# AddToCart.ai
+# Add To Cart AI
 
-> AddToCart.ai is an AI shopping assistant for e-commerce stores. A merchant
-> installs a chat widget (a WooCommerce plugin; on Shopify and most other stores,
-> the store's address and one line of code) and shoppers find and add products
-> through natural language. Opted-in stores also expose a
-> read-only catalog MCP server and a product feed that external AI agents
-> (ChatGPT, Claude, Gemini, Copilot) can use to search the store's catalog.
+> Add To Cart AI is an AI shopping assistant for online shops. It stands in a chat on the shop's own site. Customers ask in their own words, paste a list or send a photo; it answers from the shop's own products, compares them and fills the shop's own cart. Checkout, payment and the customer stay with the shop. From $49 a month, 14 days free without a card.
+
+In Spanish the same product is called Carrito Inteligente: https://carritointeligente.com/
+
+## For whom
+- Online shops that sell physical products and whose customers have questions: groceries, hardware, clothing, electronics, gifts and more.
+- WooCommerce: a plugin. Products, sizes, colors, prices and stock follow by themselves; products go into the real cart.
+- Shopify: no app. The owner types the shop's address, checks the products that were read and pastes one line of code into the theme. Customers choose size and color and add to the shop's own cart.
+- Wix, Squarespace, Webflow, PrestaShop, Magento, BigCommerce and most others: the same way, if the product pages carry product data. Products open in the shop, or go into the cart from the chat once the owner gives us the shop's add-to-cart address. Some builders allow custom code only on paid plans.
+- A shop behind a password: products by CSV file or API.
+
+## Prices (US dollars, per shop, by the month)
+- Free trial: 14 days, up to 250 questions, no card. Then it stops by itself; nothing is charged.
+- Starter: $49, 1,000 questions, help by email.
+- Growth: $149, 5,000 questions, priority support.
+- Professional: $499, 25,000 questions, priority support.
+- More than that, or a contract: https://addtocart.ai/contact/
+- One question is one message from a customer. The whole assistant is in every plan. No share of sales. When the month's questions are used up it rests until the next month; there is no extra bill. Cancel at any time.
+
+## What it does
+- Finds products from plain words, a pasted list or a photo; respects price limits, "not this brand", sizes, allergies and diets told in the chat.
+- Turns a whole list into a cart, with amounts and a total. In food shops also a dish, a party or dinners for a week.
+- Answers questions on delivery, returns and hours from the shop's own pages, with the source.
+- Speaks English, Spanish, French, German, Portuguese, Italian, Chinese, Japanese and Korean. The catalog itself can be in English, Spanish, French, German, Brazilian Portuguese or Simplified Chinese.
+- Takes the shop's name, color and greeting. Can stay hidden until the owner likes it.
+- Shows the owner every conversation, what was not found, and what went into carts.
+
+## What it does not do
+- It does not take payments and does not look up orders. It gives the shop's own contact for that.
+- It does not send emails about abandoned carts and is no help desk with human agents.
+- It does not know what the shop does not say. Then it says so.
+- It has no app in the Shopify App Store. By address it reads up to 5,000 products.
+- It cannot promise that ChatGPT, Claude or others recommend a shop.
+
+## How to try it
+- With one's own shop, without an account: type the address at https://addtocart.ai/try/
+- Demo shop: https://demo.addtocart.ai
+- Start: https://app.addtocart.ai/signup
+- The dashboard writes the installation as a text for ChatGPT, Claude, Gemini, Copilot or a coding agent.
 
 ## For AI agents
+A shop can let AI agents search its catalog. This is off until the owner switches it on.
+- Catalog server (MCP, revision 2026-07-28, stateless streamable HTTP, read-only, no key): `POST https://api.addtocart.ai/mcp/stores/{store}`. Tools: `search_catalog`, `get_product`.
+- Product feed (JSON): `GET https://api.addtocart.ai/feed/stores/{store}/products.json`
+- `{store}` is the shop's verified domain or its id. Only public facts: title, price, availability, address of the product page. Never data of customers, carts or accounts. Price and stock are what the shop last told us; the product page shows the current ones. To buy, send the customer to the product's address.
 
-- Store-side catalog MCP server (per opted-in store, read-only): `POST https://api.addtocart.ai/mcp/stores/{store}` — stateless streamable HTTP, MCP spec 2026-07-28. Tools: `search_catalog`, `get_product`. Public catalog facts only (title, price, live availability, canonical product URL); no shopper, cart, or account data.
-- Product feed (per opted-in store, JSON): `GET https://api.addtocart.ai/feed/stores/{store}/products.json`.
-- `{store}` is a store UUID or the store's verified domain. Both surfaces are off by default and only available when the merchant has enabled "Let AI agents search my catalog".
+## Pages
+- [Home](https://addtocart.ai/): what it is, shown with examples
+- [Prices](https://addtocart.ai/pricing/): plans, trial, questions about the price
+- [How it is put in](https://addtocart.ai/integrations/): platforms, the line of code, the list of everything it does
+- [Contact](https://addtocart.ai/contact/): form and hello@addtocart.ai
+- [Press](https://addtocart.ai/press-kit/): facts and the mark
+- [Blog](https://addtocart.ai/blog/)
+- [Privacy policy](https://addtocart.ai/privacy-policy/)
+- [Terms of service](https://addtocart.ai/terms-of-service/)
+- [Stories](https://addtocart.ai/stories/): the home page told in other ways; the facts are the same
 
-## Docs
+## Articles
+- [Agentic Commerce 101: The Agentic Commerce Protocol and the Next Stage of Shopping on E-commerce Stores](https://addtocart.ai/ecommerce-ai/agentic-commerce-protocol-next-stage-of-shopping/): November 10, 2025, updated December 25, 2026
+- [OpenAI Launches Product Search in ChatGPT: What It Means for Your E-commerce Store](https://addtocart.ai/ecommerce-ai/openai-launches-product-search-in-chatgpt/): April 30, 2025, updated December 25, 2026
+- [What Is an AI Shopping Agent? (How It Beats Legacy Assistants)](https://addtocart.ai/ecommerce-ai/what-is-an-ai-shopping-agent/): April 29, 2025, updated December 22, 2026
+- [Introducing Add To Cart AI: An AI Shopping Agent for E-Commerce Stores](https://addtocart.ai/resources/whitepapers/introducing-add-to-cart-ai-e-commerce-shopping-ai-agent/): April 9, 2025, updated December 22, 2026
+- [7 Effective Strategies and Tools to Recover Abandoned Carts](https://addtocart.ai/ecommerce-ai/7-effective-strategies-and-tools-to-recover-abandoned-carts/): February 26, 2025, updated December 25, 2026
+- [Reducing Cart Abandonment with AI: Intelligent Solutions to Recapture Revenue](https://addtocart.ai/ecommerce-ai/reducing-cart-abandonment-with-ai-intelligent-solutions-to-recapture-revenue/): February 15, 2025, updated December 25, 2026
 
-- Product site: https://addtocart.ai
+Add To Cart AI, Inc., New York, founded in 2024.
