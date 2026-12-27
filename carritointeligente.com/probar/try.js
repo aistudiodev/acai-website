@@ -1,7 +1,7 @@
 // /try/: his own things on the shelf, and the assistant that knows them.
 // Everything that comes from a shop or from the assistant is set as text or as an https picture, never as HTML.
 // It starts by itself only when he pressed "See my shop" on a page of ours in the last two minutes; a link (?shop=) only fills the field: anybody can write such a link.
-import { track, session } from '/_s/site.js?v=f930d2ee';
+import { track, session } from '/_s/site.js?v=33557479';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const API = 'https://api.addtocart.ai/public/shop-preview', SIGNUP = 'https://app.addtocart.ai/signup';
@@ -23,7 +23,7 @@ const W = {
   outside: ['Desde fuera vi {n} de tus productos. Estos encajan:', 'Desde fuera solo vi {n} de tus productos, y esto no está entre ellos. En tu tienda los conozco todos.'], askThere: 'Pregúntalo en nuestra tienda de {k}', whole: ['Un primer vistazo.', 'Prueba el asistente completo'],
   limit: {
     visitor: ['Se acabaron tus preguntas gratis de hoy.', 'Un asistente tuyo sigue respondiendo, a ti y a tus clientes.'],
-    shop: ['Esta tienda ya tuvo sus diez preguntas de hoy.', 'Un asistente tuyo sigue respondiendo, a ti y a tus clientes.'],
+    shop: ['Esta tienda ya tuvo sus preguntas de hoy.', 'Un asistente tuyo sigue respondiendo, a ti y a tus clientes.'],
     everybody: ['Se acabaron las respuestas gratis de hoy.', 'Mañana hay más. Un asistente tuyo empieza ahora.'],
     shops: ['Ya probaste varias tiendas.', 'Puedes probar la próxima en {n} min. O empieza ahora con la tuya.'],
   },
