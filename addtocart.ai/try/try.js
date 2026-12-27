@@ -1,7 +1,7 @@
 // /try/: his own things on the shelf, and the assistant that knows them.
 // Everything that comes from a shop or from the assistant is set as text or as an https picture, never as HTML.
 // It starts by itself only when he pressed "See my shop" on a page of ours in the last two minutes; a link (?shop=) only fills the field: anybody can write such a link.
-import { track, session } from '/_s/site.js?v=5ba72bbb';
+import { track, session } from '/_s/site.js?v=2725ab94';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const API = 'https://api.addtocart.ai/public/shop-preview', SIGNUP = 'https://app.addtocart.ai/signup';
@@ -311,6 +311,8 @@ function begin(v) {
 }
 form.addEventListener('see', (e) => { e.preventDefault(); const shop = e.detail.shop; track('shop_address_typed', { place: 'try' }); session('see', JSON.stringify({ shop, from: 'try', t: Date.now() })); begin(shop); });
 address.addEventListener('input', () => { sign.textContent = bare(address.value).slice(0, 40) || 'yourshop.com'; fit(); if (hint.textContent) { hint.textContent = ''; address.removeAttribute('aria-invalid'); } });
+// the shop he has just seen stands in the field: who comes back to it types the next one
+address.addEventListener('focus', () => { const was = address.value; if (was) setTimeout(() => { if (address.value === was && document.activeElement === address) address.select(); }, 0); });
 field.addEventListener('input', () => { send.disabled = !field.value.trim(); });
 next.addEventListener('submit', (e) => { e.preventDefault(); const q = field.value.trim().replace(/\s+/g, ' '); if (!q || run) return; field.value = ''; send.disabled = true; if (touch) field.blur(); ask(q); });
 

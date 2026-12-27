@@ -57,7 +57,7 @@ function grow(){const h=at(home),o={duration:420,easing:'cubic-bezier(.45,0,.1,1
 const names=()=>{take.style.viewTransitionName='story';spark.style.viewTransitionName='spark'};
 // (it may set out while the cover is still coming: the last hundredths of its way are so slow that nobody sees the seam)
 async function go(a,how){
- if(left)return;left=true;O.go=null;open.style.visibility='hidden';track('story_opened',{...to(a),place:'opening'});
+ if(left)return;left=true;O.go=null;O.how=how;open.style.visibility='hidden';track('story_opened',{...to(a),place:'opening'});
  if(a.dataset.to){remember(a);store('sessionStorage','how',how);
   if(held){if('CSSViewTransitionRule'in window){names();play(spark,[{transform:put(P)},{transform:put({...P,s:1.45,r:405})},{transform:put({...P,r:450})}],{duration:1100,delay:350,iterations:Infinity,easing:'ease-in-out',fill:'none'})}else{await moving.finished;await grow()}}
   location.href=a.getAttribute('href');return}
@@ -67,7 +67,7 @@ async function go(a,how){
 // the shelf goes up; the page is there
 function end(ms,up){if(over)return;over=left=true;O.go=null;if(!chosen?.dataset.to){remember(covers[0]);try{sessionStorage.removeItem('acai.how')}catch{}}for(const e of D.body.children)e.inert=false;box.classList.add('going');O.end();
  if(!ms)return box.remove();play(box,up?[{transform:'none'},{transform:'translateY(-101%)'}]:[{opacity:1},{opacity:0}],{duration:ms,easing:up?'cubic-bezier(.6,0,.2,1)':'ease'}).finished.finally(()=>box.remove())}
-const lift=()=>{if(!left){chosen=null;still?end():end(520,true)}},skip=()=>{if(!left){track('opening_skipped');lift()}};
+const lift=(h='waited')=>{if(!left){chosen=null;O.how=h;still?end():end(520,true)}},skip=()=>{if(!left){track('opening_skipped');lift('skipped')}};
 async function pick(a){ // a tap: this one, now
  if(left||held)return;chosen=a;O.here=1;if(still)return go(a,'picked');ahead(a,'picked');say();
  if(P){const m=new DOMMatrix(getComputedStyle(spark).transform);P={x:m.e,y:m.f,s:1,r:0}}else start();

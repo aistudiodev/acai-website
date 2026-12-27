@@ -1,5 +1,5 @@
 // Shared by every page of addtocart.ai: the address field, links to a plan, the shelf of stories, and counting.
-// Every page loads it once: <script type="module" src="/_s/site.js?v=3515742b"></script>. The page's name stands in <html data-story="the-button">.
+// Every page loads it once: <script type="module" src="/_s/site.js?v=8a732b2d"></script>. The page's name stands in <html data-story="the-button">.
 const root=document.documentElement,story=root.dataset.story||'page',LIVE=/(^|\.)addtocart\.ai$/.test(location.hostname);
 const box=(s,k,v)=>{try{return v===undefined?s.getItem(k):v===null?s.removeItem(k):s.setItem(k,v)}catch{return null}};
 export const session=(k,v)=>box(sessionStorage,'acai.'+k,v),local=(k,v)=>box(localStorage,'acai.'+k,v);
@@ -9,8 +9,10 @@ const Q=[];let ph=null;
 // a page that waits behind another one (prerender) counts nothing before he sees it; what was not sent when he leaves goes along to the next page
 const live=f=>document.prerendering?document.addEventListener('prerenderingchange',f,{once:true}):f();
 live(()=>{try{for(const[n,p,t]of JSON.parse(session('late')||'[]'))Q.push([n,p,new Date(t)])}catch{}session('late',null)});
-addEventListener('pagehide',()=>{if(LIVE&&!ph&&Q.length&&!navigator.webdriver)session('late',JSON.stringify(Q.splice(0)))});
-export function track(name,props={}){const p={story,...props};if(ph)ph.capture(name,p);else Q.push([name,p,new Date]);if(!LIVE&&/[?&]debug/.test(location.search))console.log('track',name,JSON.stringify(p))}
+addEventListener('pagehide',()=>{if(LIVE&&!ph&&!shelf&&Q.length&&!navigator.webdriver)session('late',JSON.stringify(Q.splice(0)))});
+// while the shelf of the opening is shown nothing is sent: what happens there goes along to the story that he gets, and / counts as a visit only when he stays on it
+const opening=()=>root.classList.contains('opening'),shelf=opening()||!!window.op;
+export function track(name,props={}){const p={story,...props};if(ph)ph.capture(name,p);else{Q.push([name,p,new Date]);if(LIVE&&shelf&&!navigator.webdriver)session('late',JSON.stringify(Q))}if(!LIVE&&/[?&]debug/.test(location.search))console.log('track',name,JSON.stringify(p))}
 const EUROPE=/^(Europe\/|Arctic\/|Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Jan_Mayen))/.test((()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{return''}})());
 function count(){
  if(!LIVE||ph||navigator.webdriver)return;
@@ -18,11 +20,12 @@ function count(){
  posthog.init('phc_uwNM8w34LRZyC9MMIciBv4h6njhTnt7ci3V5NMJyW5N',{api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',person_profiles:'identified_only',respect_dnt:true,capture_pageview:false,capture_pageleave:true,autocapture:false,
   persistence:EUROPE?'memory':'localStorage+cookie',cross_subdomain_cookie:true,disable_session_recording:EUROPE,session_recording:{maskAllInputs:true,maskTextSelector:'.g-log,.g-name,[data-name],[data-private],textPath,.nm'}});
  ph=posthog;ph.register({story});ph.register_once({first_story:story});
- ph.capture('$pageview',{story,how:how(),language:root.lang});for(const[n,p,t]of Q.splice(0))ph.capture(n,p,{timestamp:t})}
+ session('late',null);ph.capture('$pageview',{story,how:window.op?.how||how(),language:root.lang});for(const[n,p,t]of Q.splice(0))ph.capture(n,p,{timestamp:t})}
 // how he came to this page: drawn = the opening chose it, picked = he chose it, direct = a link or the address
 let came;const how=()=>came||(came=session('how')||'direct',session('how',null),came);how();
 const idle=f=>'requestIdleCallback'in window?requestIdleCallback(f,{timeout:4000}):setTimeout(f,1200);
-live(()=>document.readyState==='complete'?idle(count):addEventListener('load',()=>idle(count)));
+const ready=()=>document.readyState==='complete'?idle(count):addEventListener('load',()=>idle(count));
+live(()=>opening()?document.addEventListener('opened',ready,{once:true}):ready());
 
 // ——— the address of a shop: <form data-see><input name="shop"></form> on any page leads to /try/, which starts because he pressed ———
 // The page may listen to 'see' on the form (detail.shop) and call preventDefault() to play its own exit first, then call see(shop).
