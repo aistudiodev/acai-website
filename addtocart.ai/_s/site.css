@@ -3,6 +3,8 @@
 .more{--ink:#14161c;--paper:#fff;--line:rgba(20,22,28,.14);background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,112px) 0 0;position:relative;z-index:2}
 .more h2{font:inherit;font-size:clamp(30px,4.6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0;padding:0 max(20px,5vw)}
 .more>p{margin:.7em 0 0;padding:0 max(20px,5vw);font-size:18px;line-height:1.45;max-width:34em}
+/* the opening again: it goes along the shelf and takes one out */
+.more>p.letpick{margin:22px 0 0}.letpick a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px 8px 19px;border-radius:28px;background:var(--ink);color:var(--paper);font-weight:500;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .2s}.letpick svg{width:1.3em;height:1.3em;flex:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.letpick a:hover svg{transform:rotate(90deg) scale(1.15)}.letpick a:active{transform:scale(.97)}.letpick a:focus-visible{outline:3px solid currentColor;outline-color:var(--ink);outline-offset:4px}
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px max(20px,5vw) 26px;margin:0;list-style:none;scrollbar-width:none;overscroll-behavior-x:contain}
 .shelf::-webkit-scrollbar{display:none}.shelf li{flex:none;width:clamp(148px,17vw,226px);scroll-snap-align:start;scroll-margin-left:max(20px,5vw)}
 .shelf a{display:block;color:inherit;text-decoration:none}.shelf img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
