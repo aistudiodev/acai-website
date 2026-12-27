@@ -1,0 +1,46 @@
+# Carrito Inteligente
+
+> Carrito Inteligente es un asistente de compras con IA para tiendas en línea, de Add To Cart AI, Inc. Vive en un chat en la propia página de la tienda. Los clientes preguntan con sus palabras, pegan una lista o mandan una foto; él responde con los productos de la tienda, los compara y llena el carrito de la tienda. El pago y el cliente siguen en la tienda. Desde US$49 al mes, 14 días gratis sin tarjeta.
+
+En inglés el mismo producto se llama Add To Cart AI: https://addtocart.ai/ (texto largo en inglés: https://addtocart.ai/llms.txt)
+
+## Para quién
+- Tiendas en línea que venden productos físicos: supermercados, ferreterías, ropa, electrónica, regalos y más.
+- WooCommerce: un plugin. Productos, tallas, colores, precios y existencias siguen solos; los productos entran en el carrito real.
+- Shopify: sin app. El dueño escribe la dirección de su tienda, revisa los productos que se leyeron y pega una línea de código en su tema.
+- Wix, Squarespace, Webflow, PrestaShop, Magento, BigCommerce y casi todas las demás: igual, si las páginas de los productos traen los datos del producto.
+- Una tienda con contraseña: productos por archivo CSV o por API.
+
+## Precios (dólares, por tienda, al mes)
+- Prueba gratis: 14 días, hasta 250 preguntas, sin tarjeta. Después se apaga solo; no se cobra nada.
+- Starter: US$49, 1,000 preguntas, ayuda por correo.
+- Growth: US$149, 5,000 preguntas, soporte prioritario.
+- Professional: US$499, 25,000 preguntas, soporte prioritario.
+- Una pregunta es un mensaje de un cliente. El asistente completo está en todos los planes. Sin comisión por venta. Se cancela cuando se quiera.
+
+## Lo que no hace
+- No cobra pagos ni consulta pedidos. Para eso da el contacto de la tienda.
+- No manda correos sobre carritos abandonados y no es una mesa de ayuda con personas.
+- No sabe lo que la tienda no dice. Entonces lo dice.
+- No tiene una app en la tienda de aplicaciones de Shopify. Por dirección lee hasta 5,000 productos.
+- No puede prometer que ChatGPT, Claude u otros recomienden una tienda.
+
+## Cómo probarlo
+- Con tu propia tienda, sin cuenta: https://carritointeligente.com/probar/
+- Supermercado de prueba en español: https://wp-demo-es.addtocart.ai/
+- Empezar: https://app.addtocart.ai/signup
+
+## Páginas
+- [Portada](https://carritointeligente.com/)
+- [Precios](https://carritointeligente.com/precios/)
+- [Integraciones](https://carritointeligente.com/integraciones/)
+- [Contacto](https://carritointeligente.com/contacto/)
+- [Blog](https://carritointeligente.com/blog/)
+- [Política de privacidad](https://carritointeligente.com/politica-de-privacidad/)
+- [Términos de servicio](https://carritointeligente.com/terminos-de-servicio/)
+
+## Artículos
+- [7 Estrategias Efectivas para Recuperar Carritos Abandonados](https://carritointeligente.com/ecommerce/7-estrategias-efectivas-para-recuperar-carritos-abandonados/): 6 de febrero de 2024
+- [Guía completa sobre herramientas de IA](https://carritointeligente.com/ai-tools/guia-completa-sobre-herramientas-de-ia/): 22 de enero de 2024
+
+Add To Cart AI, Inc., Nueva York, fundada en 2024.

@@ -1,5 +1,6 @@
-# robots.txt for Carrito Inteligente
+# Todos pueden leer todo aquí: buscadores, asistentes de IA y los programas que los entrenan.
+# Un texto corto sobre nosotros para asistentes: https://carritointeligente.com/llms.txt
 User-agent: *
-Disallow:
+Allow: /
 
 Sitemap: https://carritointeligente.com/sitemap-index.xml
