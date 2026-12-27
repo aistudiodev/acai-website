@@ -1,5 +1,5 @@
 // Shared by every page of addtocart.ai: the address field, links to a plan, the shelf of stories, and counting.
-// Every page loads it once: <script type="module" src="/_s/site.js?v=82bf9cf2"></script>. The page's name stands in <html data-story="the-button">.
+// Every page loads it once: <script type="module" src="/_s/site.js?v=e4558482"></script>. The page's name stands in <html data-story="the-button">.
 const root=document.documentElement,story=root.dataset.story||'page',LIVE=/(^|\.)carritointeligente\.com$/.test(location.hostname);
 const box=(s,k,v)=>{try{return v===undefined?s.getItem(k):v===null?s.removeItem(k):s.setItem(k,v)}catch{return null}};
 export const session=(k,v)=>box(sessionStorage,'acai.'+k,v),local=(k,v)=>box(localStorage,'acai.'+k,v);
@@ -44,6 +44,13 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.matches||!f.matche
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a,button');if(!a)return;
  if(a.dataset.plan)track('plan_clicked',{plan:a.dataset.plan});else if(a.dataset.cta)track('link_clicked',{link:a.dataset.cta});
  if(a.dataset.story!==undefined&&a.tagName==='A'){track('story_opened',{to:a.dataset.story||'the-short-version',place:a.dataset.place||'shelf'});session('how','picked')}});
+
+// ——— try it for real ———  data-real="cart|size|photo|any" on whatever a sample cannot do; data-q and data-at (the question, the live shop) on it or around it
+export const real=o=>import('/_s/full.js?v=16d225e3').then(m=>m.open(o));
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-real]');if(!t)return;e.preventDefault();real({why:t.dataset.real,q:t.closest('[data-q]')?.dataset.q,at:t.closest('[data-at]')?.dataset.at})});
+// a line that he writes into a sample's own box goes along to the real one
+document.addEventListener('submit',e=>{const f=e.target;if(!f.matches||!f.matches('form[data-ask-real]'))return;e.preventDefault();const i=f.querySelector('input'),q=i.value.trim().replace(/\s+/g,' ').slice(0,200);if(!q)return i.focus();track('assistant_asked',{kind:'own'});i.value='';i.blur();real({why:'ask',q,at:f.closest('[data-at]')?.dataset.at})});
+if(!/^(page|stories|try|probar|the-button)$/.test(story))addEventListener('scroll',()=>import('/_s/full.js?v=16d225e3').then(m=>m.near()),{once:true,passive:true});
 
 // ——— how far he reads ———
 const far=new Set;addEventListener('scroll',()=>{const p=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;for(const s of[25,50,75,95])if(p>=s&&!far.has(s)){far.add(s);track('read_to',{percent:s})}},{passive:true});
