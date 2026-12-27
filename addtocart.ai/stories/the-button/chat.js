@@ -54,7 +54,8 @@ export function assistant({chat,GOLD,golden,warm,track},o){
  me.close=()=>{if(st==='shut')return;const was=st;st='shut';g=0;dG=0;R.classList.remove('pan-lock','pan-gut');box.forEach(e=>e.inert=false);box=[];if(watch){watch.destroy();watch=null}if(was==='open'){const f=from;f&&f.isConnected&&f.focus({preventScroll:true})}else if(pan.contains(d.activeElement))d.activeElement.blur();o.turn&&o.turn(0);go()};
  /* taps on a panel that opened by itself make it his */
  pan.addEventListener('click',()=>{if(st==='quiet')modal()},true);pan.addEventListener('focusin',()=>{if(st==='quiet')modal()});
- back.addEventListener('click',()=>me.close());addEventListener('keydown',e=>{if(e.key==='Escape'&&st!=='shut'){e.preventDefault();me.close()}});
+ /* beside the panel: it closes, and a field or a link that he pressed there gets his click */
+ back.addEventListener('click',e=>{me.close();back.style.pointerEvents='none';const u=d.elementFromPoint(e.clientX,e.clientY);back.style.pointerEvents='';const f=u&&u.closest('input,a[href]');f&&(f.tagName==='A'?f.click():f.focus({preventScroll:true}))});addEventListener('keydown',e=>{if(e.key==='Escape'&&st!=='shut'){e.preventDefault();me.close()}});
  /* a swipe down: on its head, or anywhere if nothing above is left to read */
  let t0=null,drag=false;pan.addEventListener('touchstart',e=>{if(!me.phone||st!=='open'||e.touches.length>1)return;const t=e.touches[0],l=host.querySelector('.g-log');t0={x:t.clientX,y:t.clientY,l:l.contains(e.target)?l:null,no:!!e.target.closest('.g-form,.g-chips'),v:0,ly:t.clientY,lt:e.timeStamp}},{passive:true});
  pan.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],y=t.clientY-t0.y,x=t.clientX-t0.x;if(!drag){if(t0.no||Math.abs(x)>Math.abs(y)+3||y<-5||(t0.l&&t0.l.scrollTop>1)){t0=null;return}if(y<7)return;drag=true;t0.y=t.clientY}
