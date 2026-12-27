@@ -1,5 +1,5 @@
 // Shared by every page of addtocart.ai: the address field, links to a plan, the shelf of stories, and counting.
-// Every page loads it once: <script type="module" src="/_s/site.js?v=8a732b2d"></script>. The page's name stands in <html data-story="the-button">.
+// Every page loads it once: <script type="module" src="/_s/site.js?v=12055f75"></script>. The page's name stands in <html data-story="the-button">.
 const root=document.documentElement,story=root.dataset.story||'page',LIVE=/(^|\.)addtocart\.ai$/.test(location.hostname);
 const box=(s,k,v)=>{try{return v===undefined?s.getItem(k):v===null?s.removeItem(k):s.setItem(k,v)}catch{return null}};
 export const session=(k,v)=>box(sessionStorage,'acai.'+k,v),local=(k,v)=>box(localStorage,'acai.'+k,v);
@@ -12,15 +12,16 @@ live(()=>{try{for(const[n,p,t]of JSON.parse(session('late')||'[]'))Q.push([n,p,n
 addEventListener('pagehide',()=>{if(LIVE&&!ph&&!shelf&&Q.length&&!navigator.webdriver)session('late',JSON.stringify(Q.splice(0)))});
 // while the shelf of the opening is shown nothing is sent: what happens there goes along to the story that he gets, and / counts as a visit only when he stays on it
 const opening=()=>root.classList.contains('opening'),shelf=opening()||!!window.op;
-export function track(name,props={}){const p={story,...props};if(ph)ph.capture(name,p);else{Q.push([name,p,new Date]);if(LIVE&&shelf&&!navigator.webdriver)session('late',JSON.stringify(Q))}if(!LIVE&&/[?&]debug/.test(location.search))console.log('track',name,JSON.stringify(p))}
+export function track(name,props={}){const p={story,...props};if(ph)window.posthog.capture(name,p);else{Q.push([name,p,new Date]);if(LIVE&&shelf&&!navigator.webdriver)session('late',JSON.stringify(Q))}if(!LIVE&&/[?&]debug/.test(location.search))console.log('track',name,JSON.stringify(p))}
 const EUROPE=/^(Europe\/|Arctic\/|Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Jan_Mayen))/.test((()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{return''}})());
 function count(){
  if(!LIVE||ph||navigator.webdriver)return;
  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing identify setPersonProperties group reset get_distinct_id getFeatureFlag onFeatureFlags startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
  posthog.init('phc_uwNM8w34LRZyC9MMIciBv4h6njhTnt7ci3V5NMJyW5N',{api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',person_profiles:'identified_only',respect_dnt:true,capture_pageview:false,capture_pageleave:true,autocapture:false,
   persistence:EUROPE?'memory':'localStorage+cookie',cross_subdomain_cookie:true,disable_session_recording:EUROPE,session_recording:{maskAllInputs:true,maskTextSelector:'.g-log,.g-name,[data-name],[data-private],textPath,.nm'}});
- ph=posthog;ph.register({story});ph.register_once({first_story:story});
- session('late',null);ph.capture('$pageview',{story,how:window.op?.how||how(),language:root.lang});for(const[n,p,t]of Q.splice(0))ph.capture(n,p,{timestamp:t})}
+ /* always window.posthog: the first one is only a list that waits, and is replaced when the program arrives */
+ ph=1;const w=window.posthog;w.register({story});w.register_once({first_story:story});
+ session('late',null);w.capture('$pageview',{story,how:window.op?.how||how(),language:root.lang});for(const[n,p,t]of Q.splice(0))w.capture(n,p,{timestamp:t})}
 // how he came to this page: drawn = the opening chose it, picked = he chose it, direct = a link or the address
 let came;const how=()=>came||(came=session('how')||'direct',session('how',null),came);how();
 const idle=f=>'requestIdleCallback'in window?requestIdleCallback(f,{timeout:4000}):setTimeout(f,1200);

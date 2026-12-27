@@ -370,10 +370,10 @@ html:not(.js) .rung .glow{filter:brightness(1.04) saturate(1.3)}
 </div></div></main>
 <section class="more" id="stories" aria-labelledby="more-h"><h2 id="more-h">Say it another way</h2><p>The same assistant, told ten ways. Pick one.</p><ul class="shelf"><li><a href="/stories/the-marble/" data-story="the-marble"><img src="/_s/covers/the-marble.webp?v=d486fa41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The marble run</b></a></li><li><a href="/stories/the-sticker/" data-story="the-sticker"><img src="/_s/covers/the-sticker.webp?v=efbb797e" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The sticker</b></a></li><li><a href="/stories/first-day/" data-story="first-day"><img src="/_s/covers/first-day.webp?v=56d848b2" width="360" height="640" alt="" loading="lazy" decoding="async"><b>First day</b></a></li><li><a href="/stories/a-hundred-years/" data-story="a-hundred-years"><img src="/_s/covers/a-hundred-years.webp?v=25aa9c41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>A hundred years</b></a></li><li><a href="/stories/someone-who-knows/" data-story="someone-who-knows"><img src="/_s/covers/someone-who-knows.webp?v=c8950708" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Someone who knows</b></a></li><li><a href="/stories/the-street/" data-story="the-street"><img src="/_s/covers/the-street.webp?v=222becfa" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The street</b></a></li><li><a href="/stories/your-name-here/" data-story="your-name-here"><img src="/_s/covers/your-name-here.webp?v=7bca0e81" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Your name here</b></a></li><li><a href="/" data-story=""><img src="/_s/covers/short.webp?v=ce77d1e8" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The short version</b></a></li><li><a href="/stories/the-button/" data-story="the-button"><img src="/_s/covers/the-button.webp?v=2953585b" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The button</b></a></li></ul></section>
 <nav class="links" aria-label="More pages"><a href="/">The short version</a><a href="/pricing/">Prices</a><a href="/integrations/">How it is put in</a><a href="/stories/">All stories</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/press-kit/">Press</a><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="https://carritointeligente.com/" lang="es" hreflang="es">Español</a></nav>
-<script type="module" src="/_s/site.js?v=2725ab94"></script>
+<script type="module" src="/_s/site.js?v=5e9e95e3"></script>
 <script type="module">
 // The chat on the counter is ours, and it works: a tap, and the same chat answers.
-import {track} from '/_s/site.js?v=2725ab94';
+import {track} from '/_s/site.js?v=5e9e95e3';
 const box=document.querySelector('.chat'),IDS=['boots','washer','fit','sister','wedding','toilet','pasta','office','unsure'];
 let kit,made,talk;
 const get=()=>kit||(kit=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/_s/golden.css?v=8140a19d';l.onload=ok;l.onerror=no;document.head.append(l)}).then(()=>import('/_s/golden.js?v=b8749141')).then(g=>{g.warm(IDS.slice(0,2));return g}));
@@ -394,7 +394,7 @@ box.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>ope
   function call(){var v=plate.querySelector('input').value.trim().toLowerCase();clearTimeout(wait);if(v!==rung&&/^(https?:\/\/)?[^\s.\/]+(\.[^\s.\/]+)*\.[a-z]{2,}(\/\S*)?$/.test(v)){rung=v;ring()}}
   plate.addEventListener('input',function(){clearTimeout(wait);wait=setTimeout(call,700)});
   // he presses: the bell rings once, and his shop comes
-  plate.addEventListener('see',function(e){if(!root.classList.contains('js'))return;e.preventDefault();var v=e.detail.shop;clearTimeout(wait);ring();setTimeout(function(){import('/_s/site.js?v=2725ab94').then(function(m){m.see(v,'end')})},820)});
+  plate.addEventListener('see',function(e){if(!root.classList.contains('js'))return;e.preventDefault();var v=e.detail.shop;clearTimeout(wait);ring();setTimeout(function(){import('/_s/site.js?v=5e9e95e3').then(function(m){m.see(v,'end')})},820)});
   if(!root.classList.contains('js'))return;
 
   var film=doc.querySelector('.film'),stage=film.querySelector('.stage');
