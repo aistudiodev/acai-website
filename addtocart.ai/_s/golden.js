@@ -45,14 +45,16 @@ export function chat(host,o){const ids=o.ids;let cur=GOLD[ids[0]];
  const color=c=>host.style.setProperty('--g',c);color(o.color||cur.color);
  const draw=()=>{let left=ids.filter(i=>!asked.has(i));if(!left.length){asked=new Set(ids.filter(i=>GOLD[i]===cur));left=ids.filter(i=>!asked.has(i))}chips.innerHTML=left.slice(0,3).map(i=>`<button type="button" data-i="${i}">${GOLD[i].photo?CAM:''}${GOLD[i].q}</button>`).join('');};
  const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);return d};
- const down=()=>{log.scrollTop=0},live=(at,q)=>`<a class="g-live" data-cta="live-shop" target="_blank" rel="noopener" href="${at}?acai_ask=${encodeURIComponent(q.replace(/’/g,"'"))}">Ask it in the live shop ↗</a>`;
+ const down=()=>{log.scrollTop=0},
+ /** Where the chat is low (a phone), it moves up by itself until the reason below the card can be read; the card stays (all but its edge). Not when he moved it himself. */
+ settle=(ms=1100)=>{clearTimeout(host._t);host._t=setTimeout(()=>{const over=log.scrollHeight-log.clientHeight,c=log.querySelector('.g-cards,.g-list');if(over<5||log.scrollTop>1||!log.clientHeight)return;const a=log.getBoundingClientRect(),k=a.height/log.offsetHeight||1,top=c?(c.getBoundingClientRect().top-a.top)/k-8:over;log.scrollTo({top:Math.max(0,over-top<32?over:Math.min(over,top)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},ms)},live=(at,q)=>`<a class="g-live" data-cta="live-shop" target="_blank" rel="noopener" href="${at}?acai_ask=${encodeURIComponent(q.replace(/’/g,"'"))}">Ask it in the live shop ↗</a>`;
  function ask(x){const id=GOLD[x]?x:golden(x,ids)||golden(x);log.replaceChildren();
   if(!id){add('g-me',esc(x));host.dataset.q=x;add('g-ans',`<p class="g-say">That one goes to the real assistant.</p><p class="g-two">${live(o.live||cur.at||X,x)}<button type="button" data-real="ask">In my shop</button></p>`);o.onOwn&&o.onOwn();return null}
   const g=cur=GOLD[id];asked.add(id);if(!fixed)nm.textContent=g.shop;if(!o.color)color(g.color);if(g.photo||!g.at)delete host.dataset.q;else host.dataset.q=g.q;if(g.at)host.dataset.at=g.at;else delete host.dataset.at;
-  add('g-me',(g.photo?pic(g.photo,'g-photo'):'')+`<span>${g.q}</span>`);add('g-ans',answerHTML(g));draw();down();o.onAnswer&&o.onAnswer(id,g);return id}
+  add('g-me',(g.photo?pic(g.photo,'g-photo'):'')+`<span>${g.q}</span>`);add('g-ans',answerHTML(g));draw();down();settle();o.onAnswer&&o.onAnswer(id,g);return id}
  chips.onclick=e=>{const b=e.target.closest('button');b&&ask(b.dataset.i)};
  host.querySelector('form').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){ask(v);inp.value=''}};
- draw();if(o.first)ask(o.first);
- return{ask,el:host,name:s=>{fixed=!!s;nm.textContent=s||cur.shop},color}}
+ draw();if(o.first){ask(o.first);/* the one that stands there from the start: once he sees it */if(globalThis.IntersectionObserver){const w=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){w.disconnect();settle(1500)}},{threshold:.75});w.observe(host)}}
+ return{ask,settle,el:host,name:s=>{fixed=!!s;nm.textContent=s||cur.shop},color}}
 /** Pictures of these answers, decoded before anybody taps. */
 export const warm=ids=>ids.forEach(i=>{const g=GOLD[i];[...(g.cards||[]),...(g.list?g.list.rows:[])].map(c=>c.img).concat(g.photo||[]).forEach(n=>{const m=new Image;(globalThis.__warm=globalThis.__warm||[]).push(m);m.src=IMG+n+'.webp';m.decode&&m.decode().catch(()=>{})})});

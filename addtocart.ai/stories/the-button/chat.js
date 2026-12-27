@@ -49,8 +49,8 @@ export function assistant({chat,GOLD,golden,warm,track},o){
  const focus=()=>{const i=host.querySelector('input');(matchMedia('(pointer:fine)').matches?i:pan).focus({preventScroll:true})};
  /* everything else stands still, and is out of reach for the keyboard */
  const modal=()=>{st='open';pan.classList.remove('quiet');pan.setAttribute('aria-modal','true');back.classList.add('up');if(innerWidth>R.clientWidth)R.classList.add('pan-gut');R.classList.add('pan-lock');box=[...d.body.children].filter(e=>e!==pan&&e!==back&&!(o.keep||[]).includes(e)&&!/SCRIPT|STYLE|NOSCRIPT/.test(e.tagName)&&!e.inert);box.forEach(e=>e.inert=true);focus();if(window.CloseWatcher)try{watch=new CloseWatcher;watch.onclose=()=>{watch=null;me.close()}}catch{}track('chat_opened',{place:cx})};
- me.open=(c,q={})=>{me.prep(c);warm(c.ids);from=q.from||d.activeElement;me.lay();pan.classList.add('up','new');void pan.offsetWidth;put();dG=0;if(q.quiet){st='quiet';pan.classList.add('quiet');pan.removeAttribute('aria-modal')}else modal();if(!q.hold)g=1;o.turn&&o.turn(1);go()};
- me.grow=()=>{if(st!=='shut'&&!g){g=1;go()}};
+ me.open=(c,q={})=>{me.prep(c);warm(c.ids);from=q.from||d.activeElement;me.lay();pan.classList.add('up','new');void pan.offsetWidth;put();dG=0;if(q.quiet){st='quiet';pan.classList.add('quiet');pan.removeAttribute('aria-modal')}else modal();const l=host.querySelector('.g-log');l.scrollTop=0;if(!q.hold){g=1;C.settle(1600)}o.turn&&o.turn(1);go()};
+ me.grow=()=>{if(st!=='shut'&&!g){g=1;C.settle(1600);go()}};
  me.close=()=>{if(st==='shut')return;const was=st;st='shut';g=0;dG=0;R.classList.remove('pan-lock','pan-gut');box.forEach(e=>e.inert=false);box=[];if(watch){watch.destroy();watch=null}if(was==='open'){const f=from;f&&f.isConnected&&f.focus({preventScroll:true})}else if(pan.contains(d.activeElement))d.activeElement.blur();o.turn&&o.turn(0);go()};
  /* taps on a panel that opened by itself make it his */
  pan.addEventListener('click',()=>{if(st==='quiet')modal()},true);pan.addEventListener('focusin',()=>{if(st==='quiet')modal()});

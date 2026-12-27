@@ -1,7 +1,7 @@
 // /try/: his own things on the shelf, and the assistant that knows them.
 // Everything that comes from a shop or from the assistant is set as text or as an https picture, never as HTML.
 // It starts by itself only when he pressed "See my shop" on a page of ours in the last two minutes; a link (?shop=) only fills the field: anybody can write such a link.
-import { track, session } from '/_s/site.js?v=0664836d';
+import { track, session } from '/_s/site.js?v=6b1ce3ce';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const API = 'https://api.addtocart.ai/public/shop-preview', SIGNUP = 'https://app.addtocart.ai/signup';
@@ -23,7 +23,7 @@ const W = {
   outside: ['From outside I saw {n} of your products. These fit:', 'From outside I only saw {n} of your products, and this is not among them. In your shop I know them all.'], askThere: 'Ask it in our {k} shop', whole: ['A first look from outside.', 'Try the whole assistant'],
   limit: {
     visitor: ['Your free questions for today are used up.', 'An assistant of your own keeps answering, you and your customers.'],
-    shop: ['This shop has had its ten questions for today.', 'An assistant of your own keeps answering, you and your customers.'],
+    shop: ['This shop has had its questions for today.', 'An assistant of your own keeps answering, you and your customers.'],
     everybody: ['Today’s free answers are used up.', 'There are new ones tomorrow. An assistant of your own starts now.'],
     shops: ['You have tried several shops.', 'You can try the next one in {n} min. Or start with your own now.'],
   },
