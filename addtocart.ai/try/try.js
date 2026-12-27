@@ -44,7 +44,7 @@ const DEMOS = {
   hardware: ['hardware', 'https://demo.addtocart.ai/hardware', /hardware|tool|plumb|faucet|build|paint|screw|ferreter|drill|garden|garten|herramient|valve|electric(al|ian)|lumber|bolt/i],
   clothes: ['clothes', 'https://demo.addtocart.ai/merrifold', /cloth|fashion|wear|apparel|boutique|dress|shirt|shoe|boot|sneaker|jacket|jean|moda|ropa|vestid|zapat|calzado|jewel|joy|kids|baby|sock|hat|bag/i],
   groceries: ['grocery', 'https://wp-demo-en.addtocart.ai/', /food|grocer|market|mart|super|organic|coffee|cafe|tea|wine|bak|deli|farm|spice|snack|colmado|comida|cocina|chocolat|cheese|fruit|vino/i],
-  electronics: ['electronics', 'https://demo.addtocart.ai/', /./],
+  electronics: ['electronics', 'https://demo.addtocart.ai/portside', /./],
 };
 
 const el = (tag, cls, text, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; e.append(...kids.filter(Boolean)); return e; };
@@ -301,7 +301,7 @@ async function ask(q, golden) {
 // ——— the address ———
 const bare = (v) => v.trim().replace(/^https?:\/\//i, '').replace(/[/?#].*$/, '').toLowerCase();
 /** Our own demo shops: he is sent there, the assistant stands in them already. */
-const ours = (v) => { const h = bare(v); return /^(demo|wp-demo[\w-]*)\.addtocart\.ai$/.test(h) ? `https://${h}${(/\/(hardware|merrifold)\b/.exec(v) || ['/'])[0]}` : null; };
+const ours = (v) => { const h = bare(v); return /^(demo|wp-demo[\w-]*)\.addtocart\.ai$/.test(h) ? `https://${h}${(/\/(hardware|merrifold|portside)\b/.exec(v) || ['/'])[0]}` : null; };
 const fit = () => sign.parentElement.style.setProperty('--ns', sign.textContent.length > 16 ? (16 / sign.textContent.length).toFixed(3) : 1);
 function begin(v) {
   const own = ours(v);

@@ -105,7 +105,7 @@ html:not(.on) .stage{position:static;height:auto;overflow:visible;padding:80px 0
   <div class="say up" data-s="d1"><p class="who">Merrifold, clothes and shoes</p><p class="line">“boots my daughter won’t grow out of by March”</p></div>
   <div class="say slip mat" data-s="d1"><p>“Go one size up.”</p><a class="go" data-m="clothes" data-cta="live-shop" href="https://demo.addtocart.ai/merrifold?acai_ask=boots%20my%20daughter%20won%27t%20grow%20out%20of%20by%20March">Walk in and ask</a></div>
   <div class="say up" data-s="d2"><p class="who">The electronics shop</p><p class="line">“I need a gift for my sister, she is into gaming”</p></div>
-  <div class="say slip mat" data-s="d2"><p>A console, or headphones.</p><a class="go" data-m="tech" data-cta="live-shop" href="https://demo.addtocart.ai/?acai_ask=I%20need%20a%20gift%20for%20my%20sister%2C%20she%20is%20into%20gaming">Walk in and ask</a></div>
+  <div class="say slip mat" data-s="d2"><p>A console, or headphones.</p><a class="go" data-m="tech" data-cta="live-shop" href="https://demo.addtocart.ai/portside?acai_ask=I%20need%20a%20gift%20for%20my%20sister%2C%20she%20is%20into%20gaming">Walk in and ask</a></div>
   <div class="say up" data-s="d3"><p class="who">The grocer</p><p class="line">“I’m making pasta for 4”</p></div>
   <div class="say slip mat" data-s="d3"><p>The whole list, for four.</p><a class="go" data-m="food" data-cta="live-shop" href="https://wp-demo-en.addtocart.ai/?acai_ask=I%27m%20making%20pasta%20for%204">Walk in and ask</a></div>
 
@@ -253,7 +253,7 @@ const inputs=$$('.say.ask input');inputs.forEach((i,n)=>{i.addEventListener('inp
 const IN={hardware:['Field & Faucet','washer toilet fit valve'],clothes:['Merrifold','boots wedding tees jacket'],shoes:['Merrifold','boots jacket tees wedding'],tech:['Electronics','sister office cable console'],food:['Groceries','pasta rice'],deli:['Groceries','rice pasta']},
  SELL={cloth:'fabrics',wine:'wine',books:'books',music:'instruments',plants:'plants',bikes:'bicycles',toys:'toys',lamps:'lamps'};
 let kit,busy=0,from=null;const room=$('.in'),
- get=()=>kit||(kit=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/_s/golden.css?v=8140a19d';l.onload=ok;l.onerror=no;document.head.append(l)}).then(()=>import('/_s/golden.js?v=6b326b25'))),
+ get=()=>kit||(kit=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/_s/golden.css?v=8140a19d';l.onload=ok;l.onerror=no;document.head.append(l)}).then(()=>import('/_s/golden.js?v=86dd4c1c'))),
  heard={links:true,onAnswer:id=>track('assistant_asked',{kind:'golden',id}),onOwn:()=>track('assistant_asked',{kind:'own'})};
 async function goInto(id,by_){if(busy)return;if(id==='plot'||id==='yours'){const i=inputs[p>8?1:0];if(p>1&&p<16)scrollTo({top:film.offsetTop+(p>8?END*innerHeight:0),behavior:'instant'});setTimeout(()=>i.focus({preventScroll:true}),60);return}
  busy=1;from=by_||null;const m=by(id);track('shop_entered',{shop:id});get();await Promise.race([st.load(m.img),new Promise(r=>setTimeout(r,900))]);if(m.hi)st.load(m.hi.img);
