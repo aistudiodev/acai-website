@@ -1,7 +1,7 @@
 // /try/: his own things on the shelf, and the assistant that knows them.
 // Everything that comes from a shop or from the assistant is set as text or as an https picture, never as HTML.
 // It starts by itself only when he pressed "See my shop" on a page of ours in the last two minutes; a link (?shop=) only fills the field: anybody can write such a link.
-import { track, session } from '/_s/site.js?v=5e9e95e3';
+import { track, session } from '/_s/site.js?v=0664836d';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const API = 'https://api.addtocart.ai/public/shop-preview', SIGNUP = 'https://app.addtocart.ai/signup';
@@ -20,6 +20,7 @@ const W = {
   notFound: 'Not among the {n} products we could see from outside. In your shop the assistant knows them all.', notFoundAll: 'Not among the {n} products of your shop.',
   left: ['That was your last question for today.', 'One more question today.', '{n} more questions today.'], whose: 'We delete what we read, and your questions, {t}.', today: 'today at {t}', tomorrow: 'tomorrow at {t}',
   put: 'Put it in my shop', own: 'Start 14 days free', fix: 'Correct the address', again: 'Try again', demo: 'Or talk to it in our {k} shop',
+  outside: ['From outside I saw {n} of your products. These fit:', 'From outside I only saw {n} of your products, and this is not among them. In your shop I know them all.'], askThere: 'Ask it in our {k} shop', whole: ['A first look from outside.', 'Try the whole assistant'],
   limit: {
     visitor: ['Your free questions for today are used up.', 'An assistant of your own keeps answering, you and your customers.'],
     shop: ['This shop has had its ten questions for today.', 'An assistant of your own keeps answering, you and your customers.'],
@@ -62,7 +63,7 @@ function readable(color) {
 }
 
 const box = $('.try'), form = $('.try .field'), address = $('input', form), hint = $('[data-hint]', form), h1 = $('h1'), sub = $('.lead p'), sign = $('.view b'), ways = $('.ways');
-const page = $('.page'), shelf = $('.sheet'), far = $('.far'), shop = $('.shop'), chat = $('.chat'), log = $('.cb'), next = $('.cf'), field = $('input', next), send = $('button', next), told = $('#told');
+const page = $('.page'), shelf = $('.sheet'), far = $('.far'), shop = $('.shop'), chat = $('.chat'), log = $('.cb'), next = $('.cf'), field = $('input', next), send = $('button', next), whole = $('[data-whole]'), told = $('#told');
 /** What runs now; an older run that still answers is told nothing. */
 let run = null;
 const it = { address: '', preview: null, chat: null, looked: null, goneAt: null, left: null, isToldWhose: false, asked: new Set() };
@@ -78,10 +79,10 @@ function links() {
 }
 const signup = (text, cls = 'go') => { const a = el('a', cls, text); a.href = `${SIGNUP}?website=${encodeURIComponent(host())}`; a.dataset.cta = 'try-signup'; return a; };
 /** The demo shop that is nearest to his: by its address, its name and what it sells. */
-function demo() {
+function demo(q) {
   const said = [it.address.replace(/\.[a-z.]+$/, ''), it.preview?.shop?.name, ...(it.preview?.products || []).flatMap((p) => [p.title, p.group])].join(' ');
-  const key = Object.keys(DEMOS).find((k) => DEMOS[k][2].test(said)), [kind, to] = DEMOS[key], a = el('a', '', fill(W.demo, { k: kind }));
-  a.href = to; a.dataset.cta = `demo-${key}`;
+  const key = Object.keys(DEMOS).find((k) => DEMOS[k][2].test(said)), [kind, to] = DEMOS[key], a = el('a', '', fill(q ? W.askThere : W.demo, { k: kind }));
+  a.href = q ? `${to}?acai_ask=${encodeURIComponent(q)}` : to; a.dataset.cta = `demo-${key}`; if (q) { a.target = '_blank'; a.rel = 'noopener'; a.className = 'go two'; }
   return a;
 }
 
@@ -111,7 +112,7 @@ function shape(img) {
 const named = () => { const n = name(); $$('[data-name]').forEach((e) => (e.textContent = n)); const c = readable(it.preview?.shop?.color) || '#0F6B38'; shop.style.setProperty('--c', c); };
 function open() {
   state('reading');
-  delete box.dataset.talk; pinned = null; ways.replaceChildren(); next.hidden = true; far.textContent = ''; ratios = []; shelf.style.removeProperty('--ar');
+  delete box.dataset.talk; pinned = null; ways.replaceChildren(); next.hidden = whole.hidden = true; far.textContent = ''; ratios = []; shelf.style.removeProperty('--ar');
   shelf.replaceChildren(...Array.from({ length: SHELF }, (_, i) => { const li = el('li', 'tile wait', null, el('div', 'ph'), el('p', '', null, el('i'), el('i'))); li.style.setProperty('--i', i % 6); return li; }));
   shelf.scrollLeft = 0; page.scrollTop = 0;
   Object.assign(it, { preview: null, chat: null, looked: null, goneAt: null, left: null, isToldWhose: false, asked: new Set() });
@@ -184,9 +185,10 @@ function hello(seconds) {
   log.replaceChildren(); log.scrollTop = 0;
   const text = fill(p.canAsk ? W.hello : p.lines.length ? W.shown : W.noLines, { n, t: seconds < 2 ? W.second : fill(W.seconds, { n: seconds }) });
   turn(el('p', 'it', text), pills(), p.canAsk || p.lines.length ? null : signup(W.put), p.leftOut ? el('p', 'small', W.leftOut) : null);
-  next.hidden = !p.canAsk;
+  // the box is always there: a shop that we may not ask still hears what we saw of it, and where the whole assistant is
+  next.hidden = whole.hidden = false; whole.href = demo().href; whole.replaceChildren(`${W.whole[0]} `, el('b', '', W.whole[1]));
   tell(`${name()}. ${text}`);
-  if (p.canAsk && !touch) field.focus({ preventScroll: true });
+  if (!touch) field.focus({ preventScroll: true });
 }
 /** One of the three lines. When asking is off, its products are the answer: found by our server, without words of the assistant. */
 function press(l, isCounted) {
@@ -258,6 +260,19 @@ async function look() {
   closed(/^found/.test(last.state) ? 'pages' : last.state);
 }
 
+const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** His question about a shop whose own search we cannot ask, or after the last free answer: from the things on the shelf, or where it is answered. */
+function fromShelf(q, why) {
+  track('assistant_asked', { kind: 'shelf' });
+  const all = it.preview.products, words = plain(q).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3).map((w) => w.replace(/(es|s)$/, ''));
+  const found = why ? [] : all.map((p) => [words.filter((w) => plain(`${p.title} ${p.group || ''}`).includes(w)).length, p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, p]) => p);
+  const text = why || fill(W.outside[found.length ? 0 : 1], { n: all.length });
+  turn(el('p', 'me', q), found.length ? el('p', 'it', text) : null, found.length ? cards(found) : el('p', 'it', text), el('p', 'on2', null, signup(why ? W.own : W.put), demo(q)));
+  tell(`${text} ${found.map((p) => `${p.title}, ${priceOf(p)}`).join('; ')}`);
+}
+/** Why he gets no more free answers today. */
+let spent = null;
+
 /** His question, answered by the chat that he would get. */
 async function ask(q, golden) {
   const mine = start();
@@ -278,23 +293,21 @@ async function ask(q, golden) {
   if (run !== mine) return;
   run = null; w.remove();
   if (last.state === 'off') { // asking is switched off on our server: the three lines still answer
-    it.preview.canAsk = undefined; next.hidden = true; t.remove();
-    if (golden) return press(golden, true);
-    turn(el('p', 'me', q), el('p', 'it', lines().length ? W.only : W.shownAfter), pills(), lines().length ? null : signup(W.put));
-    return;
+    it.preview.canAsk = undefined; t.remove();
+    return golden ? press(golden, true) : fromShelf(q);
   }
   const trouble = last.state === 'limit' ? W.limit[last.limit in W.limit ? last.limit : 'visitor'].map((x) => fill(x, { n: minutes(last) })) : last.state === 'answer' || last.state === 'not_found' ? null : W.busy;
   if (trouble) {
     if (golden) it.asked.delete(q);
     t.append(el('p', 'it', trouble.join(' ')), last.state === 'limit' ? signup(W.own) : button('go ask1', W.again, () => { t.remove(); ask(q, golden); }));
-    if (last.state === 'limit') next.hidden = true;
+    if (last.state === 'limit') spent = trouble.join(' ');
     return tell(trouble.join(' '));
   }
   draw(last); it.chat = last.chat;
   const stands = standsOn(last.state), more = it.left === 0 ? null : pills();
   if (stands) t.append(el('p', 'small', stands));
   if (more) t.append(more); else if (it.left === 0) t.append(signup(W.own));
-  if (it.left === 0) next.hidden = true;
+  if (it.left === 0) spent = W.limit.visitor.join(' ');
   tell(`${(last.text || '').replace(/\*\*/g, '')} ${(last.products || []).map((p) => `${p.title}, ${priceOf(p)}`).join('; ')}. ${stands}`);
 }
 
@@ -314,7 +327,7 @@ address.addEventListener('input', () => { sign.textContent = bare(address.value)
 // the shop he has just seen stands in the field: who comes back to it types the next one
 address.addEventListener('focus', () => { const was = address.value; if (was) setTimeout(() => { if (address.value === was && document.activeElement === address) address.select(); }, 0); });
 field.addEventListener('input', () => { send.disabled = !field.value.trim(); });
-next.addEventListener('submit', (e) => { e.preventDefault(); const q = field.value.trim().replace(/\s+/g, ' '); if (!q || run) return; field.value = ''; send.disabled = true; if (touch) field.blur(); ask(q); });
+next.addEventListener('submit', (e) => { e.preventDefault(); const q = field.value.trim().replace(/\s+/g, ' '); if (!q || run) return; field.value = ''; send.disabled = true; if (touch) field.blur(); if (spent) fromShelf(q, spent); else if (it.preview.canAsk) ask(q); else fromShelf(q); });
 
 fit();
 let came = null; try { came = JSON.parse(session('see')); } catch { /* nothing kept */ }
