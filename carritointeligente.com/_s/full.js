@@ -1,6 +1,7 @@
 // "Try it for real": one window that opens from every sample on our pages, from every tap that a sample cannot answer, and from the small button that stays within reach.
-// It says what the whole assistant does, takes the address of his shop, and leads into our four live shops. Loaded by site.js?v=e4558482 when it is wanted.
-import {track} from '/_s/site.js?v=e4558482';
+// It says what the whole assistant does, takes the address of his shop, and leads into our four live shops. Loaded by site.js?v=54f6124d when it is wanted.
+// (Not imported from site.js: that one loads this file, and two that name each other never agree on their version, so both would run twice.)
+const track=(...a)=>globalThis.acaiTrack?.(...a);
 const R=document.documentElement,ES=/^es/.test(R.lang),I=n=>`/_s/img/${n}.webp`;
 const PICS={boots:'/_s/img/boots.webp?v=a5d76730',washers:'/_s/img/washers.webp?v=5ec62b87',phones:'/_s/img/phones-white.webp?v=45834346',penne:'/_s/img/penne.webp?v=94d585f6'};
 const D='https://demo.addtocart.ai/',M=D+'merrifold',H=D+'hardware',X=D+'portside',F=ES?'https://wp-demo-es.addtocart.ai/':'https://wp-demo-en.addtocart.ai/';

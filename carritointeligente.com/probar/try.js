@@ -1,7 +1,7 @@
 // /try/: his own things on the shelf, and the assistant that knows them.
 // Everything that comes from a shop or from the assistant is set as text or as an https picture, never as HTML.
 // It starts by itself only when he pressed "See my shop" on a page of ours in the last two minutes; a link (?shop=) only fills the field: anybody can write such a link.
-import { track, session } from '/_s/site.js?v=33557479';
+import { track, session } from '/_s/site.js?v=2f39bd21';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const API = 'https://api.addtocart.ai/public/shop-preview', SIGNUP = 'https://app.addtocart.ai/signup';
