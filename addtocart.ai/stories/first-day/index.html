@@ -42,6 +42,7 @@ h1,h2{font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}h
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .time{font-weight:700;font-size:17px;color:var(--c);margin-bottom:8px}
 .open{height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden}
+@media(max-width:899px){.open{max-height:min(1100px,calc(198vw - 55px))}}
 .open .t{position:relative;padding:62px var(--m) 0}.sub{margin-top:9px;font-size:calc(min(18px,4.75vw)*var(--g))}
 #badge{position:absolute;pointer-events:none}
 .go{position:absolute;left:var(--m);right:var(--m);bottom:20px}.go .hint{margin-top:8px}
@@ -84,7 +85,7 @@ h1,h2{font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}h
 <section class="more" id="stories" aria-labelledby="more-h"><h2 id="more-h">Nine more colleagues.</h2><p>The same assistant, on another day.</p><ul class="shelf"><li><a href="/stories/a-hundred-years/" data-story="a-hundred-years"><img src="/_s/covers/a-hundred-years.webp?v=25aa9c41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>A hundred years</b></a></li><li><a href="/stories/someone-who-knows/" data-story="someone-who-knows"><img src="/_s/covers/someone-who-knows.webp?v=c8950708" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Someone who knows</b></a></li><li><a href="/stories/the-street/" data-story="the-street"><img src="/_s/covers/the-street.webp?v=222becfa" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The street</b></a></li><li><a href="/stories/your-name-here/" data-story="your-name-here"><img src="/_s/covers/your-name-here.webp?v=7bca0e81" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Your name here</b></a></li><li><a href="/" data-story=""><img src="/_s/covers/short.webp?v=ce77d1e8" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The short version</b></a></li><li><a href="/stories/the-button/" data-story="the-button"><img src="/_s/covers/the-button.webp?v=2953585b" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The button</b></a></li><li><a href="/stories/half-a-sentence/" data-story="half-a-sentence"><img src="/_s/covers/half-a-sentence.webp?v=09e77437" width="360" height="640" alt="" loading="lazy" decoding="async"><b>Half a sentence</b></a></li><li><a href="/stories/the-marble/" data-story="the-marble"><img src="/_s/covers/the-marble.webp?v=d486fa41" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The marble run</b></a></li><li><a href="/stories/the-sticker/" data-story="the-sticker"><img src="/_s/covers/the-sticker.webp?v=efbb797e" width="360" height="640" alt="" loading="lazy" decoding="async"><b>The sticker</b></a></li></ul></section>
 <nav class="links" aria-label="More pages"><a href="/">The short version</a><a href="/pricing/">Prices</a><a href="/integrations/">How it is put in</a><a href="/stories/">All stories</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/press-kit/">Press</a><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="https://carritointeligente.com/" lang="es" hreflang="es">Español</a></nav>
 <script type="module">
-import{shopName,chat,GOLD,warm}from'/_s/golden.js?v=b8749141';import{track}from'/_s/site.js?v=f95a4ebf';
+import{shopName,chat,GOLD,warm}from'/_s/golden.js?v=b8749141';import{track}from'/_s/site.js?v=5ba72bbb';
 // shared by pages 26 to 30
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -147,5 +148,5 @@ const th=$('.th'),hd=$('.hands .h');let asked=0;const C=chat($('#chat'),{ids:CHA
 once($('#ask'),()=>{warm(CHAT);CHAT.forEach(i=>{const m=new Image;m.src=TH[i]+'.webp'});C.ask('boots')},.3);
 $('#doors').innerHTML=[['boots','img/boots','Clothes'],['washer','img/faucet','Hardware'],['sister','/_s/img/phones-white','Electronics'],['pasta','/_s/img/pasta','Food']].map(([i,p,n])=>`<li><a target="_blank" rel="noopener" data-cta="live-${i}" href="${GOLD[i].at}?acai_ask=${encodeURIComponent(GOLD[i].q)}"><img data-src="${p}.webp" alt="">${n} ↗</a></li>`).join('');/* img/faucet.webp?v=094dfb73 /_s/img/phones-white.webp img/phones-black.webp?v=aeee67a9 /_s/img/pasta.webp img/boots.webp?v=75879ba7 */
 resized(()=>{B1&&B1.again();B2&&B2.again();sheet()});
-</script><script type="module" src="/_s/site.js?v=f95a4ebf"></script>
+</script><script type="module" src="/_s/site.js?v=5ba72bbb"></script>
 </body></html>
