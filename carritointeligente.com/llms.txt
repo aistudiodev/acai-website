@@ -35,6 +35,7 @@ En inglés el mismo producto se llama Add To Cart AI: https://addtocart.ai/ (tex
 - [Precios](https://carritointeligente.com/precios/)
 - [Integraciones](https://carritointeligente.com/integraciones/)
 - [Contacto](https://carritointeligente.com/contacto/)
+- [Nuestro lector](https://carritointeligente.com/contacto/#reader): qué lee «AddToCartAI-Catalog» en las tiendas en línea y cómo dejarlo fuera
 - [Blog](https://carritointeligente.com/blog/)
 - [Política de privacidad](https://carritointeligente.com/politica-de-privacidad/)
 - [Términos de servicio](https://carritointeligente.com/terminos-de-servicio/)

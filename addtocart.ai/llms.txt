@@ -51,6 +51,7 @@ A shop can let AI agents search its catalog. This is off until the owner switche
 - [Prices](https://addtocart.ai/pricing/): plans, trial, questions about the price
 - [How it is put in](https://addtocart.ai/integrations/): platforms, the line of code, the list of everything it does
 - [Contact](https://addtocart.ai/contact/): form and hello@addtocart.ai
+- [Our reader](https://addtocart.ai/contact/#reader): what "AddToCartAI-Catalog" reads in online shops, and how to keep it out
 - [Press](https://addtocart.ai/press-kit/): facts and the mark
 - [Blog](https://addtocart.ai/blog/)
 - [Privacy policy](https://addtocart.ai/privacy-policy/)
