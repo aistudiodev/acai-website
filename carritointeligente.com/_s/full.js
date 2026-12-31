@@ -1,5 +1,5 @@
 // "Try it for real": one window that opens from every sample on our pages, from every tap that a sample cannot answer, and from the small button that stays within reach.
-// It says what the whole assistant does, takes the address of his shop, and leads into our four live shops. Loaded by site.js?v=54f6124d when it is wanted.
+// It says what the whole assistant does, takes the address of his shop, and leads into our four live shops. Loaded by site.js?v=556d99a0 when it is wanted.
 // (Not imported from site.js: that one loads this file, and two that name each other never agree on their version, so both would run twice.)
 const track=(...a)=>globalThis.acaiTrack?.(...a);
 const R=document.documentElement,ES=/^es/.test(R.lang),I=n=>`/_s/img/${n}.webp`;

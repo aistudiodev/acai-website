@@ -1,7 +1,7 @@
 // The opening on / : our spark leaves its place in the name, goes along the shelf, is not sure for a blink, takes one story out, and that cover becomes the page.
 // Loaded by the script in head.html, only when the shelf is shown. Pictures and the list of covers: covers.mjs. How the page arrives: arrive.html. Owner: C.
 const D=document,R=D.documentElement,O=window.op,box=D.getElementById('opening'),$=s=>box.querySelector(s),still=R.classList.contains('opening-still');
-const covers=[...box.querySelectorAll('.op-shelf a')],shelf=$('.op-shelf'),take=$('.op-take'),pic=$('.op-take img'),spark=$('.op-spark'),home=$('.op-home'),open=$('.op-open'),name=a=>a.dataset.to||'short';
+const covers=[...box.querySelectorAll('.op-shelf a')],shelf=$('.op-shelf'),take=$('.op-take'),pic=$('.op-take img'),spark=$('.op-spark'),home=$('.op-home'),open=$('.op-open'),name=a=>a.dataset.to||'short',way=a=>a.getAttribute('href')+location.search; // the marks of a letter or an advert (?utm_…) go along
 let W=innerWidth,H=innerHeight;const T0=performance.now(),net=navigator.connection||{},save=net.saveData||matchMedia('(prefers-reduced-data:reduce)').matches;
 const store=(s,k,v)=>{try{return v===undefined?window[s].getItem('acai.'+k):window[s].setItem('acai.'+k,v)}catch{}},wait=ms=>new Promise(f=>setTimeout(f,ms)),once=(t,e)=>new Promise(f=>t.addEventListener(e,f,{once:true}));
 const site=D.querySelector('script[src*="/_s/site.js"]'),track=(n,to)=>site&&import(site.src).then(m=>m.track(n,{seconds:+((performance.now()-T0)/1000).toFixed(1),...to})).catch(()=>{}),to=a=>({to:a.dataset.to||'the-short-version'});
@@ -20,7 +20,7 @@ async function ahead(a,how){
  if(HTMLScriptElement.supports?.('speculationrules')){
   // the page that waits behind sees the session as it is now: first let site.js of this page read how he came here, then say how he comes there
   await Promise.race([site&&import(site.src),wait(400)]).catch(()=>{});if(left||chosen&&chosen!==a)return;store('sessionStorage','how',how);
-  rules?.remove();rules=D.createElement('script');rules.type='speculationrules';rules.textContent=JSON.stringify({prerender:[{urls:[a.getAttribute('href')],eagerness:'immediate'}]});D.head.append(rules);return}
+  rules?.remove();rules=D.createElement('script');rules.type='speculationrules';rules.textContent=JSON.stringify({prerender:[{urls:[way(a)],eagerness:'immediate'}]});D.head.append(rules);return}
  try{const h=new DOMParser().parseFromString(await(await fetch(a.href)).text(),'text/html');for(const l of h.querySelectorAll('link[rel=preload]')){const c=D.importNode(l);c.href=new URL(l.getAttribute('href'),a.href);D.head.append(c)}}catch{}}
 
 // ——— movement: worked out beforehand and handed over whole, so that a busy page underneath cannot make it stumble ———
@@ -60,7 +60,7 @@ async function go(a,how){
  if(left)return;left=true;O.go=null;O.how=how;open.style.visibility='hidden';track('story_opened',{...to(a),place:'opening'});
  if(a.dataset.to){remember(a);store('sessionStorage','how',how);
   if(held){if('CSSViewTransitionRule'in window){names();play(spark,[{transform:put(P)},{transform:put({...P,s:1.45,r:405})},{transform:put({...P,r:450})}],{duration:1100,delay:350,iterations:Infinity,easing:'ease-in-out',fill:'none'})}else{await moving.finished;await grow()}}
-  location.href=a.getAttribute('href');return}
+  location.href=way(a);return}
  if(held&&D.startViewTransition){names();const m=D.querySelector('main .mark'),n=v=>m&&(m.style.viewTransitionName=v);
   return D.startViewTransition(()=>{end();R.classList.add('came');n('spark')}).finished.finally(()=>{R.classList.remove('came');n('')})}
  if(held){await moving.finished;await grow()}end(still?0:180)}
